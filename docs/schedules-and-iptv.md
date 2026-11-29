@@ -27,6 +27,23 @@ successful sources fails before deployment. The scheduled workflow may retain
 only still-future events from the preceding successful snapshot for up to 24
 hours; those channels are marked stale and never retain a stale Now listing.
 
+Catalogue `epg_sources.access_status` records reviewed access limitations:
+`blocked` means persistent collection failure, while `intermittent` means recent
+successes coexist with failures. These describe schedule collection, not viewing
+availability, legislative eligibility or reuse permission. `scraper_status`
+continues to describe whether a parser is implemented.
+
+After HTTP 403, New York Senate is demoted to weekly recovery probes and Taiwan
+Parliamentary TV to daily probes. The collector preserves the actual attempt's
+`fetched_at`, failure count and error during the cooldown, publishes
+`outcome_detail: access_retry_pending` and `next_retry_at`, and still counts the
+source as an error. Skipped probes do not extend the 24-hour last-good limit.
+The daily endpoint audit skips a source reviewed as blocked and reports that
+decision explicitly; recovery probes remain the scheduled collector's job.
+A successful fetch/parse resumes normal six-hour collection; other failures
+follow the usual schedule. Reviewed catalogue access metadata is updated after
+evidence of sustained recovery. See the [29 November access review](../reports/epg/2026-11-29-collector-access-review.md).
+
 ## Source Selection
 
 Prioritize official structured schedule and metadata sources before adding or

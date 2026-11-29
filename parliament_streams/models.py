@@ -85,6 +85,7 @@ class EpgSource(TypedDict):
     method: Literal["GET", "POST"]
     kind: str
     notes: NotRequired[str]
+    access_status: NotRequired[Literal["blocked", "intermittent"]]
 
 
 class ValidationHistoryEntry(TypedDict):

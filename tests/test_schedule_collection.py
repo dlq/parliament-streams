@@ -2,7 +2,7 @@ import copy
 import json
 import tempfile
 import unittest
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from email.message import Message
 from pathlib import Path
 from types import ModuleType
@@ -17,6 +17,135 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ScheduleCollectionTests(unittest.TestCase):
+    def test_endpoint_audit_does_not_bypass_reviewed_access_demotion(self):
+        catalogue = {
+            "channels": [
+                {
+                    "id": "ny",
+                    "epg_sources": [
+                        {
+                            "scraper": "new-york-senate-calendar",
+                            "scraper_status": "implemented",
+                            "access_status": "blocked",
+                            "url": "https://www.nysenate.gov/session/calendar-download",
+                            "method": "GET",
+                        }
+                    ],
+                }
+            ]
+        }
+        with patch("parliament_streams.epg_audit.fetch_text") as fetch:
+            report = audit_epg_sources(catalogue)
+        fetch.assert_not_called()
+        self.assertEqual(report["sources"][0]["status"], "access_blocked")
+        self.assertIn("probe skipped", report["sources"][0]["detail"])
+
+    def test_access_cooldown_preserves_failure_evidence_and_retries_on_schedule(self):
+        source = ModuleType("source")
+        source.SOURCE = {
+            "id": "source",
+            "channel_ids": ["channel"],
+            "url": "https://example.test/calendar",
+            "access_retry_hours": 168,
+        }
+        source.parse = lambda _payload, now=None: {}
+        now = datetime(2026, 11, 29, 8, tzinfo=UTC)
+        attempts = []
+
+        def blocked(*_args):
+            attempts.append(1)
+            raise RuntimeError("HTTP 403")
+
+        with patch.object(schedule_collection, "SCRAPERS", {"source": source}):
+            failed = schedule_collection.collect_schedules(now=now, fetcher=blocked)
+            for hours in (6, 24, 167):
+                failed = schedule_collection.collect_schedules(
+                    now=now + timedelta(hours=hours), previous=failed, fetcher=blocked
+                )
+                result = failed["sources"]["source"]
+                self.assertEqual(result["status"], "error")
+                self.assertEqual(result["outcome_detail"], "access_retry_pending")
+                self.assertEqual(result["consecutive_failures"], 1)
+                self.assertEqual(result["fetched_at"], "2026-11-29T08:00:00Z")
+                self.assertEqual(result["next_retry_at"], "2026-12-06T08:00:00Z")
+            self.assertEqual(len(attempts), 1)
+            retried = schedule_collection.collect_schedules(
+                now=now + timedelta(hours=168), previous=failed, fetcher=blocked
+            )
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(retried["sources"]["source"]["consecutive_failures"], 2)
+            recovered = schedule_collection.collect_schedules(
+                now=now + timedelta(hours=336), previous=retried, fetcher=lambda *_args: "[]"
+            )
+            self.assertEqual(recovered["sources"]["source"]["status"], "empty")
+            self.assertEqual(recovered["sources"]["source"]["consecutive_failures"], 0)
+            self.assertNotIn("next_retry_at", recovered["sources"]["source"])
+            with tempfile.TemporaryDirectory() as directory:
+                schedule_collection.write_snapshot(Path(directory) / "snapshot.json", failed)
+
+    def test_access_cooldown_does_not_delay_other_errors(self):
+        source = ModuleType("source")
+        source.SOURCE = {
+            "id": "source",
+            "url": "https://example.test/calendar",
+            "access_retry_hours": 24,
+        }
+        now = datetime(2026, 11, 29, 8, tzinfo=UTC)
+        with patch.object(schedule_collection, "SCRAPERS", {"source": source}):
+
+            def broken(*_args):
+                raise RuntimeError("HTTP 500")
+
+            failed = schedule_collection.collect_schedules(now=now, fetcher=broken)
+            retried = schedule_collection.collect_schedules(
+                now=now + timedelta(hours=6), previous=failed, fetcher=broken
+            )
+        self.assertEqual(retried["sources"]["source"]["consecutive_failures"], 2)
+        self.assertNotIn("next_retry_at", retried["sources"]["source"])
+
+    def test_access_cooldown_does_not_refresh_or_extend_last_good_listings(self):
+        source = ModuleType("source")
+        source.SOURCE = {
+            "id": "source",
+            "url": "https://example.test/calendar",
+            "access_retry_hours": 168,
+        }
+        source.parse = lambda _payload, now=None: {
+            "channel": {
+                "current_event_title": None,
+                "current_event_time": None,
+                "next_event_title": "Future meeting",
+                "next_event_time": "Later",
+                "next_event_start": "2026-12-01T08:00:00Z",
+                "confidence": "fixture",
+            }
+        }
+        now = datetime(2026, 11, 29, 8, tzinfo=UTC)
+        with patch.object(schedule_collection, "SCRAPERS", {"source": source}):
+            previous = schedule_collection.collect_schedules(now=now, fetcher=lambda *_: "fixture")
+
+            def blocked(*_args):
+                raise RuntimeError("HTTP 403")
+
+            failed = schedule_collection.collect_schedules(
+                now=now + timedelta(hours=6), previous=previous, fetcher=blocked
+            )
+            with patch.object(schedule_collection, "fetch_text") as unused:
+                for hours in (12, 25):
+                    failed = schedule_collection.collect_schedules(
+                        now=now + timedelta(hours=hours), previous=failed, fetcher=unused
+                    )
+                    if hours == 12:
+                        self.assertTrue(failed["channels"]["channel"]["stale"])
+                        self.assertEqual(
+                            failed["channels"]["channel"]["last_success_at"],
+                            previous["generated_at"],
+                        )
+                    else:
+                        self.assertEqual(failed["channels"], {})
+                        self.assertFalse(failed["sources"]["source"]["used_last_good"])
+                unused.assert_not_called()
+
     def test_epg_audit_deduplicates_and_classifies_sources(self):
         catalogue = {
             "schema_version": 1,

@@ -64,6 +64,7 @@ class SourceResult(TypedDict):
     coverage_start: NotRequired[str]
     coverage_end: NotRequired[str]
     error: NotRequired[str]
+    next_retry_at: NotRequired[str]
 
 
 class SourceMetrics(TypedDict):
@@ -329,7 +330,27 @@ def collect_schedules(
         configured_urls = source.get("urls") or [source["url"]]
         urls = list(configured_urls)
         source_channels: dict[str, CollectedSchedule] = {}
+        previous_source = previous.get("sources", {}).get(scraper_id) if previous else None
+        last_attempt = (
+            _parsed_timestamp(previous_source.get("fetched_at")) if previous_source else None
+        )
+        retry_hours = source.get("access_retry_hours", 0)
+        retry_at = (
+            last_attempt + timedelta(hours=retry_hours)
+            if retry_hours
+            and last_attempt
+            and previous_source
+            and previous_source.get("error") == "HTTP 403"
+            else None
+        )
+        deferred = retry_at is not None and collected_at < retry_at
+        attempted_at = timestamp
         try:
+            if deferred:
+                assert previous_source is not None
+                attempted_at = previous_source["fetched_at"]
+                urls = previous_source["urls"]
+                raise RuntimeError("HTTP 403")
             source_collector = cast(SourceCollector | None, getattr(module, "collect", None))
             if source_collector:
                 parsed, urls = source_collector(fetcher, collected_at, timeout, retries)
@@ -378,9 +399,10 @@ def collect_schedules(
             if parsed:
                 sources[scraper_id]["last_success_at"] = timestamp
         except (json.JSONDecodeError, KeyError, TypeError, ValueError, RuntimeError) as error:
-            previous_source = previous.get("sources", {}).get(scraper_id) if previous else None
             consecutive_failures = (
-                int(previous_source.get("consecutive_failures", 0)) + 1 if previous_source else 1
+                int(previous_source.get("consecutive_failures", 0)) + (0 if deferred else 1)
+                if previous_source
+                else 1
             )
             used_last_good = False
             if previous:
@@ -400,17 +422,23 @@ def collect_schedules(
                 SourceResult,
                 {
                     "status": "error",
-                    "fetched_at": timestamp,
+                    "fetched_at": attempted_at,
                     "urls": urls,
                     "channel_count": len(source_channels),
                     "channels_expected": len(source.get("channel_ids", [])),
-                    "outcome_detail": "fetch_or_parse_error",
+                    "outcome_detail": "access_retry_pending"
+                    if deferred
+                    else "fetch_or_parse_error",
                     "used_last_good": used_last_good,
                     "consecutive_failures": consecutive_failures,
                     **metrics,
                     "error": str(error)[:500],
                 },
             )
+            if retry_hours and str(error) == "HTTP 403":
+                sources[scraper_id]["next_retry_at"] = utc_timestamp(
+                    retry_at if deferred else collected_at + timedelta(hours=retry_hours)
+                )
             if previous_source and previous_source.get("last_success_at"):
                 sources[scraper_id]["last_success_at"] = previous_source["last_success_at"]
 

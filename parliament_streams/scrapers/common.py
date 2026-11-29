@@ -27,6 +27,7 @@ class ScraperSource(TypedDict, total=False):
     headers: NotRequired[dict[str, str]]
     body: NotRequired[dict[str, str]]
     notes: str
+    access_retry_hours: int
 
 
 class FetchRequest(TypedDict):

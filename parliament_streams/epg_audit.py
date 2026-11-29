@@ -63,22 +63,35 @@ def audit_epg_sources(
     for channel in catalogue["channels"]:
         for source in channel["epg_sources"]:
             key = (source["scraper"], source["method"], source["url"])
-            item = grouped.setdefault(key, {"channel_ids": set(), "scraper_status": set()})
+            item = grouped.setdefault(
+                key, {"channel_ids": set(), "scraper_status": set(), "access_status": set()}
+            )
             item["channel_ids"].add(channel["id"])
             item["scraper_status"].add(source["scraper_status"])
+            item["access_status"].add(source.get("access_status", "unreviewed"))
 
     def check(
         item: tuple[tuple[str, str, str], dict[str, set[str]]],
     ) -> EpgAuditResult:
         (scraper, method, url), metadata = item
         request = _request_for_source(scraper, url, method, checked_at)
-        try:
-            payload = fetch_text(request, timeout, retries)
-            status: Literal["reachable", "access_blocked", "not_found", "error"] = "reachable"
-            detail = f"Retrieved {len(payload.encode('utf-8'))} bytes"
-        except RuntimeError as error:
-            raw_status, detail = _classify_error(error)
-            status = cast(Literal["reachable", "access_blocked", "not_found", "error"], raw_status)
+        status: Literal["reachable", "access_blocked", "not_found", "error"]
+        if metadata["access_status"] == {"blocked"}:
+            status = "access_blocked"
+            detail = (
+                "Reviewed blocked access; daily endpoint probe skipped. "
+                "Scheduled collection performs recovery probes; see catalogue access notes."
+            )
+        else:
+            try:
+                payload = fetch_text(request, timeout, retries)
+                status = "reachable"
+                detail = f"Retrieved {len(payload.encode('utf-8'))} bytes"
+            except RuntimeError as error:
+                raw_status, detail = _classify_error(error)
+                status = cast(
+                    Literal["reachable", "access_blocked", "not_found", "error"], raw_status
+                )
         return {
             "url": url,
             "method": method,

@@ -35,6 +35,7 @@ SOURCE: ScraperSource = {
     "channel_ids": [CHANNEL_ID],
     "url": URL,
     "method": "GET",
+    "access_retry_hours": 168,
     "notes": (
         "Session ICS; publisher-owned views.view.session_calendar.yml confirms UID, "
         "summary, date range, location and node URL fields. Current body held by HTTP 403. "
