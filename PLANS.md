@@ -170,6 +170,9 @@ findings and implemented changes. Remaining verification:
   `generated_at`; if using a heartbeat, send it only after successful publication.
   GitHub cron is best effort, so another Actions cron must not be the sole monitor.
   Keep the existing exact-revision publication gates and manual refresh recovery.
+- [x] Standardize compact operational records and collector timings, with one
+  shared recorder/schema and an explicit [logging and retention guide](docs/logging.md).
+  The independent monitor above still requires external account setup.
 
 ### Language Coverage And Review
 

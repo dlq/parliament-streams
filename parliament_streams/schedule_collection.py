@@ -65,6 +65,7 @@ class SourceResult(TypedDict):
     coverage_end: NotRequired[str]
     error: NotRequired[str]
     next_retry_at: NotRequired[str]
+    duration_seconds: NotRequired[float]
 
 
 class SourceMetrics(TypedDict):
@@ -326,6 +327,7 @@ def collect_schedules(
     sources: dict[str, SourceResult] = {}
 
     for scraper_id, module in SCRAPERS.items():
+        started = time.monotonic()
         source = cast(ScraperSource, module.SOURCE)
         configured_urls = source.get("urls") or [source["url"]]
         urls = list(configured_urls)
@@ -441,6 +443,9 @@ def collect_schedules(
                 )
             if previous_source and previous_source.get("last_success_at"):
                 sources[scraper_id]["last_success_at"] = previous_source["last_success_at"]
+        sources[scraper_id]["duration_seconds"] = (
+            0.0 if deferred else round(max(0.0, time.monotonic() - started), 3)
+        )
 
     source_counts = {status: 0 for status in ("ok", "empty", "error")}
     for source_result in sources.values():

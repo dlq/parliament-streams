@@ -1,0 +1,28 @@
+name: Record operation
+description: Retain a compact operational summary separately from detailed evidence.
+inputs:
+  outcome:
+    description: Job status before recording and artifact upload.
+    required: true
+  reports:
+    description: Newline-separated report paths; only allowlisted fields are copied.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Write operational events
+      shell: bash
+      env:
+        OPERATION_OUTCOME: ${{ inputs.outcome }}
+        OPERATION_REPORTS: ${{ inputs.reports }}
+      run: >-
+        python3 "${{ github.action_path }}/../../../tools/record_operation.py"
+        --output "${{ runner.temp }}/operation-log/operational-log.json"
+    - name: Retain operational events
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: operational-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+        path: ${{ runner.temp }}/operation-log/operational-log.json
+        if-no-files-found: error
+        retention-days: 90

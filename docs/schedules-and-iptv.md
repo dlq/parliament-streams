@@ -29,6 +29,9 @@ during the transition. This compatibility does not change the current cadence.
 
 Each run records generation time, coverage range, event completeness, expected
 and populated channel counts, and per-source `ok`, `empty`, or `error` status.
+Sources also record elapsed `duration_seconds` for collection work; cooldown
+skips record zero without changing the last actual attempt's timestamp. Compact
+source outcomes/timings are retained through the [shared operational log](logging.md).
 An empty source is distinguished from a fetch/parser error. A failed source does
 not prevent successful schedules from being published, while a run with no
 successful sources fails before deployment. The scheduled workflow may retain

@@ -4,6 +4,10 @@ This directory preserves dated research, source observations and review
 decisions. Some reports are also explicit maintenance inputs. Check their role
 and references before moving, renaming or removing them.
 
+Routine run summaries use [operational artifacts and automatic retention](../docs/logging.md)
+rather than accumulating in this directory. Reviewed research evidence is not
+automatically rotated with those logs.
+
 The current canonical lists live in [data/](../data/README.md): the
 [Legislature inventory](../data/discovery/institutions.json) and
 [Stream catalogue](../data/channels.json). A historical report's counts and

@@ -135,6 +135,7 @@
         "events_with_end": { "type": "integer", "minimum": 0 },
         "outcome_detail": { "enum": ["events", "no_events_in_window", "fetch_or_parse_error", "access_retry_pending"] },
         "next_retry_at": { "type": "string", "format": "date-time" },
+        "duration_seconds": { "type": "number", "minimum": 0 },
         "used_last_good": { "type": "boolean" },
         "consecutive_failures": { "type": "integer", "minimum": 0 },
         "last_success_at": { "type": "string", "format": "date-time" },

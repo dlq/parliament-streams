@@ -73,6 +73,7 @@ class ScheduleCollectionTests(unittest.TestCase):
                 result = failed["sources"]["source"]
                 self.assertEqual(result["status"], "error")
                 self.assertEqual(result["outcome_detail"], "access_retry_pending")
+                self.assertEqual(result["duration_seconds"], 0)
                 self.assertEqual(result["consecutive_failures"], 1)
                 self.assertEqual(result["fetched_at"], "2026-11-29T08:00:00Z")
                 self.assertEqual(result["next_retry_at"], "2026-12-06T08:00:00Z")
@@ -242,7 +243,13 @@ class ScheduleCollectionTests(unittest.TestCase):
                 raise RuntimeError("temporary failure")
             return "fixture"
 
-        with patch.object(schedule_collection, "SCRAPERS", {"good": good, "broken": broken}):
+        with (
+            patch.object(schedule_collection, "SCRAPERS", {"good": good, "broken": broken}),
+            patch(
+                "parliament_streams.schedule_collection.time.monotonic",
+                side_effect=[10, 10.25, 20, 21.5],
+            ),
+        ):
             snapshot = schedule_collection.collect_schedules(
                 now=datetime(2026, 8, 17, 12, tzinfo=UTC), fetcher=fetcher
             )
@@ -273,6 +280,8 @@ class ScheduleCollectionTests(unittest.TestCase):
         self.assertEqual(snapshot["sources"]["good"]["event_count"], 1)
         self.assertEqual(snapshot["sources"]["good"]["channels_expected"], 1)
         self.assertEqual(snapshot["sources"]["broken"]["status"], "error")
+        self.assertEqual(snapshot["sources"]["good"]["duration_seconds"], 0.25)
+        self.assertEqual(snapshot["sources"]["broken"]["duration_seconds"], 1.5)
 
         schema = json.loads((ROOT / "schema/schedules.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(snapshot)

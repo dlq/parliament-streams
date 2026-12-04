@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Record operation start
+        run: echo "OPERATION_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
@@ -305,6 +307,18 @@ jobs:
         if: ${{ !cancelled() && steps.health-diff.outcome == 'failure' }}
         run: exit 1
 
+      - name: Record operation and retain summary
+        if: always()
+        uses: ./.github/actions/record-operation
+        with:
+          outcome: ${{ job.status }}
+          reports: |
+            reports/automated/catalogue-health.json
+            reports/automated/epg-audit.json
+            reports/automated/schedules.json
+            reports/automated/schedule-quality.json
+            reports/automated/links-audit.json
+
   deep-audit:
     name: Weekly browser and manifest audit
     needs: audit
@@ -315,6 +329,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Record operation start
+        run: echo "OPERATION_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
@@ -364,3 +380,11 @@ jobs:
           path: reports/automated
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Record operation and retain summary
+        if: always()
+        uses: ./.github/actions/record-operation
+        with:
+          outcome: ${{ job.status }}
+          reports: |
+            reports/automated/deep-browser-validation.json

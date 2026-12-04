@@ -13,6 +13,7 @@ from the repository root unless stated otherwise.
 | [Report role guide](../reports/README.md) | Retained evidence, registered build inputs and transient Actions reports |
 | [Catalogue maintenance](catalogue-maintenance.md) | Candidate intake, edits, promotions and audit commands |
 | [GitHub Actions and review queues](github-actions.md) | Inventory versus catalogue checks, schedules, deployment gates and human review handoffs |
+| [Operational logs and retention](logging.md) | Shared event records, artifact locations, expiry and independent-monitor setup status |
 | [Development and validation](development.md) | Setup, verification and live discovery tools |
 | [Naming and compatibility](naming-conventions.md) | Domain vocabulary, operation names and stable data/command interfaces |
 | [Data validation and coverage](data-validation.md) | Product schemas, cross-format checks, static-type scope and coverage measurements |

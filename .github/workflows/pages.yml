@@ -29,6 +29,8 @@ on:
       - "tools/verify_pages_revision.py"
       - "tools/validate_data_products.py"
       - ".github/workflows/pages.yml"
+      - ".github/actions/record-operation/**"
+      - "tools/record_operation.py"
   workflow_dispatch:
 
 permissions:
@@ -51,6 +53,8 @@ jobs:
       contents: read
       actions: read
     steps:
+      - name: Record operation start
+        run: echo "OPERATION_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -59,6 +63,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/verify_pages_revision.py --sha "$DEPLOY_SHA"
+
+      - name: Record operation and retain summary
+        if: always()
+        uses: ./.github/actions/record-operation
+        with:
+          outcome: ${{ job.status }}
 
   deploy:
     needs: verify_revision
@@ -73,6 +83,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Record operation start
+        run: echo "OPERATION_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -155,3 +167,12 @@ jobs:
         run: python tools/verify_pages_revision.py --sha "$DEPLOY_SHA" --wait-seconds 0
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Record operation and retain summary
+        if: always()
+        uses: ./.github/actions/record-operation
+        with:
+          outcome: ${{ job.status }}
+          reports: |
+            _site/data/schedules.json
+            _site/data/epg-quality.json

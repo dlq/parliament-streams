@@ -95,8 +95,10 @@ Warnings, empty/skipped/error results, missing history and a reset failure
 counter are not recoveries. Event-based source failures remain evidence without
 being treated as always-on regressions.
 
-Daily artifacts last 30 days; weekly browser and monthly discovery/inventory
-artifacts last 90 days. The inventory review restores its baseline from retained
+The [logging and retention guide](logging.md) is the directory of operational
+records. Shared compact summaries use one schema and recorder and last 90 days;
+daily evidence lasts 30 days, while weekly browser and monthly discovery/inventory
+evidence lasts 90 days. The inventory review restores its baseline from retained
 successful-run artifacts and keeps unresolved proposals for human review.
 
 ## Discovery Findings Need A Person
