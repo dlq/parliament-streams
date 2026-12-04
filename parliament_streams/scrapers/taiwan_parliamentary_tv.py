@@ -27,7 +27,7 @@ SOURCE: ScraperSource = {
     "channel_ids": [CHANNEL_ID],
     "url": API_URL,
     "method": "GET",
-    "access_retry_hours": 24,
+    "access_retry_hours": 168,
     "notes": (
         "The official portal's dated programme API for both published TV channels. "
         "Request dates and clocks use Asia/Taipei. Feed labels remain separate; "

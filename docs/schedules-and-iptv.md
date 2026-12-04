@@ -10,7 +10,10 @@ The canonical catalogue records official schedule pages in `epg_sources`.
 Typed Python parsers consume their HTML or JSON, while
 `parliament-streams schedules-collect` performs explicit network retrieval and
 writes a versioned `schedules.json` snapshot. GitHub Actions runs that collector
-every six hours and includes the result in the Pages artifact. The page reads
+on a requested six-hour schedule and includes the result in the Pages artifact.
+GitHub may delay or drop scheduled triggers; use the snapshot's `generated_at`
+as the actual refresh time. See the [refresh recovery procedure](github-actions.md#when-workflows-run).
+The page reads
 only that same-origin static JSON; it never scrapes third-party sites.
 
 Schedule snapshot schema v3 stores a normalized rolling event list for each
@@ -33,8 +36,10 @@ successes coexist with failures. These describe schedule collection, not viewing
 availability, legislative eligibility or reuse permission. `scraper_status`
 continues to describe whether a parser is implemented.
 
-After HTTP 403, New York Senate is demoted to weekly recovery probes and Taiwan
-Parliamentary TV to daily probes. The collector preserves the actual attempt's
+After HTTP 403, New York Senate and Taiwan Parliamentary TV are demoted to weekly
+recovery probes. Taiwan moved from daily probes to weekly probes on 2026-12-04
+after seven consecutive failed attempts since 2026-11-28. The collector preserves
+the actual attempt's
 `fetched_at`, failure count and error during the cooldown, publishes
 `outcome_detail: access_retry_pending` and `next_retry_at`, and still counts the
 source as an error. Skipped probes do not extend the 24-hour last-good limit.
@@ -42,7 +47,8 @@ The daily endpoint audit skips a source reviewed as blocked and reports that
 decision explicitly; recovery probes remain the scheduled collector's job.
 A successful fetch/parse resumes normal six-hour collection; other failures
 follow the usual schedule. Reviewed catalogue access metadata is updated after
-evidence of sustained recovery. See the [29 November access review](../reports/epg/2026-11-29-collector-access-review.md).
+evidence of sustained recovery. See the [29 November access review](../reports/epg/2026-11-29-collector-access-review.md)
+and [4 December follow-up](../reports/epg/2026-12-04-refresh-and-collector-review.md).
 
 ## Source Selection
 

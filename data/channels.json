@@ -4028,8 +4028,8 @@
           "url": "https://www.parliamentarytv.org.tw/api/get_program.php",
           "method": "GET",
           "kind": "official_two_channel_programme_api",
-          "notes": "Access review 2026-11-29: intermittent hosted HTTP 403, not a continuous outage. Last successful collection 2026-11-28T08:01:16Z, followed by two failures; the 2026-11-29 snapshot retained stale listings under the 24-hour limit. Demoted to daily recovery probes after HTTP 403; successful recovery resumes six-hour collection. CloudFront access varies across runners. Retain official viewing links; programme times and channel mappings remain subject to normal XMLTV quality gates. Evidence: reports/epg/2026-11-29-collector-access-review.md.",
-          "access_status": "intermittent"
+          "notes": "Access review 2026-12-04: seven consecutive failed hosted collection attempts since the last success at 2026-11-28T08:01:16Z; the latest attempt returned HTTP 403. No last-good listings remain. Demoted from intermittent access with daily probes to blocked access with weekly recovery probes after HTTP 403. Local HTTP success does not establish hosted availability. Keep official viewing links; recovery requires sustained successful hosted collection before reviewing this classification. Evidence: reports/epg/2026-12-04-refresh-and-collector-review.md.",
+          "access_status": "blocked"
         }
       ],
       "permission": {

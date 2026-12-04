@@ -164,6 +164,10 @@ findings and implemented changes. Remaining verification:
   Jurisdiction/listing filters are now shareable. Complete the
   [Now/Next freshness review #59](https://github.com/dlq/parliament-streams/issues/59)
   before expanding dated browsing.
+- [ ] Evaluate an independent freshness monitor or external trigger for overdue
+  schedule publication. GitHub's six-hour cron is best effort; delayed/missing
+  triggers on 2026-12-01–04 left gaps of roughly a day despite successful,
+  three-minute deployments. Keep the existing exact-revision publication gates.
 
 ### Language Coverage And Review
 

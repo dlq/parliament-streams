@@ -30,6 +30,24 @@ All times below are UTC. Every workflow also supports a manual Actions run.
 | [Legislature Inventory Review](../.github/workflows/legislature-inventory-review.yml) | Fifth day of each month at 08:23 | Proposed inventory changes, evidence gaps and a retained comparison baseline |
 | [Deploy GitHub Pages](../.github/workflows/pages.yml) | Relevant `main` pushes and every six hours at minute 17 | Static site, current schedules, playlists and partial XMLTV guide |
 
+These are requested schedules, not delivery guarantees. GitHub can delay or drop
+scheduled triggers under load. Check run creation/start times separately from
+job duration: a missing run cannot be fixed by increasing the collector timeout
+or changing job concurrency. The workflow must also remain active on the default
+branch. See [GitHub's scheduling limitations](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows).
+
+For an overdue Pages refresh, compare the live `data/schedules.json.generated_at`
+with the latest successful Pages run, then dispatch the existing workflow:
+
+```sh
+gh workflow run pages.yml --repo dlq/parliament-streams --ref main
+```
+
+Verify publication and the new snapshot timestamp after completion. Keep the
+exact-revision CI/CodeQL gates intact. A reliable refresh deadline requires a
+scheduler or freshness monitor independent of GitHub's scheduled-event service;
+another cron workflow on the same service cannot guarantee recovery.
+
 CI runs two independent jobs in parallel: **Python and data contracts** runs
 formatting, linting, types, maintained-data checks and Python coverage;
 **JavaScript, browser and accessibility** runs JavaScript tests, HTML validation
