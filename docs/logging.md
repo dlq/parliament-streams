@@ -18,7 +18,7 @@ or visitor-activity logging added by this mechanism.
 | Latest public schedule and guide-quality snapshots | [Schedule JSON](https://dlq.ca/parliament-streams/data/schedules.json) and [quality JSON](https://dlq.ca/parliament-streams/data/epg-quality.json) | Replaced on publication; not a historical archive |
 | Working comparison baselines | Actions caches, or retained inventory artifacts | Caches can be evicted; they are not permanent logs or backups |
 | Accepted research findings and decision evidence | Git-tracked reports and decision ledgers | Preserve with their references; no automatic rotation |
-| Independent missed-publication history | External monitor, once configured | Pending service/account setup; no independent history is being recorded yet |
+| Independent missed-publication history | Third-party monitoring deferred as of 2026-12-04 | Not configured; no independent history is recorded |
 
 GitHub automatically expires the artifacts; no cleanup cron or filesystem
 `logrotate` process is needed. Small source-outcome/timing summaries last 90 days
@@ -82,17 +82,22 @@ fields. It replaces raw error messages with categories such as `http_403` and
 programme text, cookies, credentials or the process environment into the log.
 Detailed evidence remains subject to the existing sanitization rules.
 
-## Independent Missed-Run Monitor
+## Deferred Third-Party Monitoring
 
-An Actions artifact cannot record a trigger GitHub never delivers. Keep the
-external monitor independent of GitHub's scheduler. Target publication every
-twelve hours and mark the live snapshot overdue after **more than 24 hours**.
+Third-party monitoring is deferred as of 2026-12-04. Use the existing Actions
+logs, operational artifacts, collector timings and manual recovery procedure for
+now. No external account setup or heartbeat configuration is pending.
 
-Before reporting a success heartbeat, verify that the newly generated snapshot
+An Actions artifact cannot record a trigger GitHub never delivers. If external
+monitoring is revisited, keep it independent of GitHub's scheduler. Target
+publication every twelve hours and mark the live snapshot overdue after
+**more than 24 hours**.
+
+Before reporting a future success heartbeat, verify that the newly generated snapshot
 is publicly accessible with the expected `generated_at`; a successful collection,
 upload or deployment request alone must not reset the monitor. Retain successful
 publications, overdue transitions and recovery, without sending raw collector
 reports or secrets in heartbeat payloads. Store the heartbeat URL in a repository
 secret, not in source or logs. External-service history rotates under that
-service's policy; this still needs account configuration and a verified first
-heartbeat before the PLANS.md task can be marked complete.
+service's policy. Revisit account configuration and verify a first heartbeat only
+if third-party monitoring is taken out of deferred status.

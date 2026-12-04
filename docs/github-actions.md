@@ -39,7 +39,8 @@ branch. See [GitHub's scheduling limitations](https://docs.github.com/en/actions
 The target refresh interval is twelve hours, at 00:17 and 12:17 UTC. Treat a
 snapshot more than 24 hours old as overdue; this is also the Schedule page's
 age-warning threshold. Per-source access cooldowns are separate from publication
-freshness. An independent missed-run alert remains planned, not configured.
+freshness. Third-party missed-run monitoring is deferred as of 2026-12-04;
+use the existing logs, operational artifacts and manual recovery for now.
 
 For an overdue Pages refresh, compare the live `data/schedules.json.generated_at`
 with the latest successful Pages run, then dispatch the existing workflow:

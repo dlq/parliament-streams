@@ -164,15 +164,15 @@ findings and implemented changes. Remaining verification:
   Jurisdiction/listing filters are now shareable. Complete the
   [Now/Next freshness review #59](https://github.com/dlq/parliament-streams/issues/59)
   before expanding dated browsing.
-- [ ] Add an independent missed-run alert (for example, Healthchecks.io) for
-  schedule publication. Target a twelve-hour refresh and alert when no successful
-  publication has occurred for more than 24 hours. Verify the live snapshot's
-  `generated_at`; if using a heartbeat, send it only after successful publication.
-  GitHub cron is best effort, so another Actions cron must not be the sole monitor.
-  Keep the existing exact-revision publication gates and manual refresh recovery.
+- [ ] **Deferred (2026-12-04):** Third-party missed-run monitoring for schedule
+  publication. Use GitHub Actions logs, operational artifacts, collector timings
+  and manual refresh recovery for now; no external account setup is pending.
+  If revisited, keep the monitor independent of GitHub's scheduler, verify the
+  live snapshot's `generated_at` before a success heartbeat, and treat more than
+  24 hours without successful publication as overdue against the twelve-hour target.
 - [x] Standardize compact operational records and collector timings, with one
   shared recorder/schema and an explicit [logging and retention guide](docs/logging.md).
-  The independent monitor above still requires external account setup.
+  Third-party monitoring remains deferred as noted above.
 
 ### Language Coverage And Review
 
