@@ -919,7 +919,7 @@ class CliTests(unittest.TestCase):
         snapshot = {
             "schema_version": 3,
             "generated_at": "2026-08-17T12:00:00Z",
-            "refresh_interval_hours": 6,
+            "refresh_interval_hours": 12,
             "counts": {
                 "ok": 1,
                 "empty": 0,

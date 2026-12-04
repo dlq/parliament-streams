@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "schema_version": 3,
                         "generated_at": utc_timestamp(),
-                        "refresh_interval_hours": 6,
+                        "refresh_interval_hours": 12,
                         "channels": {},
                         "sources": {},
                         "counts": {

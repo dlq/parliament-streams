@@ -226,7 +226,7 @@ function renderFreshness() {
   if (!state.generatedAt) { elements.updated.textContent = `${st("guide")} · ${t("notAvailable")}`; elements.updated.classList.add("is-stale"); return; }
   const date = new Date(state.generatedAt);
   elements.updated.textContent = st("updated", { date: new Intl.DateTimeFormat(state.locale, { dateStyle: "medium", timeStyle: "short" }).format(date) });
-  elements.updated.classList.toggle("is-stale", Date.now() - date.valueOf() > 12 * 60 * 60 * 1000);
+  elements.updated.classList.toggle("is-stale", Date.now() - date.valueOf() > 24 * 60 * 60 * 1000);
   if (elements.updated.classList.contains("is-stale")) elements.updated.textContent += ` · ${st("stale")}`;
 }
 

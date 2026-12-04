@@ -231,7 +231,7 @@ class PagesVerificationTests(unittest.TestCase):
         self.assertNotIn("id-token: write", gate)
         self.assertIn("needs: verify_revision", deploy)
         self.assertEqual(workflow.count("ref: ${{ github.sha }}"), 2)
-        self.assertIn('cron: "17 */6 * * *"', workflow)
+        self.assertIn('cron: "17 */12 * * *"', workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("workflow_run:", workflow)
         self.assertIn("tools/verify_pages_revision.py", workflow)

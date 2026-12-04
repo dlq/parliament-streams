@@ -10,17 +10,22 @@ The canonical catalogue records official schedule pages in `epg_sources`.
 Typed Python parsers consume their HTML or JSON, while
 `parliament-streams schedules-collect` performs explicit network retrieval and
 writes a versioned `schedules.json` snapshot. GitHub Actions runs that collector
-on a requested six-hour schedule and includes the result in the Pages artifact.
+on a requested twelve-hour schedule and includes the result in the Pages artifact.
 GitHub may delay or drop scheduled triggers; use the snapshot's `generated_at`
 as the actual refresh time. See the [refresh recovery procedure](github-actions.md#when-workflows-run).
-The page reads
-only that same-origin static JSON; it never scrapes third-party sites.
+Treat the publication as overdue once that timestamp is more than 24 hours old;
+the Schedule page then marks the guide as out of date. The page reads only that
+same-origin static JSON; it never scrapes third-party sites.
 
 Schedule snapshot schema v3 stores a normalized rolling event list for each
 channel. Every event can record a stable or deterministic identifier, canonical
 UTC start/end timestamps, source timezone, status, official event URL, location,
 and language. The legacy Now/Next fields remain as a derived compatibility view
 for the static catalogue and programme guide.
+
+New snapshots publish `refresh_interval_hours: 12`. Schema v3 also accepts the
+earlier value `6` so previous cached snapshots can still supply last-good events
+during the transition. This compatibility does not change the current cadence.
 
 Each run records generation time, coverage range, event completeness, expected
 and populated channel counts, and per-source `ok`, `empty`, or `error` status.
@@ -45,7 +50,7 @@ the actual attempt's
 source as an error. Skipped probes do not extend the 24-hour last-good limit.
 The daily endpoint audit skips a source reviewed as blocked and reports that
 decision explicitly; recovery probes remain the scheduled collector's job.
-A successful fetch/parse resumes normal six-hour collection; other failures
+A successful fetch/parse resumes normal twelve-hour collection; other failures
 follow the usual schedule. Reviewed catalogue access metadata is updated after
 evidence of sustained recovery. See the [29 November access review](../reports/epg/2026-11-29-collector-access-review.md)
 and [4 December follow-up](../reports/epg/2026-12-04-refresh-and-collector-review.md).
@@ -344,7 +349,7 @@ sitting-only streams**. The latter includes the continuous channels plus
 sitting-only and event-based feeds, which may be offline between proceedings.
 Both playlists use the same technical eligibility checks.
 
-Pages generates IPTV exports after each six-hourly schedule collection:
+Pages generates IPTV exports after each twelve-hourly schedule collection:
 
 - `data/stable-hls.m3u`: validated, native-playback HLS with low/medium risk
   and `always_on` availability. Currently four channels: Brazil TV Camara,

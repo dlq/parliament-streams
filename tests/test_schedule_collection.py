@@ -17,6 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ScheduleCollectionTests(unittest.TestCase):
+    def test_legacy_six_hour_snapshot_remains_valid_after_cadence_change(self):
+        with patch.object(schedule_collection, "SCRAPERS", {}):
+            snapshot = schedule_collection.collect_schedules()
+        self.assertEqual(snapshot["refresh_interval_hours"], 12)
+        snapshot["refresh_interval_hours"] = 6
+        with tempfile.TemporaryDirectory() as directory:
+            schedule_collection.write_snapshot(Path(directory) / "previous.json", snapshot)
+
     def test_endpoint_audit_does_not_bypass_reviewed_access_demotion(self):
         catalogue = {
             "channels": [

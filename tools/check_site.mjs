@@ -1264,6 +1264,15 @@ try {
   await schedulePage.reload();
   await schedulePage.locator("#schedule-list tr").first().waitFor();
   assert.equal(await schedulePage.locator(".schedule-kind").count(), 0, "Mismatched quality snapshots cannot describe the current guide");
+  // Publication is overdue only after a full day, independently of retained
+  // source listings and the twelve-hour target collection cadence.
+  for (const [ageMs, overdue] of [[13 * 3600000, false], [24 * 3600000, false], [24 * 3600000 + 1, true]]) {
+    await schedulePage.clock.setFixedTime(new Date(Date.parse(coverageDate) + ageMs));
+    await schedulePage.reload();
+    await schedulePage.locator("#schedule-updated").filter({ hasText: "Updated" }).waitFor();
+    assert.equal(await schedulePage.locator("#schedule-updated").evaluate((element) => element.classList.contains("is-stale")), overdue);
+    if (overdue) assert.match(await schedulePage.locator("#schedule-updated").innerText(), /older than 24 hours/);
+  }
   await schedulePage.close();
 
   const mapPage = await context.newPage();

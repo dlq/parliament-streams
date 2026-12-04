@@ -79,7 +79,7 @@ class SourceMetrics(TypedDict):
 class ScheduleSnapshot(TypedDict):
     schema_version: Literal[3]
     generated_at: str
-    refresh_interval_hours: Literal[6]
+    refresh_interval_hours: Literal[6, 12]
     counts: dict[str, int]
     channels: dict[str, CollectedSchedule]
     sources: dict[str, SourceResult]
@@ -455,7 +455,7 @@ def collect_schedules(
     return {
         "schema_version": 3,
         "generated_at": timestamp,
-        "refresh_interval_hours": 6,
+        "refresh_interval_hours": 12,
         "counts": {
             **source_counts,
             "channels": len(channels),

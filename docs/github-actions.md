@@ -28,13 +28,18 @@ All times below are UTC. Every workflow also supports a manual Actions run.
 | [Catalogue Audit](../.github/workflows/catalogue-audit.yml) | Daily at 06:41; additional browser job on Sundays | Published-source health, schedules, supporting links and regression alerts |
 | [Candidate Discovery](../.github/workflows/candidate-discovery.yml) | First day of each month at 07:19 | Manifest findings and unverified viewing/programme page leads |
 | [Legislature Inventory Review](../.github/workflows/legislature-inventory-review.yml) | Fifth day of each month at 08:23 | Proposed inventory changes, evidence gaps and a retained comparison baseline |
-| [Deploy GitHub Pages](../.github/workflows/pages.yml) | Relevant `main` pushes and every six hours at minute 17 | Static site, current schedules, playlists and partial XMLTV guide |
+| [Deploy GitHub Pages](../.github/workflows/pages.yml) | Relevant `main` pushes and every twelve hours at minute 17 | Static site, current schedules, playlists and partial XMLTV guide |
 
 These are requested schedules, not delivery guarantees. GitHub can delay or drop
 scheduled triggers under load. Check run creation/start times separately from
 job duration: a missing run cannot be fixed by increasing the collector timeout
 or changing job concurrency. The workflow must also remain active on the default
 branch. See [GitHub's scheduling limitations](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows).
+
+The target refresh interval is twelve hours, at 00:17 and 12:17 UTC. Treat a
+snapshot more than 24 hours old as overdue; this is also the Schedule page's
+age-warning threshold. Per-source access cooldowns are separate from publication
+freshness. An independent missed-run alert remains planned, not configured.
 
 For an overdue Pages refresh, compare the live `data/schedules.json.generated_at`
 with the latest successful Pages run, then dispatch the existing workflow:

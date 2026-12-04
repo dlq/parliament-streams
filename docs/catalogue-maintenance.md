@@ -35,7 +35,7 @@ after changes reach `main`. [Dated review and activation follow-up](../reports/h
 
 ## Deploy Reviewed Changes
 
-Relevant pushes, manual runs and the six-hour schedule trigger Pages. Its
+Relevant pushes, manual runs and the twelve-hour schedule trigger Pages. Its
 checkout is pinned to the triggering SHA. Before assembly, the workflow requires
 the latest trusted CI and CodeQL runs for that exact current `main` revision to
 succeed; it repeats the revision/check gate immediately before publication.
@@ -300,7 +300,7 @@ Portugal open-data adapter does; do not persist opaque download tokens in the
 catalogue.
 
 The shared collector writes `data/schedules.json` locally. GitHub Actions writes
-the same snapshot directly into the Pages artifact every six hours without
+the same snapshot directly into the Pages artifact every twelve hours without
 committing transient events. The European Parliament's Next.js data URL
 contains a deployment-specific build ID and must be updated in its Python
 scraper when the official site deploys a new build. A source failure is recorded

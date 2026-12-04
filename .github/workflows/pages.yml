@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */12 * * *"
   push:
     branches: [main]
     paths:

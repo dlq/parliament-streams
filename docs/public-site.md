@@ -102,7 +102,7 @@ contribution links to suggest a missing body or provide official evidence for
 a correction, including unresolved legislative-authority questions.
 
 Its dedicated programme guide presents the latest
-six-hourly schedule snapshot as compact Now/Next channel listings, with
+twelve-hourly schedule snapshot as compact Now/Next channel listings, with
 jurisdiction and listing-status filters, viewer-local times, explicit
 freshness warnings, and playback handoff for eligible channels. Entries that
 link out also offer the recorded official viewing page directly.
@@ -199,7 +199,7 @@ schedule snapshot. After assembly, `tools/version_site_assets.mjs` fingerprints
 HTML references to JavaScript and CSS by file content to avoid stale-script
 failures such as the Safari catalogue-loading issue. Map geometry URLs also
 carry explicit versions.
-It runs after relevant pushes, on demand, and every six hours at 17 minutes
+It runs after relevant pushes, on demand, and every twelve hours at 17 minutes
 past the hour. Publication requires successful CI and CodeQL for the exact
 current `main` SHA, checked before assembly and again immediately before
 deployment. Both jobs pin their checkout to that SHA; a failed or missing check,

@@ -164,10 +164,12 @@ findings and implemented changes. Remaining verification:
   Jurisdiction/listing filters are now shareable. Complete the
   [Now/Next freshness review #59](https://github.com/dlq/parliament-streams/issues/59)
   before expanding dated browsing.
-- [ ] Evaluate an independent freshness monitor or external trigger for overdue
-  schedule publication. GitHub's six-hour cron is best effort; delayed/missing
-  triggers on 2026-12-01–04 left gaps of roughly a day despite successful,
-  three-minute deployments. Keep the existing exact-revision publication gates.
+- [ ] Add an independent missed-run alert (for example, Healthchecks.io) for
+  schedule publication. Target a twelve-hour refresh and alert when no successful
+  publication has occurred for more than 24 hours. Verify the live snapshot's
+  `generated_at`; if using a heartbeat, send it only after successful publication.
+  GitHub cron is best effort, so another Actions cron must not be the sole monitor.
+  Keep the existing exact-revision publication gates and manual refresh recovery.
 
 ### Language Coverage And Review
 

@@ -31,7 +31,7 @@ credits. No installation is needed to browse the site or use the public files.
 
 Playlists link to the original streams. Guide coverage is partial; a viewing
 source does not automatically qualify for IPTV or XMLTV. Scheduled collection
-and export run every six hours. The catalogue and schedule pages include copy
+and export run every twelve hours. The catalogue and schedule pages include copy
 buttons and VLC instructions; prefer the `.m3u` channel lists for VLC.
 
 ## Contribute

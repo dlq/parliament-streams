@@ -52,7 +52,7 @@ class IPTVTests(unittest.TestCase):
             {
                 "schema_version": 3,
                 "generated_at": "2026-10-07T12:00:00Z",
-                "refresh_interval_hours": 6,
+                "refresh_interval_hours": 12,
                 "channels": {},
                 "sources": {},
                 "counts": {key: 0 for key in schema["properties"]["counts"]["required"]},

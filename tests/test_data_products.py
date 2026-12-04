@@ -93,7 +93,7 @@ class DataProductTests(unittest.TestCase):
             {
                 "schema_version": 3,
                 "generated_at": timestamp,
-                "refresh_interval_hours": 6,
+                "refresh_interval_hours": 12,
                 "counts": counts,
                 "channels": {
                     self.channel["id"]: {
