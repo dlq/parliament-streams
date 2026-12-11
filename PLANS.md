@@ -224,6 +224,9 @@ supported locale; key completeness does not establish linguistic quality.
   Search. Prefer hosted service to avoid server maintenance; document collection
   in Data and methods and verify page views across in-site navigation without
   double-counting. Keep collection limited to basic aggregate statistics.
+  Integration prepared and browser-validated for `dlq.goatcounter.com`; publish
+  and verify live counts before marking complete. Review the new localized privacy copy with
+  fluent speakers, particularly the existing Inuktitut review queue.
 - [ ] Prepare useful country/legislature pages and a concise About/methodology page
   only when they add substantive source information. Keep technical SEO and
   [search-visibility guidance](docs/search-visibility.md) current.

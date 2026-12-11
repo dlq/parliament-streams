@@ -379,7 +379,7 @@
     "methodSchedules": "採集器區分空列表與請求失敗，並標記保留的舊資料。來源時區統一為 UTC，網站顯示本地時間。會議行事曆並不自動構成電視節目指南。",
     "colophonTitle": "網站製作說明",
     "colophonBuild": "靜態 HTML、CSS 和 JavaScript 網站，由 Python 工具依維護資料產生，透過 GitHub Actions 和 GitHub Pages 發布。D3 繪製地圖，HLS.js 支援相容影片播放。標題使用 Georgia 及系統備用字型。",
-    "colophonPrivacy": "無帳戶、專案使用分析或串流代理。介面語言保存在本機瀏覽器中。播放可能連接官方廣播機構或服務商，其隱私條款也適用。",
+    "colophonPrivacy": "無帳戶或串流代理。GoatCounter 在不使用 Cookie 的情況下彙整造訪統計。介面語言保存在本機瀏覽器中。播放可能連接官方廣播機構或服務商，其隱私條款也適用。",
     "colophonCredits": "專案程式碼採用 BSD 三條款授權。圖像、旗幟、地圖、圖示和函式庫保留各自的署名及授權。廣播和來源資料權利另行處理。",
     "contentsLabel": "本頁內容"
   },

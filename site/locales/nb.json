@@ -379,7 +379,7 @@
     "methodSchedules": "Innsamlere skiller tomme lister fra mislykkede forespørsler og markerer beholdte gamle data. Kildetidssoner normaliseres til UTC; nettstedet viser lokal tid. En møtekalender er ikke automatisk en TV-programoversikt.",
     "colophonTitle": "Kolofon",
     "colophonBuild": "Et statisk HTML-, CSS- og JavaScript-nettsted, bygget fra vedlikeholdte data med Python-verktøy og publisert via GitHub Actions og GitHub Pages. D3 tegner kartet; HLS.js støtter kompatibel video. Overskrifter bruker Georgia med systemskrifter som reserve.",
-    "colophonPrivacy": "Ingen kontoer, prosjektanalyse eller strømproxy. Språk lagres lokalt i nettleseren. Avspilling kan kontakte den offisielle kringkasteren eller leverandøren; deres personvernvilkår gjelder også.",
+    "colophonPrivacy": "Ingen kontoer eller strømproxy. GoatCounter samler aggregert besøksstatistikk uten informasjonskapsler. Språk lagres lokalt i nettleseren. Avspilling kan kontakte den offisielle kringkasteren eller leverandøren; deres personvernvilkår gjelder også.",
     "colophonCredits": "Prosjektkoden bruker BSD-lisensen med tre klausuler. Bilder, flagg, kart, ikoner og biblioteker beholder egne krediteringer og lisenser. Rettigheter til sendinger og kildedata er separate.",
     "contentsLabel": "På denne siden"
   },

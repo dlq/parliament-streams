@@ -379,7 +379,7 @@
     "methodSchedules": "Kogujad eristavad tühje loendeid nurjunud päringutest ja märgivad säilitatud vanad andmed aegunuks. Allika ajavöönd teisendatakse UTC-ks; veebileht näitab kohalikku aega. Koosolekukalender ei ole automaatselt telekava.",
     "colophonTitle": "Teave veebilehe kohta",
     "colophonBuild": "Staatiline HTML-i, CSS-i ja JavaScripti veebileht, mis koostatakse hooldatud andmetest Pythoni tööriistadega ning avaldatakse GitHub Actionsi ja GitHub Pagesi kaudu. D3 joonistab kaardi; HLS.js toetab sobivat videot. Pealkirjades kasutatakse Georgiat ja süsteemifontide varuvalikuid.",
-    "colophonPrivacy": "Kontosid, projekti analüütikat ega voopuhverserverit pole. Keel salvestatakse kohalikult brauserisse. Esitamine võib ühenduda ametliku ringhäälingu või teenusepakkujaga, kelle privaatsustingimused samuti kehtivad.",
+    "colophonPrivacy": "Kontosid ega voopuhverserverit pole. GoatCounter kogub koondatud külastusstatistikat ilma küpsisteta. Keel salvestatakse kohalikult brauserisse. Esitamine võib ühenduda ametliku ringhäälingu või teenusepakkujaga, kelle privaatsustingimused samuti kehtivad.",
     "colophonCredits": "Projekti kood kasutab kolme klausliga BSD-litsentsi. Pildid, lipud, kaardid, ikoonid ja teegid säilitavad oma viited ja litsentsid. Saadete ja lähteandmete õigused on eraldi.",
     "contentsLabel": "Sellel lehel"
   },

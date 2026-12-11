@@ -380,7 +380,7 @@
     "methodSchedules": "Kollektoren unterscheiden leere Listen von fehlgeschlagenen Anfragen und markieren übernommene ältere Daten. Quellzeitzonen werden in UTC umgerechnet; die Website zeigt Ortszeit an. Ein Sitzungskalender ist nicht automatisch ein Fernsehprogramm.",
     "colophonTitle": "Kolophon",
     "colophonBuild": "Eine statische Website aus HTML, CSS und JavaScript, mit Python-Werkzeugen aus gepflegten Daten erstellt und über GitHub Actions und GitHub Pages veröffentlicht. D3 zeichnet die Karte; HLS.js unterstützt kompatible Videos. Überschriften nutzen Georgia mit Systemschrift-Ersatz.",
-    "colophonPrivacy": "Keine Konten, Projektanalysen oder Streamproxies. Die Sprache wird lokal im Browser gespeichert. Wiedergabe kann den offiziellen Sender oder Anbieter kontaktieren; dessen Datenschutzbedingungen gelten zusätzlich.",
+    "colophonPrivacy": "Keine Konten oder Stream-Proxys. GoatCounter erfasst zusammengefasste Besuchsstatistiken ohne Cookies. Die Sprache wird lokal im Browser gespeichert. Wiedergabe kann den offiziellen Sender oder Anbieter kontaktieren; dessen Datenschutzbedingungen gelten zusätzlich.",
     "colophonCredits": "Der Projektcode verwendet die BSD-Lizenz mit drei Klauseln. Bilder, Flaggen, Karten, Symbole und Bibliotheken behalten eigene Quellenangaben und Lizenzen. Rechte an Sendungen und Quelldaten werden getrennt behandelt.",
     "contentsLabel": "Auf dieser Seite"
   },

@@ -379,7 +379,7 @@
     "methodSchedules": "Sběrače odlišují prázdné seznamy od neúspěšných požadavků a označují ponechaná stará data. Časová pásma zdrojů se převádějí na UTC; web zobrazuje místní čas. Kalendář jednání není automaticky televizním programem.",
     "colophonTitle": "Tiráž",
     "colophonBuild": "Statický web HTML, CSS a JavaScript, vytvářený z udržovaných dat nástroji Python a publikovaný přes GitHub Actions a GitHub Pages. D3 kreslí mapu; HLS.js podporuje kompatibilní video. Nadpisy používají Georgii se systémovými náhradami.",
-    "colophonPrivacy": "Bez účtů, projektové analytiky či proxy přenosů. Jazyk se ukládá místně v prohlížeči. Přehrávání může kontaktovat oficiálního vysílatele nebo poskytovatele, jehož podmínky soukromí také platí.",
+    "colophonPrivacy": "Bez účtů či proxy přenosů. GoatCounter počítá návštěvy souhrnně a bez cookies. Jazyk se ukládá místně v prohlížeči. Přehrávání může kontaktovat oficiálního vysílatele nebo poskytovatele, jehož podmínky soukromí také platí.",
     "colophonCredits": "Kód projektu používá tříklauzulovou licenci BSD. Obrázky, vlajky, mapy, ikony a knihovny si zachovávají vlastní uvedení zdrojů a licence. Práva na vysílání a zdrojová data jsou samostatná.",
     "contentsLabel": "Na této stránce"
   },

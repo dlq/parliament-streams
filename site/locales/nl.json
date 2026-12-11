@@ -379,7 +379,7 @@
     "methodSchedules": "Verzamelaars onderscheiden lege lijsten van mislukte verzoeken en markeren behouden oude gegevens. Brontijdzones worden naar UTC omgerekend; de website toont lokale tijd. Een vergaderkalender is niet automatisch een televisieprogrammagids.",
     "colophonTitle": "Colofon",
     "colophonBuild": "Een statische HTML-, CSS- en JavaScript-site, opgebouwd uit onderhouden gegevens met Python-tools en gepubliceerd via GitHub Actions en GitHub Pages. D3 tekent de kaart; HLS.js ondersteunt compatibele video. Koppen gebruiken Georgia met systeemlettertypen als alternatief.",
-    "colophonPrivacy": "Geen accounts, projectanalyses of streamproxy. De taal wordt lokaal in de browser opgeslagen. Afspelen kan de officiële omroep of aanbieder benaderen; hun privacyvoorwaarden gelden ook.",
+    "colophonPrivacy": "Geen accounts of streamproxy. GoatCounter verzamelt geaggregeerde bezoekstatistieken zonder cookies. De taal wordt lokaal in de browser opgeslagen. Afspelen kan de officiële omroep of aanbieder benaderen; hun privacyvoorwaarden gelden ook.",
     "colophonCredits": "De projectcode gebruikt de BSD-licentie met drie clausules. Afbeeldingen, vlaggen, kaarten, pictogrammen en bibliotheken behouden hun eigen bronvermelding en licenties. Uitzend- en brongegevensrechten staan daar los van.",
     "contentsLabel": "Op deze pagina"
   },

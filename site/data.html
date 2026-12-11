@@ -5,6 +5,7 @@
     <meta name="parliament-locale-version" content="local">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="An open source project documenting legislatures, official broadcasts and programme data.">
     <title>Data and methods · Parliament Streams</title>
     <link rel="canonical" href="https://dlq.ca/parliament-streams/data.html">
@@ -149,7 +150,7 @@
         <h2 id="data-colophon-title" data-project-text="colophonTitle">Colophon</h2>
         <p class="data-colophon-byline"><a href="https://github.com/dlq" rel="author">Darcy Quesnel</a> · <a href="https://github.com/dlq/parliament-streams">dlq/parliament-streams</a></p>
         <p data-project-text="colophonBuild">A static HTML, CSS and JavaScript site, built from maintained data with Python tools and published through GitHub Actions and GitHub Pages. D3 draws the map; HLS.js supports compatible video playback. Headings use Georgia with system-font fallbacks.</p>
-        <p data-project-text="colophonPrivacy">No accounts, project analytics or stream proxy. Interface language is stored locally in your browser. Choosing playback can contact the official broadcaster or provider, whose privacy terms also apply.</p>
+        <p data-project-text="colophonPrivacy">No accounts or stream proxy. GoatCounter counts aggregate visits without cookies. Interface language is stored locally in your browser. Choosing playback can contact the official broadcaster or provider, whose privacy terms also apply.</p>
         <p data-project-text="colophonCredits">Project code uses the BSD 3-Clause licence. Images, flags, maps, icons and bundled libraries retain their own credits and licences. Broadcast and source-data rights are separate.</p>
         <div class="data-doc-links">
           <a href="https://github.com/dlq/parliament-streams/blob/main/LICENSE" hreflang="en" lang="en">BSD-3-Clause</a>
@@ -171,6 +172,7 @@
     </footer>
     <aside class="detail-panel" id="detail-panel" aria-label="Source viewer" hidden></aside>
 
+    <script defer src="analytics.js"></script>
     <script defer src="navigation.js?v=20261026-floating-viewer"></script>
     <script defer src="seo.js?v=20261026-floating-viewer"></script>
     <script defer src="data-loader.js"></script>

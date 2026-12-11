@@ -379,7 +379,7 @@
     "methodSchedules": "Collectors distinguish empty listings from failed requests and mark retained data as stale. Source timezones are normalized to UTC; the website displays your local time. A meeting calendar is not automatically a television programme guide.",
     "colophonTitle": "Colophon",
     "colophonBuild": "A static HTML, CSS and JavaScript site, built from maintained data with Python tools and published through GitHub Actions and GitHub Pages. D3 draws the map; HLS.js supports compatible video playback. Headings use Georgia with system-font fallbacks.",
-    "colophonPrivacy": "No accounts, project analytics or stream proxy. Interface language is stored locally in your browser. Choosing playback can contact the official broadcaster or provider, whose privacy terms also apply.",
+    "colophonPrivacy": "No accounts or stream proxy. GoatCounter counts aggregate visits without cookies. Interface language is stored locally in your browser. Choosing playback can contact the official broadcaster or provider, whose privacy terms also apply.",
     "colophonCredits": "Project code uses the BSD 3-Clause licence. Images, flags, maps, icons and bundled libraries retain their own credits and licences. Broadcast and source-data rights are separate.",
     "contentsLabel": "On this page"
   },

@@ -379,7 +379,7 @@
     "methodSchedules": "采集器区分空列表与请求失败，并标记保留的旧数据。来源时区统一为 UTC，网站显示本地时间。会议日历并不自动构成电视节目指南。",
     "colophonTitle": "网站制作说明",
     "colophonBuild": "静态 HTML、CSS 和 JavaScript 网站，由 Python 工具根据维护数据生成，通过 GitHub Actions 和 GitHub Pages 发布。D3 绘制地图，HLS.js 支持兼容视频播放。标题使用 Georgia 及系统备用字体。",
-    "colophonPrivacy": "无账户、项目使用分析或流代理。界面语言保存在本地浏览器中。播放可能连接官方广播机构或服务商，其隐私条款也适用。",
+    "colophonPrivacy": "无账户或流代理。GoatCounter 在不使用 Cookie 的情况下汇总访问统计。界面语言保存在本地浏览器中。播放可能连接官方广播机构或服务商，其隐私条款也适用。",
     "colophonCredits": "项目代码采用 BSD 三条款许可证。图像、旗帜、地图、图标和库保留各自的署名及许可证。广播和来源数据权利另行处理。",
     "contentsLabel": "本页内容"
   },

@@ -379,7 +379,7 @@
     "methodSchedules": "Kerääjät erottavat tyhjät listat epäonnistuneista pyynnöistä ja merkitsevät säilytetyt vanhat tiedot. Lähteiden aikavyöhykkeet muunnetaan UTC-ajaksi; sivusto näyttää paikallisen ajan. Kokouskalenteri ei automaattisesti ole televisio-ohjelmaopas.",
     "colophonTitle": "Tietoa sivustosta",
     "colophonBuild": "Staattinen HTML-, CSS- ja JavaScript-sivusto, joka rakennetaan ylläpidetyistä tiedoista Python-työkaluilla ja julkaistaan GitHub Actionsilla ja GitHub Pagesilla. D3 piirtää kartan; HLS.js tukee yhteensopivaa videota. Otsikot käyttävät Georgiaa ja järjestelmäfonttien varavaihtoehtoja.",
-    "colophonPrivacy": "Ei tilejä, projektin analytiikkaa tai suoratoistovälitystä. Kieli tallennetaan paikallisesti selaimeen. Toisto voi ottaa yhteyttä viralliseen lähettäjään tai palveluntarjoajaan, jonka tietosuojaehdot myös pätevät.",
+    "colophonPrivacy": "Ei käyttäjätilejä eikä suoratoistovälitystä. GoatCounter kerää koottuja käyntitilastoja ilman evästeitä. Kieli tallennetaan paikallisesti selaimeen. Toisto voi ottaa yhteyttä viralliseen lähettäjään tai palveluntarjoajaan, jonka tietosuojaehdot myös pätevät.",
     "colophonCredits": "Projektin koodi käyttää kolmikohtaista BSD-lisenssiä. Kuvat, liput, kartat, kuvakkeet ja kirjastot säilyttävät omat lähdemerkintänsä ja lisenssinsä. Lähetysten ja lähdeaineistojen oikeudet ovat erillisiä.",
     "contentsLabel": "Tällä sivulla"
   },

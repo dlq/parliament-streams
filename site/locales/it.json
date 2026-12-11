@@ -380,7 +380,7 @@
     "methodSchedules": "I raccoglitori distinguono elenchi vuoti da richieste fallite e segnalano i dati vecchi conservati. I fusi delle fonti sono normalizzati in UTC; il sito mostra l’ora locale. Un calendario di riunioni non è automaticamente un palinsesto televisivo.",
     "colophonTitle": "Colophon",
     "colophonBuild": "Sito statico HTML, CSS e JavaScript, generato da dati mantenuti con strumenti Python e pubblicato con GitHub Actions e GitHub Pages. D3 disegna la mappa; HLS.js supporta video compatibili. I titoli usano Georgia con alternative di sistema.",
-    "colophonPrivacy": "Nessun account, analisi del progetto o proxy dei flussi. La lingua è memorizzata localmente nel browser. La riproduzione può contattare l’emittente o il fornitore ufficiale, le cui condizioni di riservatezza si applicano a loro volta.",
+    "colophonPrivacy": "Nessun account o proxy dei flussi. GoatCounter raccoglie statistiche aggregate delle visite senza cookie. La lingua è memorizzata localmente nel browser. La riproduzione può contattare l’emittente o il fornitore ufficiale, le cui condizioni di riservatezza si applicano a loro volta.",
     "colophonCredits": "Il codice usa la licenza BSD a tre clausole. Immagini, bandiere, mappe, icone e librerie mantengono crediti e licenze propri. I diritti sulle trasmissioni e sui dati originali sono distinti.",
     "contentsLabel": "In questa pagina"
   },

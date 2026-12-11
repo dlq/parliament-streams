@@ -126,5 +126,6 @@ Project code uses the [BSD 3-Clause licence](LICENSE). Broadcasters’ video,
 audio, schedules, images and map data retain their own conditions; a public URL
 or play button is not a reuse licence. See [source rights](docs/source-rights-and-permissions.md)
 and [asset credits](https://dlq.ca/parliament-streams/data.html#data-colophon-title).
-The site has no accounts, analytics, stream proxy or rebroadcast backend;
-[privacy notes](PRIVACY.md) explain third-party playback requests.
+The site has no visitor accounts, stream proxy or rebroadcast backend.
+[Privacy notes](PRIVACY.md) explain aggregate GoatCounter statistics and
+third-party playback requests.

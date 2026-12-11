@@ -379,7 +379,7 @@
     "methodSchedules": "Pengumpul membedakan daftar kosong dari permintaan gagal dan menandai data tersimpan sebagai usang. Zona waktu sumber dinormalkan ke UTC; situs menampilkan waktu lokal Anda. Kalender rapat tidak otomatis menjadi panduan program televisi.",
     "colophonTitle": "Kolofon",
     "colophonBuild": "Situs HTML, CSS, dan JavaScript statis, dibangun dari data yang dipelihara dengan alat Python dan diterbitkan melalui GitHub Actions serta GitHub Pages. D3 menggambar peta; HLS.js mendukung pemutaran video yang kompatibel. Judul menggunakan Georgia dengan font sistem sebagai cadangan.",
-    "colophonPrivacy": "Tidak ada akun, analitik milik proyek, atau proksi siaran. Bahasa antarmuka disimpan secara lokal di peramban Anda. Memilih pemutaran dapat menghubungi penyiar atau penyedia resmi, yang ketentuan privasinya juga berlaku.",
+    "colophonPrivacy": "Tidak ada akun atau proksi siaran. GoatCounter mengumpulkan statistik kunjungan agregat tanpa kuki. Bahasa antarmuka disimpan secara lokal di peramban Anda. Memilih pemutaran dapat menghubungi penyiar atau penyedia resmi, yang ketentuan privasinya juga berlaku.",
     "colophonCredits": "Kode proyek menggunakan lisensi BSD 3-Clause. Gambar, bendera, peta, ikon, dan pustaka yang disertakan tetap memiliki atribusi dan lisensinya masing-masing. Hak atas siaran dan data sumber terpisah.",
     "contentsLabel": "Di halaman ini"
   },

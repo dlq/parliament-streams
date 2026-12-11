@@ -179,8 +179,9 @@ filtering, sorting, resizing, minimising and changing page do not tear down medi
 The mobile sheet uses the same viewer DOM with the existing responsive controls.
 Source URLs, page URLs and programme data keep their existing separate contracts.
 
-There is no server-side proxy, transcoder, database, account system, analytics
-pipeline, or request-time scraper.
+There is no server-side proxy, transcoder, database, visitor account system or
+request-time scraper. The small shared `analytics.js` loader sends aggregate
+page counts to hosted GoatCounter on the production site only; see [privacy](../PRIVACY.md).
 
 ## Source Types
 

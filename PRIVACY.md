@@ -1,8 +1,33 @@
 # Privacy
 
 Parliament Streams is a documentation and data repository with a static GitHub Pages
-catalogue. It does not operate user accounts, analytics, telemetry, push
-notifications, a server-side stream proxy, or a sync backend.
+catalogue. It does not operate visitor accounts, push notifications, a server-side
+stream proxy, or a sync backend.
+
+## Aggregate visitor statistics
+
+The published site uses the free hosted [GoatCounter](https://www.goatcounter.com/)
+service for aggregate page counts, visitor estimates and referring sites. The
+project sends only one of its five public page paths, a fixed page title and the
+origin of an external referrer. Query strings, fragments, search terms, selected
+sources, viewing activity and custom click events are not sent. In-page navigation
+counts page changes, while language and filter changes do not create pageviews.
+
+No analytics cookies or project visitor identifiers are stored in your browser.
+GoatCounter necessarily receives network/browser information and uses IP address
+and browser information temporarily to estimate repeat visits. Its
+[privacy policy](https://www.goatcounter.com/help/privacy) describes aggregate
+storage and temporary processing; these statistics are estimates, not a census.
+The dashboard is private to logged-in account users. Individual-pageview storage
+and language collection are disabled in the account settings. Aggregate browser,
+system, screen-size, country and regional breakdowns are enabled. Aggregate data
+currently has no automatic expiry; individual-pageview storage should remain disabled.
+
+The integration does not run on local previews or in frames and respects Do Not
+Track and Global Privacy Control. A blocked or unavailable analytics script does
+not prevent site use. No visitor statistics are added to public operational logs.
+
+## Hosting, language and playback
 
 The static page is served by GitHub Pages. It loads the catalogue JSON from the
 same published repository. HLS.js and D3 are served from that same origin.
