@@ -219,14 +219,16 @@ supported locale; key completeness does not establish linguistic quality.
   Google Search Console and submitted `sitemap.xml` on 2026-11-21.
 - [ ] Review Search Console indexing for all five public pages and initial search
   performance once Google has processed the property and sitemap.
-- [ ] Add [GoatCounter](https://www.goatcounter.com/) for lightweight,
-  privacy-respecting visitor counts, popular pages and referrals beyond Google
-  Search. Prefer hosted service to avoid server maintenance; document collection
-  in Data and methods and verify page views across in-site navigation without
-  double-counting. Keep collection limited to basic aggregate statistics.
-  Integration prepared and browser-validated for `dlq.goatcounter.com`; publish
-  and verify live counts before marking complete. Review the new localized privacy copy with
-  fluent speakers, particularly the existing Inuktitut review queue.
+- [x] Integrated hosted [GoatCounter](https://www.goatcounter.com/) at
+  `dlq.goatcounter.com` for basic aggregate visitor statistics on 2026-12-11.
+  Documented collection in Data and methods and `PRIVACY.md`, verified that the
+  dashboard is private and individual-pageview storage is disabled, and confirmed live
+  Catalogue and Data and methods visits after deployment. Browser tests verify
+  in-site navigation without double-counting language or filter changes.
+  Filter dashboard paths by `/parliament-streams` to separate project traffic
+  from the personal homepage using the same account.
+- [ ] Review the localized GoatCounter privacy copy with fluent speakers,
+  particularly the existing Inuktitut review queue (#63).
 - [ ] Prepare useful country/legislature pages and a concise About/methodology page
   only when they add substantive source information. Keep technical SEO and
   [search-visibility guidance](docs/search-visibility.md) current.
