@@ -48,7 +48,11 @@ class KnessetGuideTests(unittest.TestCase):
         self.assertEqual(events[0]["start"], "2026-10-26T19:00:00Z")
         self.assertEqual(events[1]["start"], "2026-10-26T23:00:00Z")
         self.assertEqual(events[2]["start"], "2026-10-27T00:00:00Z")
-        with self.assertRaisesRegex(ValueError, "rollover"):
+        with self.assertRaisesRegex(
+            ValueError,
+            r"rollover.*programme bad \(00:30-02:00\) on 2026-10-26, "
+            r"previous start 2026-10-26T21:00:00, previous end 2026-10-27T01:00:00",
+        ):
             self.events([rows[0], ("bad", rows[1][1], "00:30-02:00", "לא ידוע")])
 
     def test_dst_gap_and_fold_stay_unresolved_while_known_offsets_change(self):

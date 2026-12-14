@@ -1189,7 +1189,8 @@
           "url": "https://www.knesset.tv/%D7%A2%D7%9B%D7%A9%D7%99%D7%95-%D7%9E%D7%A0%D7%92%D7%9F-%D7%91%D7%A2%D7%A8%D7%95%D7%A5/",
           "method": "GET",
           "kind": "dated_linear_broadcast_guide",
-          "scraper_status": "implemented"
+          "scraper_status": "implemented",
+          "notes": "Review 2026-12-14: hosted collection reported an ambiguous broadcast-day rollover; retained listings are stale and expire after 24 hours. A current local fetch parsed 93 events, but does not establish hosted recovery or the cause of the earlier failure. Reject ambiguous dates rather than guessing programme times. See reports/epg/2026-12-14-source-health-review.md."
         },
         {
           "scraper": "planned",
@@ -4028,7 +4029,7 @@
           "url": "https://www.parliamentarytv.org.tw/api/get_program.php",
           "method": "GET",
           "kind": "official_two_channel_programme_api",
-          "notes": "Access review 2026-12-04: seven consecutive failed hosted collection attempts since the last success at 2026-11-28T08:01:16Z; the latest attempt returned HTTP 403. No last-good listings remain. Demoted from intermittent access with daily probes to blocked access with weekly recovery probes after HTTP 403. Local HTTP success does not establish hosted availability. Keep official viewing links; recovery requires sustained successful hosted collection before reviewing this classification. Evidence: reports/epg/2026-12-04-refresh-and-collector-review.md.",
+          "notes": "Access review 2026-12-04: seven consecutive failed hosted collection attempts since the last success at 2026-11-28T08:01:16Z; the latest attempt returned HTTP 403. No last-good listings remain. Demoted from intermittent access with daily probes to blocked access with weekly recovery probes after HTTP 403. Local HTTP success does not establish hosted availability. Keep official viewing links; recovery requires sustained successful hosted collection before reviewing this classification. Evidence: reports/epg/2026-12-04-refresh-and-collector-review.md. Hosted review 2026-12-14: eight actual failed attempts; the latest attempt on 2026-12-11 returned HTTP 403. Collection is in cooldown until 2026-12-18T17:32:30Z, not a new request failure. Blocked status remains appropriate.",
           "access_status": "blocked"
         }
       ],
@@ -7271,7 +7272,7 @@
           "kind": "session_icalendar",
           "scraper": "new-york-senate-calendar",
           "scraper_status": "implemented",
-          "notes": "Access review 2026-11-29: hosted collection has 100 consecutive failures, most recently HTTP 403. Cloudflare challenges were confirmed on GitHub-hosted Linux and macOS on 2026-11-20; local success does not establish supported hosted access. Demoted to weekly recovery probes after HTTP 403. Automatic schedules are unavailable; retain official viewing/calendar links. Restore normal collection only after a supported access route is verified. Evidence: reports/epg/2026-11-29-collector-access-review.md.",
+          "notes": "Access review 2026-11-29: hosted collection has 100 consecutive failures, most recently HTTP 403. Cloudflare challenges were confirmed on GitHub-hosted Linux and macOS on 2026-11-20; local success does not establish supported hosted access. Demoted to weekly recovery probes after HTTP 403. Automatic schedules are unavailable; retain official viewing/calendar links. Restore normal collection only after a supported access route is verified. Evidence: reports/epg/2026-11-29-collector-access-review.md. Hosted review 2026-12-14: 103 consecutive failures; latest HTTP 403 at 2026-12-14T03:48:53Z. Blocked status and weekly recovery probes remain appropriate.",
           "access_status": "blocked"
         }
       ],
@@ -10089,10 +10090,9 @@
       ],
       "permission": {
         "status": "personal_use_pending_review",
-        "summary": "The reviewed official viewing pages designate public access, but no independent audiovisual reuse grant was established. Institutional ownership and working platform playback are not permission to extract, embed or redistribute media.",
+        "summary": "The reviewed official viewing pages designate public access, but no independent audiovisual reuse grant was established. Institutional ownership and working platform playback are not permission to extract, embed or redistribute media. Rechecked 2026-12-14: the terms-of-use URL advertised in the official homepage footer still returns HTTP 404; it is not usable permission evidence.",
         "evidence": [
-          "https://camaradediputados.gob.do/",
-          "https://camaradediputados.gob.do/terminos-de-uso"
+          "https://camaradediputados.gob.do/"
         ],
         "recommendation": "Open the official viewing service. Retain link-out playback; media reuse and an implemented XMLTV parser require their own evidence."
       },

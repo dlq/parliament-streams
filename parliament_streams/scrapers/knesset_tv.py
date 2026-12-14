@@ -101,7 +101,12 @@ def _day_events(day: date, rows: list[Programme]) -> list[ScheduleEvent]:
             # E.g. Monday 23:00–00:00 followed by 00:00–01:00 is Tuesday.
             # A bare clock rollback without that explicit boundary stays a hold.
             if previous_end != advanced or advanced.date() != calendar_day + timedelta(days=1):
-                raise ValueError("Knesset broadcast-day rollover lacks an explicit time boundary")
+                raise ValueError(
+                    "Knesset broadcast-day rollover lacks an explicit time boundary: "
+                    f"programme {row['id']} ({row['time_range']}) on {day.isoformat()}, "
+                    f"previous start {previous_start.isoformat()}, "
+                    f"previous end {previous_end.isoformat() if previous_end else 'unknown'}"
+                )
             calendar_day = advanced.date()
             wall_start = advanced
         wall_end = _clock(calendar_day, parts[1])
