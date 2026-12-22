@@ -22,6 +22,12 @@ class ScheduleIssuePolicyTests(unittest.TestCase):
             "second-error": {"status": "error", "consecutive_failures": 2},
             "cold-baseline-error": {"status": "error", "consecutive_failures": 0},
             "no-data": {"status": "empty", "consecutive_failures": 0},
+            "deferred": {
+                "status": "error",
+                "consecutive_failures": 10,
+                "error": "HTTP 403",
+                "outcome_detail": "access_retry_pending",
+            },
         }
         self.assertEqual(build_schedule_issue_plan({"sources": sources}), {"actions": []})
 

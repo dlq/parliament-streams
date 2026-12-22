@@ -26,6 +26,9 @@ def build_schedule_issue_plan(snapshot: dict[str, Any]) -> dict[str, Any]:
         error = source.get("error")
         if error is not None and not isinstance(error, str):
             raise ValueError(f"Invalid schedule error for {source_id}")
+        if source.get("outcome_detail") == "access_retry_pending":
+            # Keep the issue linked to the last actual probe.
+            continue
         if status == "error" and failures >= 3:
             action = "open"
         elif status == "ok":

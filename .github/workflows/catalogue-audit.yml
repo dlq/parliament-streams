@@ -204,7 +204,7 @@ jobs:
               jq -r --arg title "$title" '.[] | select(.title == $title) | .number')
             if [[ "$action" == "open" ]]; then
               {
-                echo "The schedule collector has failed for \`$source_id\` in $failures consecutive runs."
+                echo "The schedule collector has failed for \`$source_id\` in $failures consecutive attempts."
                 echo
                 echo "- Latest error: \`$error\`"
                 echo "- Evidence: $RUN_URL"

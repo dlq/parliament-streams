@@ -44,10 +44,11 @@ successes coexist with failures. These describe schedule collection, not viewing
 availability, legislative eligibility or reuse permission. `scraper_status`
 continues to describe whether a parser is implemented.
 
-After HTTP 403, New York Senate and Taiwan Parliamentary TV are demoted to weekly
-recovery probes. Taiwan moved from daily probes to weekly probes on 2026-12-04
-after seven consecutive failed attempts since 2026-11-28. The collector preserves
-the actual attempt's
+After HTTP 403, the New York Senate, Taiwan Parliamentary TV and Portugal's
+parliamentary agenda collectors retry weekly. Portugal joined this group on
+2026-12-22 after [repeated access failures](https://github.com/dlq/parliament-streams/issues/101).
+During a skipped retry the audit leaves the GitHub issue unchanged so its
+evidence points to the last actual probe. The collector preserves that attempt's
 `fetched_at`, failure count and error during the cooldown, publishes
 `outcome_detail: access_retry_pending` and `next_retry_at`, and still counts the
 source as an error. Skipped probes do not extend the 24-hour last-good limit.

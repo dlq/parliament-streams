@@ -27,6 +27,7 @@ SOURCE: ScraperSource = {
     "id": "portugal-open-data-agenda",
     "channel_ids": ["portugal-artv"],
     "url": INDEX_URL,
+    "access_retry_hours": 168,
     "method": "GET",
     "notes": "Resolves the current legislature folder and its official JSON agenda download.",
 }

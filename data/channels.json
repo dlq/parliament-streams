@@ -1286,7 +1286,9 @@
           "url": "https://www.parlamento.pt/Cidadania/Paginas/DABoletimInformativo.aspx",
           "method": "GET",
           "kind": "official_open_data_agenda_index",
-          "scraper_status": "implemented"
+          "scraper_status": "implemented",
+          "access_status": "blocked",
+          "notes": "On 2026-12-22 the hosted schedule collector reported ten consecutive failures since its last success on 2026-12-17. The latest attempt returned HTTP 403. Local requests to both the agenda index and the open-data directory also returned HTTP 403 before parsing. Retry weekly after HTTP 403 and review this classification after sustained hosted recovery. This affects agenda collection only. See https://github.com/dlq/parliament-streams/issues/101."
         }
       ],
       "permission": {
