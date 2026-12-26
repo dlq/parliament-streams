@@ -16,9 +16,10 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urldefrag, urlsplit
+from urllib.parse import parse_qsl, urldefrag, urljoin, urlsplit
 
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -29,7 +30,11 @@ from parliament_streams.inventory.projection import (  # noqa: E402
     SERVICE_REGISTER_REPORT,
     exact_chamber_catalogue_ids,
 )
-from parliament_streams.inventory.reviews import load_reviews, reviewed_routes  # noqa: E402
+from parliament_streams.inventory.reviews import (
+    active_institution_urls,
+    load_reviews,
+    reviewed_routes,
+)  # noqa: E402
 from parliament_streams.inventory.sources import (  # noqa: E402
     derive_directory_sources,
     extract_directory_links,
@@ -137,7 +142,7 @@ def plan_sources(
     for source in derive_directory_sources(inventory):
         add(source.url, source.country, directory=True)
     for row in records.values():
-        for url in row.get("primary_urls", []) + row.get("source_published_institution_urls", []):
+        for url in active_institution_urls(row):
             add(url, row["country"], row["id"])
     historical = {row["body_id"]: row for row in services.get("eligible_bodies", [])}
     for record_id, record in records.items():
@@ -446,11 +451,42 @@ def compare_ipu(
     return findings
 
 
+class _AnchorTargets(HTMLParser):
+    """Check navigation only when content links collapse. Never use it for discovery."""
+
+    def __init__(self, base: str) -> None:
+        super().__init__()
+        self.base = base
+        self.targets: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if (
+            tag == "a"
+            and (href := dict(attrs).get("href"))
+            and (url := safe_public_url(urljoin(self.base, href)))
+        ):
+            self.targets.add(url)
+
+
+def _navigation_only_loss(body: bytes, base: str, missing: set[str], known_urls: set[str]) -> bool:
+    if not body or missing & known_urls:
+        return False
+    anchors = _AnchorTargets(base)
+    anchors.feed(body.decode("utf-8", errors="replace"))
+    anchors.close()
+    return all(
+        url in anchors.targets
+        or (url.startswith("http://") and "https://" + url[7:] in anchors.targets)
+        for url in missing
+    )
+
+
 def compare_evidence(
     source: dict[str, Any],
     current: dict[str, Any],
     previous: dict[str, Any],
     known_urls: set[str],
+    body: bytes = b"",
 ) -> list[dict[str, Any]]:
     common = {
         "evidence_url": source["url"],
@@ -488,7 +524,17 @@ def compare_evidence(
         before = {row["url"]: row["name"] for row in previous.get("links", [])}
         after = {row["url"]: row["name"] for row in current.get("links", [])}
         # A large link-set collapse usually means a partial render or redesigned page.
-        if len(before) >= 10 and len(after) < len(before) / 2:
+        if (
+            len(before) >= 10
+            and len(after) < len(before) / 2
+            and not (
+                after
+                and current["final_url"] == previous["final_url"]
+                and _navigation_only_loss(
+                    body, current["final_url"], before.keys() - after.keys(), known_urls
+                )
+            )
+        ):
             return [
                 finding(
                     "source_gap",
@@ -738,7 +784,13 @@ def review_group(item: dict[str, Any], sources: dict[str, Any], known_urls: set[
             return "access"
     if kind == "evidence_changed":
         content_type = sources.get(item["source_id"], {}).get("content_type", "")
-        if "html" in content_type:
+        # The Law 188 print view embeds the generation time on every request.
+        # Keep every digest in the report. The underlying Gazette stays priority.
+        if "html" in content_type or (
+            "pdf" in content_type
+            and item.get("evidence_url")
+            == "https://infojuridica.procuraduria-admon.gob.pa/t_normas_print.php?numsec=55500"
+        ):
             return "page_drift"
     if (
         kind == "url_changed"
@@ -754,6 +806,12 @@ def review_group(item: dict[str, Any], sources: dict[str, Any], known_urls: set[
     ):
         label = item.get("name", item.get("after", ""))
         link = urlsplit(item["url"])
+        if (
+            link.hostname == "www.parliament.gov.za"
+            and link.path == "/group-details"
+            and re.fullmatch(r"party=[A-Za-z0-9_-]+", link.query)
+        ):
+            return "publication"
         if link.hostname == "council.jeonnam-gwangju.go.kr" and re.fullmatch(
             r"/jngjassem/board/[0-9]+/read/[0-9]+/?", link.path
         ):
@@ -793,7 +851,7 @@ def build_report(
     known_urls = {
         url
         for row in inventory["records"]
-        for raw in row.get("primary_urls", []) + row.get("source_published_institution_urls", [])
+        for raw in active_institution_urls(row)
         if (url := normalize_evidence_url(raw))
     }
     known_urls |= {row["url"] for row in sources if row["record_ids"]}
@@ -825,7 +883,9 @@ def build_report(
                             + " Retirement comparison withheld."
                         )
             elif previous:
-                changes = compare_evidence(source, current, previous, known_urls)
+                changes = compare_evidence(
+                    source, current, previous, known_urls, response.get("body", b"")
+                )
                 if any(row["kind"] == "source_gap" for row in changes):
                     # Keep the previous complete directory observation for a later recovery.
                     raise ValueError(

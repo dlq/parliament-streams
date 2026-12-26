@@ -245,6 +245,27 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
             "priority",
         )
 
+    def test_party_links_do_not_hide_chambers_or_known_links(self) -> None:
+        base = "https://www.parliament.gov.za/group-details?"
+        url = base + "party=ANC"
+        post = finding("directory_link_added", "Party", "dir", url=url)
+        self.assertEqual(review_group(post, {}, set()), "publication")
+        self.assertEqual(review_group(post, {}, {url}), "priority")
+        for query in ("chamber=2", "party=ANC&chamber=2"):
+            self.assertEqual(review_group({**post, "url": base + query}, {}, set()), "priority")
+
+    def test_timestamped_print_digest_only_affects_known_summary(self) -> None:
+        base = "https://infojuridica.procuraduria-admon.gob.pa/t_normas_print.php?numsec="
+        sources = {"doc": {"content_type": "application/pdf"}}
+        change = finding("evidence_changed", "Print", "doc", evidence_url=base + "55500")
+        self.assertEqual(review_group(change, sources, set()), "page_drift")
+        self.assertEqual(
+            review_group({**change, "evidence_url": base + "55501"}, sources, set()), "priority"
+        )
+        self.assertEqual(
+            review_group({**change, "kind": "url_changed"}, sources, set()), "priority"
+        )
+
     def test_review_keeps_legal_documents_known_links_and_route_changes(self) -> None:
         pdf = finding("evidence_changed", "Changed", "document")
         self.assertEqual(
@@ -640,6 +661,24 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
         for value in (corrupt_source, unsafe_link, duplicate_pending, {"schema_version": 2}):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 validate_baseline(value)
+
+    def test_content_filter_can_drop_navigation_only_when_all_targets_survive(self) -> None:
+        source = source_fixture()
+        links = [f"<a href='/{i}'>Legislative Assembly {i}</a>" for i in range(12)]
+        baseline = baseline_for(source, "<main>" + "".join(links) + "</main>")
+        body = "<nav>" + "".join(links[1:]) + "</nav><main>" + links[0] + "</main>"
+        report, snapshot = report_for(source, fetched_fixture(source, body), baseline)
+        self.assertEqual(len(snapshot["sources"][source["id"]]["links"]), 1)
+        self.assertEqual(report["counts"]["unresolved_sources"], 0)
+        for partial in (body.replace(links[1], ""), body.replace(links[0], "")):
+            _, retained = report_for(source, fetched_fixture(source, partial), baseline)
+            self.assertEqual(retained["sources"], baseline["sources"])
+        inventory = inventory_fixture()
+        inventory["records"][0]["primary_urls"].append("https://www.parl.ca/1")
+        _, retained = report_for(
+            source, fetched_fixture(source, body), baseline, inventory=inventory
+        )
+        self.assertEqual(retained["sources"], baseline["sources"])
 
     def test_partial_generic_directory_keeps_complete_baseline(self) -> None:
         source = source_fixture()

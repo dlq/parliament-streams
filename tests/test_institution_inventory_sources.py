@@ -122,6 +122,7 @@ class InstitutionInventorySourcesTests(unittest.TestCase):
         self.assertEqual(params["current_page"], ["2"])
         self.assertEqual(params["per_page"], ["250"])
         self.assertIn("is_suspended_parliament", params["fields"][0])
+        self.assertTrue(params["fields"][0].endswith("parliamentary_website_url,"))
         for args in (("20261101", 1, 500), ("2026-11-01", 0, 500), ("2026-11-01", 1, 501)):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 ipu_api_url(*args)

@@ -22,6 +22,7 @@ from parliament_streams.catalogue import load_json_object  # noqa: E402
 from parliament_streams.inventory.projection import SERVICE_REGISTER_REPORT  # noqa: E402
 from parliament_streams.inventory.reviews import (  # noqa: E402
     ROOT,
+    active_institution_urls,
     load_reviews,
     maintained_page_url,
     reviewed_routes,
@@ -95,7 +96,7 @@ def build_targets(
             record_urls[record_id].add(url)
 
     for row in eligible.values():
-        for url in row.get("primary_urls", []) + row.get("source_published_institution_urls", []):
+        for url in active_institution_urls(row):
             add(row["country"], url, "inventory", row["id"])
     for row in historical.get("eligible_bodies", []):
         if row["body_id"] in eligible:

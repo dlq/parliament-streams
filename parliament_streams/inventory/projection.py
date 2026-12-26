@@ -10,6 +10,7 @@ from urllib.parse import quote, urlsplit
 
 from parliament_streams.data_contracts import require_json_schema
 from parliament_streams.inventory.reviews import (
+    active_institution_urls,
     review_notes_by_id,
     review_reports_by_id,
     reviewed_routes,
@@ -244,9 +245,7 @@ def build_payload(
                 "decision_basis": row["decision_basis"],
                 "remaining_authority_instruments": row.get("remaining_authority_instruments", []),
                 "primary_urls": http_urls(
-                    row.get("primary_urls", [])
-                    + row.get("source_published_institution_urls", [])
-                    + review_institution_urls.get(institution_id, [])
+                    active_institution_urls(row) + review_institution_urls.get(institution_id, [])
                 ),
                 "report_urls": report_urls(evidence_reports),
                 "service_review": {

@@ -156,6 +156,14 @@ def _review_rows(
             yield path, report, row, eligible[key]
 
 
+def active_institution_urls(record: dict[str, Any]) -> list[str]:
+    """Keep published IPU values for comparison, but use reviewed replacements for access."""
+    replaced = record.get("review_route_replacements", {})
+    return list(record.get("primary_urls", [])) + [
+        url for url in record.get("source_published_institution_urls", []) if url not in replaced
+    ]
+
+
 def reviewed_routes(
     inventory: dict[str, Any], reviews: list[tuple[str, dict[str, Any]]]
 ) -> list[dict[str, Any]]:

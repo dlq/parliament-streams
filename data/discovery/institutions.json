@@ -3326,7 +3326,7 @@
           "assessment": "Organic Charter Decree 194/1999 Articles 52 and 57 makes General Congress resolutions binding and authorises general coexistence/family norms, control of funds, commissions and chief/board reporting. Articles 58–59 require property and administration accounts. These customary territorial norms and executive/financial controls pass the legislature criterion, separately from the people-wide Buglé congress.",
           "sources": [
             "https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/cendoj/PUEBLOS_INDIGENAS/ngobe_bugle_arreglado.pdf",
-            "https://www.mingob.gob.pa/wp-content/uploads/2026/01/Memoria-2025-FINAL-BAJA-1.pdf"
+            "https://www.mingob.gob.pa/memoria-institucional/"
           ],
           "source_review": "Primary constitutional/statutory text or the responsible institution’s description; translated text and source-version limitations are identified below.",
           "limitations": "Gazette pages 12–14 inspected visually. The primary index resolves the decree number as 194, not 169 found in a secondary listing. The ministry documents ongoing Charter reform: verify current procedural/electoral amendments and institution identity before media publication; a reform review is not itself repeal of the normative allocation."
@@ -3337,7 +3337,7 @@
           "assessment": "Law 188/2020 creates Naso Tjër Di, but the ministry’s 2025 report still lists sanctioning its Organic Charter as a 2026 goal. Comarca recognition and a municipal district council’s budget are not proof of the traditional General Congress’s specific legislative allocation.",
           "sources": [
             "https://www.gacetaoficial.gob.pa/storage/gacetas/2020/12/29170_A/GacetaNo_29170a_20201207.pdf",
-            "https://www.mingob.gob.pa/wp-content/uploads/2026/01/Memoria-2025-FINAL-BAJA-1.pdf"
+            "https://www.mingob.gob.pa/memoria-institucional/"
           ],
           "source_review": "Primary constitutional/statutory text or the responsible institution’s description; translated text and source-version limitations are identified below.",
           "limitations": "A 2025/2026 draft or goal is not evidence of non-enactment forever, nor is it an enacted Charter. The current question remains specific to that promulgation and allocation."
@@ -3594,7 +3594,7 @@
       "country": "Poland",
       "framework_reconciliation_report": "reports/discovery/2026-10-24-inventory-reconciliation-c.json",
       "primary_evidence": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/"
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm"
       ],
       "retained_primary_sources": [
         {
@@ -3602,7 +3602,7 @@
           "decision": "eligible_legislature",
           "assessment": "Constitution Article 94 and the Voivodeship Self-Government Act Articles 18 and 89 vest elected sejmiki with generally binding regional local-law enactments, budget and executive-control decisions. This qualifies under the regional-ordinance rule, with the explicit statutory limits on lawmaking; it is not sovereign state legislation. A wojewoda’s executive regulations are a different institution.",
           "sources": [
-            "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+            "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
             "https://eli.gov.pl/eli/DU/2026/720/ogl",
             "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
           ],
@@ -4472,7 +4472,7 @@
       "framework_reconciliation_report": "reports/discovery/2026-10-24-inventory-reconciliation-c.json",
       "primary_evidence": [
         "https://tobagolegislature.org/standing-order/custody-of-bills-and-introductions-thereof-into-parliament/2/",
-        "https://agla.gov.tt/downloads/laws/25.03.pdf",
+        "https://www.tha.gov.tt/wp-content/uploads/2025/12/Tobago-House-of-Assembly-Act-THA.pdf",
         "https://www.tha.gov.tt/about-the-assembly/"
       ],
       "retained_primary_sources": [
@@ -12531,10 +12531,10 @@
       "authority_status": "eligible_legislature",
       "decision_basis": "Main national chamber identity in IPU directory, or own legislature for Taiwan; directory method and limitations retained in source report.",
       "primary_urls": [
-        "https://data.ipu.org/wp-json/v1/data-explorer?lang=en&current_page=1&per_page=500&fields=country_code%2Ccountry_name%2Cchamber_code%2Cchamber_name%2Cparliament_name%2Cstructure_of_parliament%2Cis_suspended_chamber%2Cis_suspended_parliament%2Cparliamentary_website_url&region=&subregion=&country=&country_grouping=&structure=&date=2026-10-24&keyword=&sort=country_name&language=&show_notes=true&show_sources=true"
+        "https://data.ipu.org/wp-json/v1/data-explorer?lang=en&current_page=1&per_page=500&fields=country_code%2Ccountry_name%2Cchamber_code%2Cchamber_name%2Cparliament_name%2Cstructure_of_parliament%2Cis_suspended_chamber%2Cis_suspended_parliament%2Cparliamentary_website_url&region=&subregion=&country=&country_grouping=&structure=&date=2026-10-24&keyword=&sort=country_name&language=&show_notes=true&show_sources=true",
+        "http://www.secretariasenado.gov.co/"
       ],
       "source_published_institution_urls": [
-        "http://www.secretariasenado.gov.co",
         "https://www.senado.gov.co/"
       ],
       "provenance": [
@@ -17440,7 +17440,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.gesetze-im-internet.de/gg/art_70.html",
-        "https://www.bundestag.de/en/parliament/function/legislation/competencies-245700"
+        "https://www.bundestag.de/en/parliament/function/legislation/competencies-245700",
+        "https://www.thueringer-landtag.de/landtag-live/"
       ],
       "provenance": [
         {
@@ -17452,7 +17453,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://www.thueringer-landtag.de/"
+      ]
     },
     {
       "id": "national--de-lc01",
@@ -18016,7 +18020,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18058,7 +18062,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18100,7 +18104,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18142,7 +18146,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18184,7 +18188,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18226,7 +18230,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18268,7 +18272,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18310,7 +18314,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18352,7 +18356,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -18394,7 +18398,7 @@
       "primary_urls": [
         "https://old.parliament.gov.gy/constitution/",
         "https://op.gov.gy/address-by-his-excellency-brigadier-david-granger-at-the-inaugural-meeting-of-the-regional-democratic-consultative-committee-nrdcc-held-at-the-guyana-marriott-hotel-20-th-january-2017/",
-        "https://parliament.gov.gy/documents/orders/5584-order_no._13_of_2004_the_minister_of_loacl_government__regional_development.pdf",
+        "https://dpi.gov.gy/know-your-local-government/",
         "https://old.parliament.gov.gy/constitution.pdf",
         "https://www.mola.gov.gy/public/laws/Volume%208%20Cap.%2028.04%20-%2036.011696911949.pdf",
         "https://www.mola.gov.gy/public/index.php/laws-of-guyana?page=20"
@@ -19531,7 +19535,10 @@
       "service_validation_register": null,
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "review_route_replacements": {
+        "https://bodoland.gov.in/": "https://lokbhavan.assam.gov.in/information-and-services/roles-honourable-governor-sixth-schedule-areas"
+      }
     },
     {
       "id": "india--chakma-autonomous-district-council",
@@ -19933,7 +19940,7 @@
         "https://jhadc.nic.in/",
         "https://cag.gov.in/uploads/download_audit_report/2018/Jaintia-Hills-Audit-Report-of-2017-18-0689dcbb7ea0368.84559581.pdf",
         "https://khadc.nic.in/acts_rules_regulations_bills/misc/AD_Rules.pdf",
-        "https://megdca.gov.in/elections%202025.html"
+        "https://www.megdca.gov.in/pages/elections/2025/2025.html"
       ],
       "provenance": [
         {
@@ -20144,7 +20151,7 @@
         "https://khadc.nic.in/archive/Introductory.htm",
         "https://khadc.nic.in/acts_rules_regulations_bills/Acts_Rules_arranged/KHAD_Regulation_and_Administration_of_Land_Act_2021.pdf",
         "https://khadc.nic.in/acts_rules_regulations_bills/misc/AD_Rules.pdf",
-        "https://megdca.gov.in/elections%202025.html"
+        "https://www.megdca.gov.in/pages/elections/2025/2025.html"
       ],
       "provenance": [
         {
@@ -30615,13 +30622,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30645,13 +30652,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30675,13 +30682,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30705,13 +30712,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30735,13 +30742,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30765,13 +30772,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30795,13 +30802,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30825,13 +30832,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -30855,13 +30862,13 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "outside_default_scope",
-      "decision_basis": "The official planning-region programme assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
+      "decision_basis": "Article 22 of the Law on Balanced Regional Development (2021 text) assigns development programmes, annual action plans, project lists and monitoring/coordination to regional development councils. Skopje is separately an ordinary city council. Exclude planning-service and municipal bodies under the agreed rule, rather than treating a development programme as general regional legislation.",
       "authority_review_limits": "Catalogue-scope interpretation of the documented institutional class. This is not a claim that local rules, budgets or public deliberation lack legal force. Reopen on specific evidence of a different constitutional legislative status.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://mls.gov.mk/images/documents/regionalenrazvoj/planskiregion/Programa_za_razvoj_na_VPR_opt_.pdf",
+        "https://eastregion.mk/wp-content/uploads/2023/04/zakon-za-ramnomeren-regionalen-razvoj-prechiosten-tekst.pdf",
         "https://eastregion.mk/za-nas/",
         "https://skopje.gov.mk/en_us/skopje/administracija/"
       ],
@@ -31886,7 +31893,7 @@
       ],
       "primary_urls": [
         "https://www.gacetaoficial.gob.pa/storage/gacetas/2020/12/29170_A/GacetaNo_29170a_20201207.pdf",
-        "https://www.mingob.gob.pa/wp-content/uploads/2026/01/Memoria-2025-FINAL-BAJA-1.pdf",
+        "https://www.mingob.gob.pa/memoria-institucional/",
         "https://www.gacetaoficial.gob.pa/pdfTemp/29170_A/GacetaNo_29170a_20201207.pdf",
         "https://infojuridica.procuraduria-admon.gob.pa/t_normas_print.php?numsec=55500",
         "https://www.gacetaoficial.gob.pa/storage/gacetas/2025/01/30204/110126.pdf",
@@ -31951,7 +31958,7 @@
       "aliases": [],
       "primary_urls": [
         "https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/cendoj/PUEBLOS_INDIGENAS/ngobe_bugle_arreglado.pdf",
-        "https://www.mingob.gob.pa/wp-content/uploads/2026/01/Memoria-2025-FINAL-BAJA-1.pdf"
+        "https://www.mingob.gob.pa/memoria-institucional/"
       ],
       "provenance": [
         {
@@ -34574,7 +34581,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34604,7 +34611,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34634,7 +34641,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34664,7 +34671,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34694,7 +34701,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34724,7 +34731,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34754,7 +34761,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34784,7 +34791,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34814,7 +34821,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34844,7 +34851,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34874,7 +34881,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34904,7 +34911,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34934,7 +34941,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34964,7 +34971,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -34994,7 +35001,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -35024,7 +35031,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/",
+        "https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm",
         "https://eli.gov.pl/eli/DU/2026/720/ogl",
         "https://eli.gov.pl/api/acts/DU/2020/1668/text.html"
       ],
@@ -35711,7 +35718,9 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.gov.za/documents/constitution/constitution-republic-south-africa-1996-chapter-6-provinces-07-feb-1997"
+        "https://www.gov.za/documents/constitution/constitution-republic-south-africa-1996-chapter-6-provinces-07-feb-1997",
+        "https://www.gpl.gov.za/our-legislature/about-us/",
+        "https://www.gov.za/about-government/contact-directory/provincial-gov/gauteng-provincial-government"
       ],
       "provenance": [
         {
@@ -35723,7 +35732,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://gpl.gov.za/"
+      ]
     },
     {
       "id": "south-africa--kwazulu-natal",
@@ -40127,7 +40139,8 @@
       "aliases": [],
       "primary_urls": [
         "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003",
-        "https://english.president.gov.tw/Page/106"
+        "https://english.president.gov.tw/Page/106",
+        "https://www.ylcc.gov.tw/"
       ],
       "provenance": [
         {
@@ -40139,7 +40152,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://www.ylcc.gov.tw/index.php"
+      ]
     },
     {
       "id": "national--th-lc01",

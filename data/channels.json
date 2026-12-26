@@ -16699,8 +16699,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.thueringer-landtag.de/",
-      "provenance_note": "Official institution/provider designation and retained selected-recording validation from23October2026. 58th sitting continuation9October2026 at14:09, member at branded lectern. Separate recording part of same sitting as other sample. 58th sitting9October2026 at09:34, woman at branded lectern; same sitting/date, not a second independent plenary date. Current LandtagQ896075 with Germany/Thuringia/site claims; historical chambers excluded. Both selected videos are morning/afternoon parts of sitting58on9October2026, not independent dates. Both selected recordings decoded inChromium/WebKit, with individual visual dispositions retained. Same-day/part recordings do not establish independent-date continuity, current live or full room coverage.",
+      "official_url": "https://www.thueringer-landtag.de/landtag-live/",
+      "provenance_note": "Official institution/provider designation and retained selected-recording validation from23October2026. 58th sitting continuation9October2026 at14:09, member at branded lectern. Separate recording part of same sitting as other sample. 58th sitting9October2026 at09:34, woman at branded lectern; same sitting/date, not a second independent plenary date. Current LandtagQ896075 with Germany/Thuringia/site claims; historical chambers excluded. Both selected videos are morning/afternoon parts of sitting58on9October2026, not independent dates. Both selected recordings decoded inChromium/WebKit, with individual visual dispositions retained. Same-day/part recordings do not establish independent-date continuity, current live or full room coverage. On 26 December 2026 the homepage returned HTTP 410 to the hosted monitor but loaded locally. The dedicated Landtag Live page lists live and past proceedings. Page identity checked only.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -16715,7 +16715,7 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.thueringer-landtag.de/",
+          "url": "https://www.thueringer-landtag.de/landtag-live/",
           "method": "GET",
           "kind": "official_recording_or_event_navigation"
         }

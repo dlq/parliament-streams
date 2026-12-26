@@ -13,6 +13,7 @@ from unittest.mock import patch
 from parliament_streams.catalogue import load_json_object
 from parliament_streams.inventory.reviews import (
     ROOT,
+    active_institution_urls,
     load_reviews,
     maintained_page_url,
     review_notes_by_id,
@@ -115,11 +116,18 @@ class MaintainedDiscoveryTests(unittest.TestCase):
     def test_exact_review_replacements_preserve_purpose_and_history(self):
         inventory, _, _, _, reviews = inputs()
         original = copy.deepcopy(reviews)
+        child = inventory["records"][1]
+        child["source_published_institution_urls"] = [
+            "https://assembly.ca/",
+            "https://assembly.ca/other",
+        ]
         overrides = {
             "https://assembly.ca/": "https://assembly.ca/new",
             "https://assembly.ca/watch": None,
         }
-        inventory["records"][1]["review_route_replacements"] = overrides
+        child["review_route_replacements"] = overrides
+        self.assertEqual(active_institution_urls(child), ["https://assembly.ca/other"])
+        self.assertIn("https://assembly.ca/", child["source_published_institution_urls"])
         routes = reviewed_routes(inventory, reviews)
         self.assertEqual(
             [(r["purpose"], r["url"]) for r in routes], [("institution", "https://assembly.ca/new")]

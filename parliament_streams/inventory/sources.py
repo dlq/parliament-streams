@@ -169,7 +169,8 @@ def ipu_api_url(as_of: str, page: int = 1, per_page: int = 500) -> str:
                 "lang": "en",
                 "current_page": page,
                 "per_page": per_page,
-                "fields": ",".join(IPU_FIELDS),
+                # Parline drops the last field unless the list ends in a comma.
+                "fields": ",".join(IPU_FIELDS) + ",",
                 "region": "",
                 "subregion": "",
                 "country": "",
