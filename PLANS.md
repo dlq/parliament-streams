@@ -63,6 +63,10 @@ navigation lifecycle when changing page controllers.
 
 ## Catalogue Work
 
+- [ ] Recheck Czech Chamber Stream 1 during the [41st sitting](https://www.psp.cz/sqw/ischuze.sqw?o=10&s=41&pozvanka=1),
+  scheduled for 12 January 2027 at 14:00 Prague time. Confirm the plenary is
+  in session and [verify that the HLS playlist advances](reports/health/2026-12-26-source-review.md#sitting-day-recheck).
+
 - [ ] Verify boundary identity, component membership, source vintage and
   licensing before adding or replacing outlines. See the
   [map attribution and validation notes](site/assets/maps/ATTRIBUTION.md).

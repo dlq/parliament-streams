@@ -55,6 +55,55 @@ class KnessetGuideTests(unittest.TestCase):
         ):
             self.events([rows[0], ("bad", rows[1][1], "00:30-02:00", "לא ידוע")])
 
+    def test_out_of_order_dated_cards_do_not_advance_the_day(self):
+        day = "27/12/2026 00:00:00"
+        evening = ("282745", day, "20:00-20:30", "Evening")
+        morning = ("282736", day, "08:30-09:00", "Morning")
+        rows = [
+            evening,
+            morning,
+            evening,
+            ("282749", day, "23:00-00:00", "Late"),
+            ("282750", day, "00:00-01:00", "Overnight"),
+        ]
+        schedule = knesset.parse(
+            guide(rows, dates=("2026-12-27",)), now=datetime(2026, 12, 27, 6, 45, tzinfo=UTC)
+        )[knesset.CHANNEL_ID]
+        self.assertEqual(schedule["current_event_title"], "Morning")
+        self.assertEqual(schedule["next_event_title"], "Evening")
+        self.assertEqual(
+            [(e["id"], e["start"]) for e in schedule["events"]],
+            [
+                ("282736", "2026-12-27T06:30:00Z"),
+                ("282745", "2026-12-27T18:00:00Z"),
+                ("282749", "2026-12-27T21:00:00Z"),
+                ("282750", "2026-12-27T22:00:00Z"),
+            ],
+        )
+        self.assertEqual(schedule["events"][-1]["end"], "2026-12-27T23:00:00Z")
+
+    def test_ambiguous_reordering_still_fails(self):
+        day = self.row[1]
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            self.events(
+                [
+                    ("one", day, "08:00-09:00", "One"),
+                    ("two", day, "20:00-20:30", "Two"),
+                    ("three", day, "08:30-09:00", "Three"),
+                ]
+            )
+        for first, second in (
+            ("20:00-20:30", "19:45-20:15"),
+            ("20:00-unknown", "08:30-09:00"),
+            ("20:00-20:30", "08:30-unknown"),
+            ("23:00-00:00", "00:30-01:00"),
+        ):
+            with (
+                self.subTest(first=first, second=second),
+                self.assertRaisesRegex(ValueError, "rollover"),
+            ):
+                self.events([("one", day, first, "One"), ("two", day, second, "Two")])
+
     def test_dst_gap_and_fold_stay_unresolved_while_known_offsets_change(self):
         summer = knesset.parse(
             guide(

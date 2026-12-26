@@ -504,8 +504,11 @@ runner's date. A naive timestamp cannot be silently converted using the runner's
 timezone. Ambiguous autumn clocks and nonexistent spring clocks without an
 explicit resolving offset remain unresolved. Printed overnight ends are resolved
 on the correct next calendar date before timezone conversion.
-Knesset's broadcast-day sequence advances after midnight only through an
-explicitly connected preceding end; a bare clock rollback is not enough.
+Knesset reminder cards can arrive out of order. Keep complete, disjoint
+ranges on their printed date and sort by start time. Advance past midnight
+only when the next start matches the preceding overnight end. Ambiguous
+backward jumps still trigger the last-good policy. See the
+[December guide replay](../reports/health/2026-12-26-source-review.md#knesset-channel-99).
 
 Catalogue and schedule pages display these instants in the viewer's browser
 timezone using the selected UI language; changing language does not change the

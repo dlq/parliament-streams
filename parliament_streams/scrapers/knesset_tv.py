@@ -6,6 +6,7 @@ import re
 from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from html.parser import HTMLParser
+from itertools import pairwise
 from typing import TypedDict
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -91,27 +92,41 @@ def _day_events(day: date, rows: list[Programme]) -> list[ScheduleEvent]:
     calendar_day = day
     previous_start: datetime | None = None
     previous_end: datetime | None = None
+    reordered = False
     events: list[ScheduleEvent] = []
     for row in rows:
         parts = row["time_range"].split("-")
         if len(parts) != 2 or (wall_start := _clock(calendar_day, parts[0])) is None:
             raise ValueError("Knesset guide programme has no recognizable start clock")
+        wall_end = _clock(calendar_day, parts[1])
+        if wall_end is not None and wall_end < wall_start:
+            wall_end += timedelta(days=1)
         if previous_start is not None and wall_start < previous_start:
             advanced = wall_start + timedelta(days=1)
-            # E.g. Monday 23:00–00:00 followed by 00:00–01:00 is Tuesday.
-            # A bare clock rollback without that explicit boundary stays a hold.
-            if previous_end != advanced or advanced.date() != calendar_day + timedelta(days=1):
+            # Reminder cards can arrive out of order. Keep disjoint, fully
+            # dated ranges on the printed day; parse() sorts them by instant.
+            same_day = (
+                calendar_day == day
+                and previous_end is not None
+                and previous_start < previous_end
+                and previous_end.date() == day
+                and wall_end is not None
+                and wall_start < wall_end <= previous_start
+            )
+            if previous_end == advanced and calendar_day == day:
+                calendar_day = advanced.date()
+                wall_start = advanced
+                if wall_end is not None:
+                    wall_end += timedelta(days=1)
+            elif same_day:
+                reordered = True
+            else:
                 raise ValueError(
                     "Knesset broadcast-day rollover lacks an explicit time boundary: "
                     f"programme {row['id']} ({row['time_range']}) on {day.isoformat()}, "
                     f"previous start {previous_start.isoformat()}, "
                     f"previous end {previous_end.isoformat() if previous_end else 'unknown'}"
                 )
-            calendar_day = advanced.date()
-            wall_start = advanced
-        wall_end = _clock(calendar_day, parts[1])
-        if wall_end is not None and wall_end < wall_start:
-            wall_end += timedelta(days=1)
         start = localize_source_time(wall_start, TIMEZONE)
         end = localize_source_time(wall_end, TIMEZONE) if wall_end is not None else None
         previous_start, previous_end = wall_start, wall_end
@@ -126,6 +141,15 @@ def _day_events(day: date, rows: list[Programme]) -> list[ScheduleEvent]:
         if end is not None and end > start:
             event["end"] = end
         events.append(event)
+    if reordered:
+        # A displaced card may collide with a non-adjacent card in the HTML.
+        events.sort(key=lambda event: event["start"])
+        for first, second in pairwise(events):
+            if first.get("end", first["start"]) > second["start"]:
+                raise ValueError(
+                    f"Knesset reordered programmes overlap on {day}: "
+                    f"{first['event_id']} and {second['event_id']}"
+                )
     return events
 
 

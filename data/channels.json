@@ -1190,7 +1190,7 @@
           "method": "GET",
           "kind": "dated_linear_broadcast_guide",
           "scraper_status": "implemented",
-          "notes": "Review 2026-12-14: hosted collection reported an ambiguous broadcast-day rollover; retained listings are stale and expire after 24 hours. A current local fetch parsed 93 events, but does not establish hosted recovery or the cause of the earlier failure. Reject ambiguous dates rather than guessing programme times. See reports/epg/2026-12-14-source-health-review.md."
+          "notes": "On 2026-12-26 the hosted guide reported out-of-order clocks for 27 December. Replaying that order locally preserved 127 events after the parser change. Hosted verification remains pending. See reports/health/2026-12-26-source-review.md and the earlier reports/epg/2026-12-14-source-health-review.md."
         },
         {
           "scraper": "planned",
@@ -7800,7 +7800,7 @@
       "playback_url": "https://pspcr-ott-live.ssl.cdn.cra.cz/channels/ps-stream1/playlist/cze.m3u8",
       "playback_policy": "native_playback",
       "official_url": "https://www.psp.cz/stream/1",
-      "provenance_note": "The official Stream 1 page explicitly publishes this permanent CRA HLS master for external players and third-party embedding. On 2026-10-22 TLS-verified master, media playlist and MPEG-TS sample requests passed with CORS enabled; the live media sequence advanced and a fresh HLS.js browser player decoded 720x405 video without player errors. Availability remains sitting-only, not always-on.",
+      "provenance_note": "The official Stream 1 page explicitly publishes this permanent CRA HLS master for external players and third-party embedding. On 2026-10-22 TLS-verified master, media playlist and MPEG-TS sample requests passed with CORS enabled; the live media sequence advanced and a fresh HLS.js browser player decoded 720x405 video without player errors. Availability remains sitting-only, not always-on. The master returned HTTP 404 in 11 consecutive audits from 18 to 26 December 2026. The official page still lists this URL. Recheck during confirmed plenary proceedings. See reports/health/2026-12-26-source-review.md.",
       "technical_status": "validated",
       "stability_risk": "medium",
       "availability": "sitting_only",
@@ -12549,7 +12549,7 @@
       "playback_url": null,
       "playback_policy": "link_out",
       "official_url": "https://www.icouncil.go.kr/",
-      "provenance_note": "The council website explicitly designates its YouTube service. Two distinct recorded sittings (313th fourth and fifth plenaries) were visually reviewed beyond opening slates in Chromium and WebKit, with advancing decoded video, a presiding chair or member speaking in the identified chamber and an inset sign-language interpreter. This confirms selected recorded proceedings; current live, every committee/room and all language tracks remain unverified. Open the council website and its designated video service.",
+      "provenance_note": "The council website explicitly designates its YouTube service. Two distinct recorded sittings (313th fourth and fifth plenaries) were visually reviewed beyond opening slates in Chromium and WebKit, with advancing decoded video, a presiding chair or member speaking in the identified chamber and an inset sign-language interpreter. This confirms selected recorded proceedings; current live, every committee/room and all language tracks remain unverified. Open the council website and its designated video service. On 2026-12-26 the official site omitted its intermediate certificate. The project HTTP client could not verify the issuer. The chain verified with the missing intermediate supplied separately. See reports/health/2026-12-26-source-review.md.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -15645,7 +15645,7 @@
       "playback_url": null,
       "playback_policy": "link_out",
       "official_url": "https://www.juntamvd.gub.uy/public/",
-      "provenance_note": "Official institution currently designates the viewing provider. 22October2026 ordinary sitting, legislative secretary reading at lit microphone under JDM logo and desk label. 15October2026 ordinary sitting, member Rodríguez speaking at lit desk microphone with department chamber identity. Both selected recordings decoded in Chromium and WebKit and captured content was visually reviewed. This is selected recorded-business evidence, not all-service certification.",
+      "provenance_note": "Official institution currently designates the viewing provider. 22October2026 ordinary sitting, legislative secretary reading at lit microphone under JDM logo and desk label. 15October2026 ordinary sitting, member Rodríguez speaking at lit desk microphone with department chamber identity. Both selected recordings decoded in Chromium and WebKit and captured content was visually reviewed. This is selected recorded-business evidence, not all-service certification. On 2026-12-26 the official site omitted its intermediate certificate. The project HTTP client could not verify the issuer. The chain verified with the missing intermediate supplied separately. See reports/health/2026-12-26-source-review.md.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
