@@ -69,7 +69,9 @@ def safe_public_url(url: str) -> str | None:
     Fetchers must also validate DNS answers and every redirect; syntax checks alone
     cannot prevent a public-looking hostname from resolving to a private address.
     """
-    value = unescape(url).strip()
+    # HTMLParser already decodes attributes. Decoding a URL again turns
+    # the start of "&current_page" into the HTML currency entity "&curren".
+    value = url.strip()
     if not value or re.search(r"[\s\\\x00-\x1f\x7f]", value):
         return None
     try:

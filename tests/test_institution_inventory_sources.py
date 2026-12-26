@@ -115,8 +115,12 @@ class InstitutionInventorySourcesTests(unittest.TestCase):
 
     def test_ipu_request_selects_fields_and_current_date_not_a_dated_source_url(self) -> None:
         url = ipu_api_url("2026-11-01", page=2, per_page=250)
-        parts = urlsplit(url)
+        normalized = safe_public_url(url)
+        self.assertEqual(normalized, url)
+        self.assertEqual(safe_public_url(normalized), url)
+        parts = urlsplit(normalized)
         params = parse_qs(parts.query)
+        self.assertEqual(params["lang"], ["en"])
         self.assertEqual(parts.hostname, "data.ipu.org")
         self.assertEqual(params["date"], ["2026-11-01"])
         self.assertEqual(params["current_page"], ["2"])
@@ -223,6 +227,13 @@ class InstitutionInventorySourcesTests(unittest.TestCase):
         cells.append(cells[0])
         with self.assertRaises(ValueError):
             parse_ipu_page(page_payload([row]), {"CA"})
+
+    def test_directory_query_entities_are_decoded_once(self) -> None:
+        links = extract_directory_links(
+            '<a href="/members?lang=en&amp;current_page=2">Members of Parliament</a>',
+            "https://www.parl.ca/",
+        )
+        self.assertEqual(links[0]["url"], "https://www.parl.ca/members?lang=en&current_page=2")
 
     def test_directory_links_exclude_navigation_boilerplate_and_unsafe_routes(self) -> None:
         html = """<header><a href='/unrelated'>Parliament elsewhere</a></header>

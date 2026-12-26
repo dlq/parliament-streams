@@ -394,6 +394,20 @@ complete observation and withholds retirement proposals. See the
 [follow-up by finding](../reports/discovery/2026-12-26-inventory-followup.md)
 and [route review](../reports/discovery/2026-12-26-inventory-route-review.md).
 Keep the trailing comma in the IPU field list so the last column is returned.
+Check the normalized request as well as the generated URL. HTML decoding a
+plain URL interprets the start of `&current_page` as `&curren`, corrupting
+both the language and page parameters. Decode entities only in HTML context.
+The [hosted run](https://github.com/dlq/parliament-streams/actions/runs/52002580909)
+showed missing names. Rechecking the corrected request locally returned
+all 102 expected names and websites.
+
+An access gap counts one distinct evidence URL. It can be a shared legal
+document, an institution page or a media reference. A host pause counts
+each skipped URL separately. To assess impact, join `report.json` checks
+by `record_ids`. Count `observed` and `unchanged_cached` as current, then
+check `snapshot.json` sources for previous observations on the remaining
+records. Exclude the separate IPU comparison from URL-level coverage.
+A successful evidence request alone does not establish playable video.
 
 When the number of content links drops by more than half on a large directory,
 the monitor checks the full page for anchors. It accepts a navigation change
