@@ -6889,6 +6889,7 @@
           "method": "GET",
           "kind": "committee_hearing_xml",
           "scraper": "us-senate-hearings-xml",
+          "notes": "Hosted verification on 2026-11-13 returned 16 fresh hearings after omitting ambiguous midnight placeholders. Times are institutional hearing starts in America/New_York. Duration and linear channel mapping remain unverified. See docs/research-status.md and https://github.com/dlq/parliament-streams/issues/54.",
           "scraper_status": "implemented"
         }
       ],

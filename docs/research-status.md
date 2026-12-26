@@ -2,6 +2,23 @@
 
 [Documentation index](README.md) · [Catalogue eligibility](catalogue-scope.md)
 
+## US Senate hearing schedules — 26 December 2026
+
+The [Senate XML investigation](https://github.com/dlq/parliament-streams/issues/54)
+resolved the October access hold for normal hosted collection. On 13 November
+the local XML request still returned HTTP 403. The [hosted collector](https://github.com/dlq/parliament-streams/actions/runs/43464244686)
+read 17 hearings after the fix for dated no-hearing placeholders.
+The [official listing](https://www.senate.gov/committees/hearings_meetings.htm)
+gave no confirmed time for the 17 November Rules and Administration hearing
+in SR-301, although the XML supplied midnight.
+
+The [corrected run](https://github.com/dlq/parliament-streams/actions/runs/43467744797)
+published 16 fresh hearings with no midnight starts. The parser omits
+ambiguous midnight values, interprets timed hearings in `America/New_York`
+and leaves end times unknown. These are institutional events. A hearing
+start alone does not establish a linear TV slot. The [26 December audit](https://github.com/dlq/parliament-streams/actions/runs/51979603624)
+recognized an empty window. Malformed records still produce an error.
+
 ## Swiss, Indonesian and Manx Context Alignment — 29 October 2026
 
 The ten mapped Swiss cantons and national context now share the official 2026

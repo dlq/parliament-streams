@@ -37,16 +37,39 @@ Screenshots are useful when text wraps badly or a control is unclear.
 - Dates, numbers, plural forms and text that overflows on mobile.
 - Keyboard and screen-reader pronunciation, including language annotations.
 
-All 26 supported locales welcome review, especially the new Korean, Japanese
-and Indonesian packs. Czech, Finnish, Swedish and
+All 26 supported locales welcome review, especially the Korean and Japanese
+packs. Czech, Finnish, Swedish and
 Traditional Chinese are recent additions needing fluent-speaker feedback.
 The Inuktitut syllabics interface is an explicitly provisional machine-generated
 draft and especially needs review by an Inuktitut speaker. Complete message-key
 coverage does not establish translation quality.
 The new project, scope, permissions, schedule-coverage and global-playlist copy
-also needs fluent review across all 26 locales. Review should preserve the
+needs fluent review wherever it has changed since the last review. Preserve the
 difference between a research body, a viewing source and a verified linear
 programme guide; none of those labels grants reuse permission.
+
+### Indonesian review
+
+In [#68](https://github.com/dlq/parliament-streams/pull/68), @Ptraaah
+compared every key of the Indonesian pack with English. The review covered
+all five pages, navigation, the viewer, IPTV/VLC guidance, jurisdiction
+names and plurals. [The 18 corrections](https://github.com/dlq/parliament-streams/commit/3a17f59)
+clarified playback verification, captions and the distinction between a
+connected collector and a populated guide. No section was skipped.
+
+On 26 December 2026, muted Chromium checks at 1366, 390 and 320 CSS pixels
+covered the five pages, Canada search, Alberta details, IPTV copy feedback
+and expanded VLC instructions. The pages declared Indonesian (`lang="id"`).
+Schedule titles used automatic text direction and clocks remained left-to-right.
+The active marker now sits below wrapped navigation labels and the shorter
+catalogue search hint fits at 320 pixels. Physical devices and spoken
+screen-reader pronunciation were not tested.
+
+Four strings changed after that fluent review and remain provisional:
+`common.search`, `schedule.stale`, `project.cadence` and
+`project.colophonPrivacy`. See [#62](https://github.com/dlq/parliament-streams/issues/62).
+
+## Supported locales
 
 | Language | URL code | Language | URL code |
 | --- | --- | --- | --- |

@@ -104,16 +104,11 @@ See the [collector retention review](reports/epg/2026-10-28-structured-collector
 and [implementation evidence](reports/epg/2026-10-28-structured-collector-implementation.md)
 for dated coverage counts and source decisions.
 
-Collector maintenance is tracked in
-[European Parliament #75](https://github.com/dlq/parliament-streams/issues/75),
-[Portugal #76](https://github.com/dlq/parliament-streams/issues/76),
-[Ontario #77](https://github.com/dlq/parliament-streams/issues/77), and
-[UN Web TV #78](https://github.com/dlq/parliament-streams/issues/78).
-
-- Track supported access and live-contract investigations in
-  [Taiwan #53](https://github.com/dlq/parliament-streams/issues/53),
-  [US Senate hearings XML #54](https://github.com/dlq/parliament-streams/issues/54),
-  and [New York Senate ICS #55](https://github.com/dlq/parliament-streams/issues/55).
+- Monitor weekly recovery probes for [Taiwan #53](https://github.com/dlq/parliament-streams/issues/53),
+  [New York #66](https://github.com/dlq/parliament-streams/issues/66) and
+  [Portugal #101](https://github.com/dlq/parliament-streams/issues/101).
+  Recheck [New York Senate ICS timing #55](https://github.com/dlq/parliament-streams/issues/55)
+  when the official export contains future sessions.
   Keep access holds separate from parser correctness, use bounded requests and
   honest last-good/error reporting, and require real time precision for programmes.
 - [ ] Follow the [new structured-source priorities](reports/epg/2026-10-28-structured-candidate-priorities.md)
@@ -157,11 +152,8 @@ findings and implemented changes. Remaining verification:
 
 ### Group Subnational Sources In The Catalogue
 
-- The [grouping model](docs/catalogue-grouping.md) from
-  [#79](https://github.com/dlq/parliament-streams/issues/79) supplies jurisdiction
-  and institution groups, a filtered result total, and parent-country search.
-- Groups can be collapsed with a pointer or keyboard. Search opens matching groups
-  and restores the prior expansion state when cleared.
+- Preserve [catalogue grouping](docs/catalogue-grouping.md), parent-country
+  search and restoration of collapsed groups when changing filters.
 - [ ] Add dated schedule browsing and shareable filter state when event identifiers
   and timestamps support it. Missing coverage must remain distinct from no events.
   Jurisdiction/listing filters are now shareable. Complete the
@@ -183,9 +175,9 @@ Initial fluent-speaker review tasks:
 
 - [Korean (`ko`) #60](https://github.com/dlq/parliament-streams/issues/60).
 - [Japanese (`ja`) #61](https://github.com/dlq/parliament-streams/issues/61).
-- [Indonesian (`id`) #62](https://github.com/dlq/parliament-streams/issues/62).
 - [Inuktitut syllabics (`iu-Cans`) #63](https://github.com/dlq/parliament-streams/issues/63).
 
+Follow up on [Indonesian wording changed since the initial review](docs/translating.md#indonesian-review).
 All supported locales still welcome review, including recent Czech, Finnish,
 Swedish and Traditional Chinese copy. IPTV/VLC help must remain complete in every
 supported locale; key completeness does not establish linguistic quality.
