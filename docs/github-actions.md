@@ -89,6 +89,12 @@ in the job, summary and retained reports; missing reports are named explicitly.
 International URLs use shared HTTP encoding, and malformed URLs or connection
 failures remain individual source errors.
 
+The stable-stream audit records the first error in its report. A second consecutive
+`error` for the same source opens or reopens an issue and fails the audit once.
+Retries within a run count as one observation. The cache retains two prior reports
+to avoid repeat alerts during an ongoing outage. A missing source, warning,
+skipped check or success breaks the streak.
+
 A stable-stream regression issue closes only when the health diff records
 `status: ok`. A schedule-source issue opens after at least three consecutive
 errors and closes only when that source returns `status: ok` with parsed data.

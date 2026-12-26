@@ -121,6 +121,7 @@ class ChannelRecord(TypedDict):
     provenance_note: str
     validation_history: NotRequired[list[ValidationHistoryEntry]]
     technical_status: TechnicalStatus
+    access_status: NotRequired[Literal["blocked", "intermittent"]]
     stability_risk: StabilityRisk
     availability: Availability
     accessibility: Accessibility

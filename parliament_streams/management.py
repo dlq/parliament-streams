@@ -433,7 +433,9 @@ def _health_results(report: dict[str, Any], label: str) -> dict[str, dict[str, A
     return results
 
 
-def compare_health_reports(before: dict[str, Any], after: dict[str, Any]) -> HealthDiff:
+def compare_health_reports(
+    before: dict[str, Any], after: dict[str, Any], *, earlier: dict[str, Any] | None = None
+) -> HealthDiff:
     before_results = _health_results(before, "Before")
     after_results = _health_results(after, "After")
     before_ids = set(before_results)
@@ -458,17 +460,31 @@ def compare_health_reports(before: dict[str, Any], after: dict[str, Any]) -> Hea
         for channel_id in sorted(before_ids & after_ids)
         if before_results[channel_id]["status"] != after_results[channel_id]["status"]
     ]
+    if earlier is None:
+        regressions = [
+            item
+            for item in changed
+            if STATUS_RANK.get(item["after"] or "", 1) > STATUS_RANK.get(item["before"] or "", 1)
+        ]
+    else:
+        # Alert only at the start of a confirmed outage, even when error -> error
+        # leaves the ordinary two-report change list empty.
+        history = _health_results(earlier, "Earlier")
+        regressions = [
+            change(channel_id)
+            for channel_id in sorted(before_ids & after_ids)
+            if before_results[channel_id]["status"]
+            == after_results[channel_id]["status"]
+            == "error"
+            and history.get(channel_id, {}).get("status") != "error"
+        ]
     return {
         "before_checked_at": before.get("checked_at"),
         "after_checked_at": after.get("checked_at"),
         "added": [change(channel_id) for channel_id in sorted(after_ids - before_ids)],
         "removed": [change(channel_id) for channel_id in sorted(before_ids - after_ids)],
         "changed": changed,
-        "regressions": [
-            item
-            for item in changed
-            if STATUS_RANK.get(item["after"] or "", 1) > STATUS_RANK.get(item["before"] or "", 1)
-        ],
+        "regressions": regressions,
         "recoveries": [item for item in changed if item["after"] == "ok"],
     }
 

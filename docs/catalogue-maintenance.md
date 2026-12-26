@@ -200,6 +200,15 @@ uv run parliament-streams health-diff before.json after.json \
   --fail-on-regression
 ```
 
+Add `--earlier earlier.json` to match the stable-stream workflow. Supply the
+report immediately preceding `before.json`. This flags the second consecutive
+error and keeps the ordinary two-report changes visible.
+
+The optional channel-level `access_status` describes automated access to the
+viewing source. For example, NATV is `intermittent` because hosted checks
+alternate between timeouts and successful responses. It remains an always-on
+official link. Each schedule source has its own separate access assessment.
+
 Audit Wikidata/IPU field and provenance coherence or export a flattened
 inventory:
 

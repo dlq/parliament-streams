@@ -256,7 +256,11 @@ def _cmd_identity_audit(args: argparse.Namespace) -> int:
 
 
 def _cmd_health_diff(args: argparse.Namespace) -> int:
-    report = compare_health_reports(load_json_object(args.before), load_json_object(args.after))
+    report = compare_health_reports(
+        load_json_object(args.before),
+        load_json_object(args.after),
+        earlier=load_json_object(args.earlier) if args.earlier else None,
+    )
     _write_report(report, args.output)
     return 1 if args.fail_on_regression and report["regressions"] else 0
 
@@ -518,6 +522,11 @@ def build_parser() -> argparse.ArgumentParser:
     health_diff = commands.add_parser("health-diff", help="Compare two catalogue health reports.")
     health_diff.add_argument("before", type=Path)
     health_diff.add_argument("after", type=Path)
+    health_diff.add_argument(
+        "--earlier",
+        type=Path,
+        help="Supply the report preceding BEFORE to alert only on the second consecutive error.",
+    )
     health_diff.add_argument("--output", type=Path)
     health_diff.add_argument("--fail-on-regression", action="store_true")
     health_diff.set_defaults(handler=_cmd_health_diff)

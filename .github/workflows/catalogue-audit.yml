@@ -84,15 +84,18 @@ jobs:
         if: ${{ !cancelled() && steps.stable-health.outcome == 'success' }}
         continue-on-error: true
         run: |
-          if [[ -f .audit-baseline/stable-health.json ]]; then
-            uv run --locked parliament-streams health-diff \
-              .audit-baseline/stable-health.json \
-              reports/automated/stable-health.json \
-              --output reports/automated/stable-health-diff.json \
-              --fail-on-regression
-          else
-            echo '{"regressions":[],"recoveries":[],"changes":[]}' > reports/automated/stable-health-diff.json
-          fi
+          mkdir -p .audit-baseline
+          for report in stable-health earlier-stable-health; do
+            if [[ ! -f ".audit-baseline/$report.json" ]]; then
+              echo '{"results":[]}' > ".audit-baseline/$report.json"
+            fi
+          done
+          uv run --locked parliament-streams health-diff \
+            .audit-baseline/stable-health.json \
+            reports/automated/stable-health.json \
+            --earlier .audit-baseline/earlier-stable-health.json \
+            --output reports/automated/stable-health-diff.json \
+            --fail-on-regression
 
       - name: Update stable-stream regression issues
         if: ${{ !cancelled() && hashFiles('reports/automated/stable-health-diff.json') != '' }}
@@ -114,7 +117,7 @@ jobs:
               --json number,title | \
               jq -r --arg title "$title" '.[] | select(.title == $title) | .number')
             {
-              echo "The daily catalogue audit detected a regression in the always-on stream \`$channel_id\`."
+              echo "The daily catalogue audit recorded errors in two consecutive audits of the always-on source \`$channel_id\`."
               echo
               echo "- Previous status: \`$before\`"
               echo "- Current status: \`$after\`"
@@ -262,7 +265,7 @@ jobs:
             write_counts reports/automated/schedules.json "Parsed schedules"
             write_counts reports/automated/schedule-quality.json "Schedule quality"
             if [[ -f reports/automated/stable-health-diff.json ]]; then
-              jq -r '"Stable-stream regressions: \(.regressions | length); recoveries: \(.recoveries | length)"' reports/automated/stable-health-diff.json
+              jq -r '"Confirmed stable-stream regressions: \(.regressions | length); recoveries: \(.recoveries | length)"' reports/automated/stable-health-diff.json
             else
               echo "Stable-stream regressions: not produced (the audit step failed or was skipped)."
             fi
@@ -281,6 +284,9 @@ jobs:
         run: |
           mkdir -p .audit-baseline
           if [[ -f reports/automated/stable-health.json ]]; then
+            if [[ -f .audit-baseline/stable-health.json ]]; then
+              cp .audit-baseline/stable-health.json .audit-baseline/earlier-stable-health.json
+            fi
             cp reports/automated/stable-health.json .audit-baseline/stable-health.json
           fi
           if [[ -f reports/automated/schedules.json ]]; then

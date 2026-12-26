@@ -11148,9 +11148,10 @@
       "playback_url": null,
       "playback_policy": "link_out",
       "official_url": "https://www.natv.go.kr/natv/onair.do",
-      "provenance_note": "National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. Official internet proceedings portal links NATV. The on-air player advances for more than 20 seconds, with a growing live MediaSource duration. Sampled output shows committee/audit coverage labelled 10.22; broadcaster on-air output is not proof of a currently live sitting or every committee stream.",
+      "provenance_note": "National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. Official internet proceedings portal links NATV. The on-air player advances for more than 20 seconds, with a growing live MediaSource duration. Sampled output shows committee/audit coverage labelled 10.22; broadcaster on-air output is not proof of a currently live sitting or every committee stream. Hosted access was intermittent during 17–26 December 2026. Four of ten stable audits timed out, six returned HTTP 200 and the local project check reached the on-air page on 26 December. See https://github.com/dlq/parliament-streams/issues/97.",
       "technical_status": "link_only",
-      "stability_risk": "unknown",
+      "access_status": "intermittent",
+      "stability_risk": "medium",
       "availability": "always_on",
       "accessibility": {
         "captions": "unknown",

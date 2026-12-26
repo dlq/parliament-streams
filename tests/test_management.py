@@ -603,6 +603,27 @@ class ManagementTests(unittest.TestCase):
                 youtube_playlist_id="UUexample123",
             )
 
+    def test_confirmed_regressions_only_alert_on_second_consecutive_error(self):
+        def snapshot(status):
+            return {"results": [{"id": "natv", "status": status}] if status else []}
+
+        for history, expected in (
+            ((None, None, "error"), False),
+            ((None, "error", "error"), True),
+            (("ok", "error", "error"), True),
+            (("error", "error", "error"), False),
+            (("error", "warning", "error"), False),
+            (("error", "skipped", "error"), False),
+            (("error", None, "error"), False),
+            (("error", "ok", "error"), False),
+            (("error", "error", "ok"), False),
+        ):
+            with self.subTest(history=history):
+                earlier, before, after = map(snapshot, history)
+                diff = compare_health_reports(before, after, earlier=earlier)
+                self.assertEqual(bool(diff["regressions"]), expected)
+                self.assertEqual(bool(diff["recoveries"]), history[-1] == "ok")
+
     def test_seed_identity_audit_health_diff_and_csv(self):
         catalogue = fixture_catalogue()
         seed = generate_validation_seed(
@@ -870,6 +891,11 @@ class CliTests(unittest.TestCase):
         )
         self.assertEqual(result, 1)
         self.assertIn('"regressions"', output)
+        earlier = self.root / "earlier.json"
+        write_json(earlier, {"results": []})
+        args = ("--earlier", str(earlier), "--fail-on-regression")
+        self.assertEqual(self.run_cli("health-diff", str(before), str(after), *args)[0], 0)
+        self.assertEqual(self.run_cli("health-diff", str(after), str(after), *args)[0], 1)
         diff_path = self.root / "diff.json"
         self.assertEqual(
             self.run_cli("health-diff", str(before), str(after), "--output", str(diff_path))[0],

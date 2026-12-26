@@ -93,6 +93,10 @@
           "type": "array",
           "items": { "$ref": "#/$defs/validation_history_entry" }
         },
+        "access_status": {
+          "description": "Reviewed reachability of the viewing source in automated checks.",
+          "enum": ["intermittent", "blocked"]
+        },
         "technical_status": {
           "type": "string",
           "enum": ["validated", "needs_review", "link_only"]
