@@ -361,8 +361,13 @@ Generic directory-link changes are research leads; confirming legislative
 authority and the agreed territorial scope still requires a person. This is a
 maintained-source check, not a new exhaustive search of all possible bodies.
 Reviews older than 365 days are flagged independently of HTTP freshness; a page
-loading today is not a fresh authority review. HTTP responses are bounded to
-2 MiB each, and truncated responses cannot establish removals.
+loading today is not a fresh authority review. The workflow limits responses to 2 MiB
+(`--max-bytes`) except for `application/pdf` responses, which may reach 8 MiB
+(`--max-pdf-bytes`). The monitor checks the PDF header, end marker and advertised
+length when present, then retains a fingerprint for comparison. This checks
+availability only. Truncated responses cannot establish removals. See the
+[shared legal reference review](../reports/discovery/2026-12-26-shared-legal-references.md)
+for examples and remaining gaps.
 Use an evidence-backed `institution_reviewed_on` date for an individual institution
 review; updating one record must not freshen every other record's review date.
 Without that field, the latest recorded legal-hold review or the inventory-wide

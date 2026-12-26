@@ -18,7 +18,7 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 import certifi
 
 from parliament_streams.healthcheck import encode_http_url
-from parliament_streams.inventory.sources import safe_public_url
+from parliament_streams.inventory.sources import safe_public_url, source_fingerprint
 
 USER_AGENT = "ParliamentStreamsInventoryReview/1.0 (+https://github.com/dlq/parliament-streams)"
 PAUSE_STATUSES = frozenset({401, 403, 429, 503})
@@ -124,6 +124,7 @@ def fetch_source(
     gate: HostGate,
     timeout: float,
     max_bytes: int,
+    max_pdf_bytes: int | None = None,
 ) -> dict[str, Any]:
     """Read one public source with no retries, authentication or challenge bypass.
 
@@ -191,24 +192,29 @@ def fetch_source(
                             raise ValueError(
                                 "Unexpected automatic redirect; evidence not confirmed"
                             )
+                        content_type = response.headers.get("Content-Type", "").lower()
+                        is_pdf = content_type.partition(";")[0].strip() == "application/pdf"
+                        limit = max_pdf_bytes if is_pdf and max_pdf_bytes is not None else max_bytes
+                        if limit <= 0:
+                            raise ValueError("Invalid response size limit")
                         content_length = response.headers.get("Content-Length")
                         expected_bytes: int | None = None
                         if content_length is not None:
                             if not re.fullmatch(r"[0-9]+", content_length):
                                 raise ValueError("Malformed Content-Length; incomplete evidence")
                             expected_bytes = int(content_length)
-                            if expected_bytes > max_bytes:
+                            if expected_bytes > limit:
                                 return _response_gap(
                                     result,
                                     status,
-                                    f"Response exceeds {max_bytes} byte limit; incomplete evidence",
+                                    f"Response exceeds {limit} byte limit; incomplete evidence",
                                 )
-                        body = response.read(max_bytes + 1)
-                        if len(body) > max_bytes:
+                        body = response.read(limit + 1)
+                        if len(body) > limit:
                             return _response_gap(
                                 result,
                                 status,
-                                f"Response exceeds {max_bytes} byte limit; incomplete evidence",
+                                f"Response exceeds {limit} byte limit; incomplete evidence",
                             )
                         if not body.strip() or (
                             expected_bytes is not None and len(body) != expected_bytes
@@ -216,12 +222,25 @@ def fetch_source(
                             return _response_gap(
                                 result, status, "Empty or truncated response; incomplete evidence"
                             )
+                        # Keep only the digest of complete PDF downloads in the batch.
+                        payload: dict[str, Any] = {"body": body}
+                        if is_pdf:
+                            if (
+                                not body.lstrip().startswith(b"%PDF-")
+                                or b"%%EOF" not in body[-1024:]
+                            ):
+                                return _response_gap(
+                                    result,
+                                    status,
+                                    "Missing PDF header or end marker; incomplete evidence",
+                                )
+                            payload = {"pdf_fingerprint": source_fingerprint(body, content_type)}
                         return {
                             **result,
+                            **payload,
                             "ok": True,
                             "http_status": status,
-                            "body": body,
-                            "content_type": response.headers.get("Content-Type", "").lower(),
+                            "content_type": content_type,
                             "final_url": final_url,
                             "etag": response.headers.get("ETag"),
                             "last_modified": response.headers.get("Last-Modified"),

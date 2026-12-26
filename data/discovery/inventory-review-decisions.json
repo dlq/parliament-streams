@@ -438,6 +438,18 @@
       "decision": "dismissed",
       "reviewed_on": "2026-12-26",
       "note": "Tynwald /about/making-legislation retained its destination. Navigation and content wording differ. No change of institution."
+    },
+    {
+      "finding_id": "494236fc77bab1a6b10fb198",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Pitcairn A/AC.109/2026/12. The UN PDF path and SHA-256 are unchanged. The old snapshot misdecoded &reg in registerDownload as a registered sign."
+    },
+    {
+      "finding_id": "cc212292905eb3e77bc359f2",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-26",
+      "note": "Confirmed the SINALEVI destination identifies Costa Rica’s Constitución Política of 7 November 1949, record 871 version 85571. Use its direct URL."
     }
   ]
 }

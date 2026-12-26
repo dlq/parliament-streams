@@ -198,8 +198,9 @@ def build_source_observation(
 ) -> dict[str, Any]:
     if fetched.get("not_modified") and previous:
         return {**previous, "last_checked_at": fetched["checked_at"]}
-    body: bytes = fetched["body"]
+    body: bytes = fetched.get("body", b"")
     content_type = fetched.get("content_type", "")
+    pdf_digest = fetched.get("pdf_fingerprint")
     text = body.decode("utf-8", errors="replace")
     clean_text: str = sanitize_value(text)
     row = {
@@ -211,7 +212,8 @@ def build_source_observation(
         "content_type": content_type,
         "etag": fetched.get("etag"),
         "last_modified": fetched.get("last_modified"),
-        "fingerprint": source_fingerprint(
+        "fingerprint": pdf_digest
+        or source_fingerprint(
             clean_text if any(kind in content_type for kind in ("html", "json", "text/")) else body,
             content_type,
         ),
@@ -266,7 +268,7 @@ def build_source_observation(
         row["links"] = extract_directory_links(clean_text, fetched["final_url"])
         if not visible.strip() and not row["links"]:
             raise ValueError("Empty JavaScript shell; institutional content not confirmed")
-    elif "pdf" in content_type and not body.lstrip().startswith(b"%PDF-"):
+    elif "pdf" in content_type and not pdf_digest and not body.lstrip().startswith(b"%PDF-"):
         raise ValueError("PDF response lacks a PDF header; incomplete evidence")
     elif not ("pdf" in content_type or "json" in content_type or "text/" in content_type):
         raise ValueError("Unsupported evidence content type; baseline retained")
@@ -1196,6 +1198,7 @@ def collect_sources(
     workers: int,
     max_bytes: int,
     budget_seconds: float,
+    max_pdf_bytes: int | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Leave enough workflow time to save a partial report when sources are slow."""
     gate = HostGate()
@@ -1209,7 +1212,9 @@ def collect_sources(
                 "checked_at": datetime.now(UTC).isoformat(),
                 "error": "Run time budget reached; source was not checked",
             }
-        return fetch_source(source, previous.get(source["id"]), gate, timeout, max_bytes)
+        return fetch_source(
+            source, previous.get(source["id"]), gate, timeout, max_bytes, max_pdf_bytes
+        )
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         responses = []
@@ -1243,6 +1248,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=15)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--max-bytes", type=int, default=2_097_152)
+    parser.add_argument("--max-pdf-bytes", type=int, default=8_388_608)
     parser.add_argument("--stale-days", type=int, default=365)
     parser.add_argument("--budget-seconds", type=float, default=2400)
     parser.add_argument(
@@ -1253,6 +1259,7 @@ def main() -> int:
         args.timeout <= 0
         or not 1 <= args.workers <= 12
         or args.max_bytes <= 0
+        or args.max_pdf_bytes <= 0
         or args.stale_days <= 0
         or args.limit < 0
         or args.budget_seconds <= 0
@@ -1289,7 +1296,13 @@ def main() -> int:
             sources = sources[: args.limit]
         previous = (baseline or {}).get("sources", {})
         responses = collect_sources(
-            sources, previous, args.timeout, args.workers, args.max_bytes, args.budget_seconds
+            sources,
+            previous,
+            args.timeout,
+            args.workers,
+            args.max_bytes,
+            args.budget_seconds,
+            args.max_pdf_bytes,
         )
         report, snapshot = build_report(
             inventory,

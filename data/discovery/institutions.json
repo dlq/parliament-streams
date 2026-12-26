@@ -1473,8 +1473,8 @@
         }
       ],
       "retained_primary_sources": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm",
         "https://bogotajuridica.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=120817"
       ],
       "known_scope_hold_ids": [],
@@ -1532,7 +1532,7 @@
       "framework_reconciliation_report": "reports/discovery/2026-10-24-inventory-reconciliation-a.json",
       "primary_evidence": [
         {
-          "url": "https://pgrweb.go.cr/SCIJ/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?nValor1=1&nValor2=871&nValor3=85571&param1=NRTC&strTipM=TC",
+          "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=871&param2=85571&param3=1&param4=",
           "reviewed_on": "2026-10-24",
           "evidence_level": "primary_search_index_statute_excerpt_review",
           "finding": "Official legal database Constitution articles 168–169 distinguishes provincial territorial divisions from elected canton municipal governments; no provincial chamber established by these sections.",
@@ -3475,6 +3475,7 @@
           "assessment": "RA7160 section468 expressly identifies the Sangguniang Panlalawigan as the provincial legislative body with ordinances, appropriations, revenue/regulatory powers and provincial-ordinance penalties. This is a first-level province, not a municipal/barangay council. National-law limits do not negate the substantive regional authority under the same rule used for Japanese and Dutch ordinances. Website identity, current public proceedings and permissions remain separate.",
           "sources": [
             "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+            "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
             "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
           ],
           "source_review": "Evidence cross-reference normalized from the earlier completed authority review; no new classification or fresh source check claimed.",
@@ -7124,7 +7125,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/C2004A03699/2024-12-11/2024-12-11/text/1/epub/OEBPS/document_1/document_1.html"
       ],
       "provenance": [
         {
@@ -7210,7 +7212,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7254,7 +7257,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7300,7 +7304,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7360,7 +7365,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/C2004A01857/2024-12-11/2024-12-11/text/1/epub/OEBPS/document_1/document_1.html"
       ],
       "provenance": [
         {
@@ -7388,7 +7394,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7418,7 +7425,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7460,7 +7468,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7506,7 +7515,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7538,7 +7548,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7580,7 +7591,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7626,7 +7638,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7658,7 +7671,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7702,7 +7716,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7748,7 +7763,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7780,7 +7796,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution"
+        "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Policy_Briefs/2025-26/AustraliasfederalstructureundertheConstitution",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7824,7 +7841,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -7870,7 +7888,8 @@
         "https://www.cpahq.org/directory/south-australia/",
         "https://www.cpahq.org/directory/tasmania/",
         "https://www.cpahq.org/directory/victoria/",
-        "https://www.cpahq.org/directory/western-australia/"
+        "https://www.cpahq.org/directory/western-australia/",
+        "https://www.legislation.gov.au/constitution"
       ],
       "provenance": [
         {
@@ -10367,7 +10386,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10397,7 +10417,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10459,7 +10480,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10489,7 +10511,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10517,7 +10540,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10609,7 +10633,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10694,7 +10719,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10729,7 +10755,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10759,7 +10786,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -10825,7 +10853,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true"
+        "https://laws-lois.justice.gc.ca/eng/const/section-92.html?wbdisable=true",
+        "https://www.canada.ca/en/intergovernmental-affairs/services/federation/distribution-legislative-powers.html"
       ],
       "provenance": [
         {
@@ -11545,8 +11574,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11574,8 +11603,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11603,8 +11632,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11634,8 +11663,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11663,7 +11692,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm"
       ],
       "provenance": [
         {
@@ -11691,8 +11720,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11720,8 +11749,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11749,8 +11778,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11778,8 +11807,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11809,8 +11838,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11838,8 +11867,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11867,8 +11896,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11896,8 +11925,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11925,8 +11954,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11954,8 +11983,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -11983,8 +12012,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12012,8 +12041,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12041,8 +12070,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12070,8 +12099,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12099,8 +12128,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12128,8 +12157,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12157,8 +12186,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12186,8 +12215,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12215,8 +12244,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12244,8 +12273,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12273,8 +12302,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12304,8 +12333,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12333,8 +12362,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12362,8 +12391,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12391,8 +12420,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12420,8 +12449,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12449,8 +12478,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -12478,8 +12507,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.cancilleria.gov.co/normograma/compilacion/docs/constitucion_politica_1991.htm",
-        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=177869"
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/constitucion_politica_1991.htm",
+        "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2200_2022.htm"
       ],
       "provenance": [
         {
@@ -16363,7 +16392,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/eli/loi/2026/6/30/MOMO2535016L/jo/texte",
-        "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000052081020/"
+        "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000052081020/",
+        "https://www.senat.fr/rap/r22-878/r22-87810.html"
       ],
       "provenance": [
         {
@@ -16520,7 +16550,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006386121",
-        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606/"
+        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606/",
+        "https://www.senat.fr/rap/r24-759/r24-75910.html"
       ],
       "provenance": [
         {
@@ -16549,7 +16580,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006386121",
-        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606/"
+        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606/",
+        "https://www.senat.fr/rap/r24-759/r24-75910.html"
       ],
       "provenance": [
         {
@@ -16578,7 +16610,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006386121",
-        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606/"
+        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606/",
+        "https://www.senat.fr/rap/r24-759/r24-75910.html"
       ],
       "provenance": [
         {
@@ -16779,7 +16812,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/",
-        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031492080"
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031492080",
+        "https://www.senat.fr/rap/l10-273/l10-273_mono.html"
       ],
       "provenance": [
         {
@@ -16808,7 +16842,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/",
-        "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006164827/"
+        "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006164827/",
+        "https://www.senat.fr/rap/l10-273/l10-273_mono.html"
       ],
       "provenance": [
         {
@@ -16837,7 +16872,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/",
-        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006394300"
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006394300",
+        "https://www.senat.fr/rap/l19-634-2/l19-634-23.html"
       ],
       "provenance": [
         {
@@ -19335,13 +19371,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "chamber",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19397,13 +19434,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19425,13 +19463,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19453,13 +19492,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "chamber",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19522,7 +19562,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://aasc.assam.gov.in/sites/default/files/swf_utility_folder/departments/aasc_webcomindia_org_oid_4/portlet/level_3/btr.pdf"
       ],
       "provenance": [
@@ -19557,7 +19597,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://www.cadc.gov.in/2026/08/24/cadc-passes-budget-for-2026-27-amounting-to-rs-24843-49-lakhs/",
         "https://www.cadc.gov.in/wp-content/uploads/acts-rules/CADC-Allocation-of-Business-Rule-2009.pdf",
         "https://dcma.mizoram.gov.in/page/madc-acts-rules",
@@ -19600,13 +19640,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19665,7 +19706,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://nchac.in/"
       ],
       "provenance": [
@@ -19794,7 +19835,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://www.ghadc.nic.in/index.html",
         "https://www.ghadc.nic.in/governance/acts-and-rules.html",
         "https://khadc.nic.in/acts_rules_regulations_bills/misc/AD_Rules.pdf"
@@ -19819,13 +19860,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19847,13 +19889,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19875,13 +19918,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19903,13 +19947,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -19938,7 +19983,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://jhadc.nic.in/",
         "https://cag.gov.in/uploads/download_audit_report/2018/Jaintia-Hills-Audit-Report-of-2017-18-0689dcbb7ea0368.84559581.pdf",
         "https://khadc.nic.in/acts_rules_regulations_bills/misc/AD_Rules.pdf",
@@ -19994,13 +20039,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20029,7 +20075,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://karbianglong.co.in/index.php"
       ],
       "provenance": [
@@ -20052,13 +20098,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "chamber",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20114,13 +20161,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20149,7 +20197,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://khadc.nic.in/archive/Introductory.htm",
         "https://khadc.nic.in/acts_rules_regulations_bills/Acts_Rules_arranged/KHAD_Regulation_and_Administration_of_Land_Act_2021.pdf",
         "https://khadc.nic.in/acts_rules_regulations_bills/misc/AD_Rules.pdf",
@@ -20182,7 +20230,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://ladc.mizoram.gov.in/page/brief-history-of-ladc",
         "https://ladc.mizoram.gov.in/uploads/attachments/2025/05/2b14d978ca60061da52bdc68a1d7d58d/the-ladc-constitution-conduct-of-business-etc-rules-2002.pdf",
         "https://dcma.mizoram.gov.in/page/madc-acts-rules"
@@ -20226,13 +20274,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20254,13 +20303,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "chamber",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20316,13 +20366,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
         "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://assembly.mn.gov.in/"
       ],
       "superseded_service_urls": [
@@ -20355,7 +20406,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://dcma.mizoram.gov.in/page/madc-acts-rules",
         "https://dcma.mizoram.gov.in/page/act-rules",
         "https://ladc.mizoram.gov.in/page/brief-history-of-ladc"
@@ -20382,13 +20433,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20410,13 +20462,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20438,13 +20491,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
         "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://nagaland.neva.gov.in/"
       ],
       "provenance": [
@@ -20470,13 +20524,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20531,13 +20586,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20559,13 +20615,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20587,13 +20644,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20615,13 +20673,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20643,13 +20702,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "chamber",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
         "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://tsla.neva.gov.in/"
       ],
       "provenance": [
@@ -20709,13 +20769,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20744,7 +20805,7 @@
         }
       ],
       "primary_urls": [
-        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
         "https://cag.gov.in/webroot/uploads/download_audit_report/2024/TTAADC-Report-2018-19_Tripura_Full-Report-068d151ae9ec6c9.90657330.pdf",
         "https://newsonair.gov.in/ttaadc-oath-taking-ceremony-to-be-held-on-april-27-at-khumulwng-council-bhavan/"
       ],
@@ -20770,13 +20831,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "chamber",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20832,13 +20894,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -20860,13 +20923,14 @@
       "level": "regional_or_associated_territory",
       "inventory_grain": "legacy_regional_institution_entry",
       "authority_status": "eligible_legislature",
-      "decision_basis": "The Supreme Court of India explains that state legislatures enact statutes on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
+      "decision_basis": "Article 246 of the Constitution of India provides for state legislation on State List and Concurrent List subjects. These 28 named state assemblies qualify as components of state legislatures; a legislative council, where present, is another chamber and requires its own service checks. Union territories are assessed under their separate legal bases.",
       "authority_review_limits": "This settles the constitutional scope gate, not current assembly membership, adjournment, dissolution or President’s Rule. Confirm current institutional activity before describing a recording as a current/live sitting, particularly Manipur. Municipal councils remain outside scope.",
       "remaining_authority_instruments": [],
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content"
       ],
       "provenance": [
         {
@@ -32110,6 +32174,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32139,6 +32204,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32168,6 +32234,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32197,6 +32264,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32226,6 +32294,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32255,6 +32324,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32284,6 +32354,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32313,6 +32384,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf",
         "https://www.riseaurora.region3.dilg.gov.ph/lgus/pg-aurora"
       ],
@@ -32403,6 +32475,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32432,6 +32505,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32461,6 +32535,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32490,6 +32565,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32519,6 +32595,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32548,6 +32625,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32577,6 +32655,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32606,6 +32685,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32635,6 +32715,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32664,6 +32745,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32693,6 +32775,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32722,6 +32805,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32751,6 +32835,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32780,6 +32865,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32809,6 +32895,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32838,6 +32925,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32867,6 +32955,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32896,6 +32985,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32925,6 +33015,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -32954,6 +33045,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf",
         "https://davaodelsur.gov.ph/province/elected-officials"
       ],
@@ -32987,6 +33079,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33016,6 +33109,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33045,6 +33139,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33074,6 +33169,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33103,6 +33199,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33132,6 +33229,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33161,6 +33259,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33190,6 +33289,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33219,6 +33319,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33248,6 +33349,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33277,6 +33379,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33306,6 +33409,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33335,6 +33439,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33364,6 +33469,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33422,6 +33528,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33509,6 +33616,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33538,6 +33646,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33567,6 +33676,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33596,6 +33706,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33625,6 +33736,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33654,6 +33766,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33683,6 +33796,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33712,6 +33826,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33741,6 +33856,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33770,6 +33886,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33799,6 +33916,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33828,6 +33946,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33857,6 +33976,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33886,6 +34006,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33915,6 +34036,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33944,6 +34066,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -33973,6 +34096,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34002,6 +34126,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34031,6 +34156,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34060,6 +34186,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34089,6 +34216,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34118,6 +34246,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34147,6 +34276,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf",
         "https://region5.dilg.gov.ph/wp-content/uploads/2026/05/Masterlist-of-Local-Officials-2025-2028.pdf"
       ],
@@ -34180,6 +34310,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34209,6 +34340,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34238,6 +34370,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34267,6 +34400,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34296,6 +34430,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34325,6 +34460,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34354,6 +34490,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34412,6 +34549,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34441,6 +34579,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34470,6 +34609,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [
@@ -34499,6 +34639,7 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
+        "https://region5.dilg.gov.ph/camarinessur/wp-content/uploads/2018/05/LGC-Book-III.pdf",
         "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
       ],
       "provenance": [

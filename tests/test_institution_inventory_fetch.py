@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import socket
 import unittest
@@ -88,6 +89,31 @@ class InstitutionInventoryFetchTests(unittest.TestCase):
         self.opener.open.return_value.read.assert_called_once_with(1001)
         self.assertIn("cafile", self.ssl.call_args.kwargs)
         self.dns.assert_called_with("www.parliament.ca", 443, type=socket.SOCK_STREAM)
+
+    def test_pdf_limit_only_applies_to_declared_complete_pdfs(self) -> None:
+        pdf = b"%PDF-1.7\n" + b"x" * 1000 + b"\n%%EOF\n"
+        for mime, body, length, success in (
+            ("application/pdf; charset=UTF-8", pdf, len(pdf), True),
+            ("application/pdf", pdf, None, True),
+            ("text/html", pdf, len(pdf), False),
+            ("application/pdf", pdf + b"x", None, False),
+            ("application/pdf", pdf, len(pdf) + 1, False),
+            ("application/pdf", pdf[:-7], None, False),
+            ("application/pdf", b"Access denied%%EOF", None, False),
+            ("application/pdf", pdf[:-1], len(pdf), False),
+        ):
+            with self.subTest(mime=mime, size=len(body), length=length):
+                headers = {"Content-Type": mime}
+                if length is not None:
+                    headers["Content-Length"] = str(length)
+                self.opener.open.return_value = response(body=body, headers=headers)
+                result = fetch_source(source(), None, self.gate, 5, 1000, len(pdf))
+                self.assertEqual(result["ok"], success)
+                self.assertNotIn("body", result)
+                if success:
+                    self.assertEqual(result["pdf_fingerprint"], hashlib.sha256(pdf).hexdigest())
+                else:
+                    self.assertNotIn("pdf_fingerprint", result)
 
     def test_international_path_uses_http_encoding_after_public_host_checks(self) -> None:
         original = "https://www.parlament.gov.rs/преноси/архива.2082.html"

@@ -91,6 +91,7 @@ jobs:
           --workers 6
           --stale-days 365
           --max-bytes 2097152
+          --max-pdf-bytes 8388608
           --budget-seconds 2400
 
       - name: Check generated evidence before publication

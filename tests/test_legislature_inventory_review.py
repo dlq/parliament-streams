@@ -592,6 +592,22 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
             self.assertEqual(report["findings"][0]["kind"], "source_gap")
             self.assertEqual(snapshot["sources"], baseline["sources"])
 
+    def test_pdf_digest_without_body_compares_with_prior_snapshot(self) -> None:
+        source = source_fixture()
+        fetched = {
+            **fetched_fixture(source, b"%PDF-original\n%%EOF"),
+            "content_type": "application/pdf",
+        }
+        _, baseline = report_for(source, fetched)
+        del fetched["body"]
+        fetched["pdf_fingerprint"] = baseline["sources"][source["id"]]["fingerprint"]
+        report, _ = report_for(source, fetched, baseline)
+        self.assertEqual(report["findings"], [])
+        fetched["pdf_fingerprint"] = "a" * 64
+        report, _ = report_for(source, fetched, baseline)
+        self.assertEqual(report["review_groups"], {"priority": 1})
+        self.assertEqual(report["findings"][0]["kind"], "evidence_changed")
+
     def test_normal_institution_page_with_captcha_script_is_observed(self) -> None:
         source = source_fixture()
         fetched = fetched_fixture(
