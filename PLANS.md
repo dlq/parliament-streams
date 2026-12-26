@@ -147,8 +147,9 @@ A hosted television-view application remains a later product decision.
 The [25 October Pages audit](reports/ui/2026-10-25-audit.md) records the original
 findings and implemented changes. Remaining verification:
 
-- [Manual website accessibility review #57](https://github.com/dlq/parliament-streams/issues/57).
-- [Localized result-count plural forms #58](https://github.com/dlq/parliament-streams/issues/58).
+- Complete the [remaining manual accessibility checks](reports/ui/2026-12-26-accessibility.md#remaining-manual-verification)
+  for [#57](https://github.com/dlq/parliament-streams/issues/57) with a screen
+  reader, browser zoom, OS high contrast and physical mobile hardware.
 
 ### Group Subnational Sources In The Catalogue
 
@@ -156,9 +157,7 @@ findings and implemented changes. Remaining verification:
   search and restoration of collapsed groups when changing filters.
 - [ ] Add dated schedule browsing and shareable filter state when event identifiers
   and timestamps support it. Missing coverage must remain distinct from no events.
-  Jurisdiction/listing filters are now shareable. Complete the
-  [Now/Next freshness review #59](https://github.com/dlq/parliament-streams/issues/59)
-  before expanding dated browsing.
+  Preserve shareable filters and [time-aware Now/Next listings](docs/public-site.md).
 - [ ] **Deferred (2026-12-04):** Third-party missed-run monitoring for schedule
   publication. Use GitHub Actions logs, operational artifacts, collector timings
   and manual refresh recovery for now; no external account setup is pending.

@@ -900,6 +900,11 @@ try {
   assert.equal(await navarreFlag.count(), 1);
   assert.match(await navarreFlag.getAttribute("src"), /assets\/flags\/navarre\.svg$/);
   const youtubeRow = page.locator('[data-channel-id="australia-parliament-youtube"]');
+  const keyboardSource = page.locator('[data-channel-id="cpac-ca"]');
+  await keyboardSource.press("Enter");
+  await page.waitForFunction(() => document.activeElement.id === "detail-title");
+  await page.keyboard.press("Escape");
+  assert(await keyboardSource.evaluate(button => button === document.activeElement));
   await youtubeRow.click();
   assert.equal(await youtubeRow.evaluate((element) => document.activeElement === element), true);
   assert.equal(await youtubeRow.getAttribute("role"), null);
@@ -1089,6 +1094,53 @@ try {
   );
   assert(transitionDuration <= 0.001);
 
+  // The two offsets straddle the repeated hour at the Toronto DST change.
+  const timed = await context.newPage();
+  await timed.clock.install({ time: new Date("2026-11-01T05:28:00Z") });
+  await timed.clock.pauseAt(new Date("2026-11-01T05:29:00Z"));
+  const fetched = "2026-11-01T05:20:00Z";
+  const events = [
+    { title: "First sitting", status: "live", end: "2026-11-01T01:30:00-04:00" },
+    { title: "Budget", status: "scheduled", start: "2026-11-01T01:30:00-04:00", end: "2026-11-01T01:30:00-05:00" },
+    { title: "Cancelled", status: "cancelled", start: "2026-11-01T06:10:00Z" },
+    { title: "Questions", status: "scheduled", start: "2026-11-01T07:00:00Z" },
+  ];
+  await timed.route("**/data/schedules.json", route => route.fulfill({ json: {
+    schema_version: 3, generated_at: fetched, channels: { "cpac-ca": { fetched_at: fetched, events } },
+  } }));
+  await timed.goto(baseUrl + "schedule.html?lang=en&listings=current");
+  await timed.locator(".programme-live").waitFor();
+  await timed.clock.fastForward(60000);
+  assert.equal(await timed.locator(".programme-live").count(), 0);
+  assert.deepEqual(await timed.locator(".programme-title").allTextContents(), ["Budget", "Questions"]);
+  await timed.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await timed.clock.fastForward(3600000);
+  await timed.evaluate(() => {
+    delete document.hidden;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  assert.equal(await timed.locator("#schedule-list tr").count(), 0);
+  await timed.locator("#schedule-status").selectOption("next");
+  assert.deepEqual(await timed.locator(".programme-title").allTextContents(), ["Questions"]);
+  await timed.clock.fastForward(1800000);
+  assert.equal(await timed.locator("#schedule-list tr").count(), 0);
+  const retained = await timed.evaluate(({ events, fetched }) =>
+    window.ParliamentStreamsSourceUI.scheduleAt({ stale: true, events, fetched_at: fetched }, Date.parse(fetched)), { events, fetched });
+  assert.equal(retained.current_event_title, undefined);
+  assert.equal(retained.next_event_title, "Budget");
+  await timed.clock.resume();
+  await timed.evaluate(() => { window.oldSignal = window.ParliamentStreamsNavigation.signal; });
+  await timed.locator('[data-navigation="data"]').dispatchEvent("click");
+  await timed.waitForSelector('a[data-navigation="data"][aria-current="page"]');
+  assert(await timed.evaluate(() => window.oldSignal.aborted));
+  await timed.locator('[data-navigation="schedule"]').dispatchEvent("click");
+  await timed.waitForSelector("#schedule-list tr");
+  assert.equal(await timed.locator(".programme-title").count(), 0);
+  await timed.close();
+
   const schedulePage = await context.newPage();
   await schedulePage.route("**/data/schedules.json", (route) => route.fulfill({
     contentType: "application/json",
@@ -1152,9 +1204,11 @@ try {
   assert((await schedulePage.locator(".schedule-watch").evaluateAll((links) => links.map((link) => link.href))).every((href) => href.includes("play=1")));
   await schedulePage.locator("#schedule-status").selectOption("");
   await schedulePage.locator("#schedule-jurisdiction").selectOption("Italy");
+  assert.equal(await schedulePage.locator("#schedule-results").innerText(), "1 channel with schedule data");
   assert.equal(await schedulePage.locator("#schedule-list tr").count(), 1);
   assert.match(await schedulePage.locator(".schedule-flag").getAttribute("src"), /assets\/flags\/it\.svg$/);
   await schedulePage.locator("#schedule-jurisdiction").selectOption("Fukushima");
+  assert.equal(await schedulePage.locator("#schedule-results").innerText(), "0 channels with schedule data");
   assert.equal(await schedulePage.locator("#schedule-list tr").count(), 0);
   assert.equal(await schedulePage.locator("#official-schedules").isVisible(), true);
   assert.equal(await schedulePage.locator("#official-schedules").evaluate((element) => element.open), true);
@@ -1277,6 +1331,11 @@ try {
 
   const mapPage = await context.newPage();
   await mapPage.goto(`${baseUrl}map.html?lang=en`);
+  await mapPage.emulateMedia({ forcedColors: "active" });
+  const swatches = await mapPage.locator(".map-legend i").evaluateAll(items =>
+    items.map(item => getComputedStyle(item).backgroundColor));
+  assert(new Set(swatches).size >= 3, "Map legend must retain the SVG colour key");
+  await mapPage.emulateMedia({ forcedColors: "none" });
   await mapPage.waitForSelector(".map-country.is-documented");
   await assertPageMetadata(mapPage, "map.html");
   const d3Runtime = await mapPage.evaluate(() => ({

@@ -260,6 +260,7 @@
     "actions": "Toiminnot",
     "noCurrent": "Nykyistä ohjelmaa ei ole ilmoitettu",
     "noNext": "Seuraavaa ohjelmaa ei ole ilmoitettu",
+    "resultsOne": "Kanavat, joilla on ohjelmatietoja: {count}",
     "results": "Kanavat, joilla on ohjelmatietoja: {count}",
     "noResults": "Yksikään ohjelma ei vastaa suodattimia.",
     "skip": "Siirry ohjelmaoppaaseen",

@@ -50,6 +50,7 @@ function isUnavailableTitle(title) {
 function hasCurrent(schedule) { return !isUnavailableTitle(schedule.current_event_title); }
 function hasNext(schedule) { return !isUnavailableTitle(schedule.next_event_title); }
 function isScheduleMarkedLive(schedule) {
+  if (schedule.current_event_status === "scheduled" || schedule.stale) return false;
   return /\b(in progress|live)\b/i.test(schedule.current_event_status ?? "")
     || /\b(live now|ao vivo)\b/i.test(schedule.current_event_title ?? "")
     || /\b(live now|en direct|ao vivo)\b/i.test(schedule.current_event_time ?? "");
@@ -86,18 +87,12 @@ function eventMarkup(schedule, position) {
     ${metadata ? `<span class="programme-meta">${metadata}</span>` : ""}`;
 }
 
-function visibleRows(applyListingFilter = true) {
+function visibleRows() {
+  const now = Date.now();
   return Object.entries(state.schedules)
-    .map(([id, schedule]) => ({ channel: state.channels.find((item) => item.id === id), schedule }))
+    .map(([id, schedule]) => ({ channel: state.channels.find((item) => item.id === id), schedule: window.ParliamentStreamsSourceUI.scheduleAt(schedule, now) }))
     .filter(({ channel }) => channel)
     .filter(({ channel }) => !state.jurisdiction || channel.country_or_region === state.jurisdiction)
-    .filter(({ channel, schedule }) => {
-      if (!applyListingFilter) return true;
-      if (state.listingFilter === "current") return hasCurrent(schedule);
-      if (state.listingFilter === "next") return hasNext(schedule);
-      if (state.listingFilter === "playable") return isPlaybackEnabled(channel);
-      return true;
-    })
     .sort((left, right) => {
       const liveDifference = Number(isScheduleMarkedLive(right.schedule)) - Number(isScheduleMarkedLive(left.schedule));
       if (liveDifference) return liveDifference;
@@ -106,13 +101,19 @@ function visibleRows(applyListingFilter = true) {
     });
 }
 
-function render() {
-  const rows = visibleRows();
-  elements.results.textContent = st("results", { count: new Intl.NumberFormat(state.locale).format(rows.length) });
-  elements.empty.hidden = rows.length !== 0;
+function render(clockUpdate = false) {
+  const all = visibleRows();
+  const rows = all.filter(({ channel, schedule }) => {
+    if (state.listingFilter === "current") return hasCurrent(schedule);
+    if (state.listingFilter === "next") return hasNext(schedule);
+    if (state.listingFilter === "playable") return isPlaybackEnabled(channel);
+    return true;
+  });
+  const count = window.ParliamentStreamsScheduleI18n.resultCount(state.locale, rows.length);
+  if (elements.results.textContent !== count) elements.results.textContent = count;
   document.querySelector(".schedule-table-wrap").hidden = rows.length === 0;
   elements.clear.hidden = !state.jurisdiction && !state.listingFilter;
-  renderCoverage(rows, visibleRows(false));
+  renderCoverage(rows, all);
   elements.list.innerHTML = rows.map(({ channel, schedule }) => {
     const flag = flagAssets[channel.country_or_region];
     const quality = state.quality[channel.id];
@@ -127,7 +128,7 @@ function render() {
       <td><div class="schedule-actions">${isPlaybackEnabled(channel) ? `<a class="schedule-watch" data-viewer-source="${channel.id}" data-viewer-play="true" href="${detailsUrl(channel, true)}">${escapeHtml(t("watch"))}</a>` : officialLink(channel)}<a class="schedule-details" data-viewer-source="${channel.id}" href="${detailsUrl(channel)}">${escapeHtml(t("sourceDetails"))} →</a></div></td>
     </tr>`;
   }).join("");
-  renderUnparsedScheduleLinks();
+  if (!clockUpdate) renderUnparsedScheduleLinks();
 }
 
 function renderCoverage(rows, unfilteredRows) {
@@ -143,7 +144,7 @@ function renderCoverage(rows, unfilteredRows) {
     else if (statuses.length && statuses.every((status) => status === "empty")) key = "emptyWindow";
     else key = "coverageUnknown";
   }
-  elements.coverage.textContent = st(key);
+  if (elements.coverage.textContent !== st(key)) elements.coverage.textContent = st(key);
   // A coverage gap is not a filter mismatch. Keep the specific explanation
   // beside the filters, without a second contradictory empty-table message.
   elements.empty.hidden = rows.length !== 0 || key !== "summary";
@@ -225,9 +226,10 @@ function applyTranslations() {
 function renderFreshness() {
   if (!state.generatedAt) { elements.updated.textContent = `${st("guide")} · ${t("notAvailable")}`; elements.updated.classList.add("is-stale"); return; }
   const date = new Date(state.generatedAt);
-  elements.updated.textContent = st("updated", { date: new Intl.DateTimeFormat(state.locale, { dateStyle: "medium", timeStyle: "short" }).format(date) });
+  const updated = st("updated", { date: new Intl.DateTimeFormat(state.locale, { dateStyle: "medium", timeStyle: "short" }).format(date) });
   elements.updated.classList.toggle("is-stale", Date.now() - date.valueOf() > 24 * 60 * 60 * 1000);
-  if (elements.updated.classList.contains("is-stale")) elements.updated.textContent += ` · ${st("stale")}`;
+  const label = elements.updated.classList.contains("is-stale") ? updated + ` · ${st("stale")}` : updated;
+  if (elements.updated.textContent !== label) elements.updated.textContent = label;
 }
 
 function updateFilterUrl() {
@@ -277,6 +279,15 @@ async function init() {
   elements.listingFilter.value = state.listingFilter;
   renderFreshness();
   render();
+  window.ParliamentStreamsSourceUI.watchSchedules(Object.values(state.schedules), state.generatedAt, pageSignal, () => {
+    renderFreshness();
+    const focused = elements.list.contains(document.activeElement) && document.activeElement;
+    render(true);
+    if (focused) {
+      const replacement = [...elements.list.querySelectorAll("a")].find(link => link.href === focused.href);
+      (replacement ?? elements.listingFilter).focus({ preventScroll: true });
+    }
+  });
   elements.jurisdiction.addEventListener("change", () => {
     state.jurisdiction = elements.jurisdiction.value;
     updateFilterUrl();

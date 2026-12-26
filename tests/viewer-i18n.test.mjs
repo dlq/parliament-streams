@@ -96,3 +96,23 @@ test("Korean, Japanese and Indonesian regional preferences load their own comple
     assert(shared.data(code, "iptv").vlcGuide.trim());
   }
 });
+
+test("channel results and source counts use the right noun and integer category", async () => {
+  const { window } = await runtime();
+  const { resultCount } = window.ParliamentStreamsScheduleI18n;
+  const { sourceCount } = window.ParliamentStreamsMapI18n;
+  assert.equal(resultCount("sk", 1), "1 channel with schedule data"); // unloaded pack
+  for (const [locale] of window.ParliamentStreamsI18n.locales) {
+    await window.ParliamentStreamsI18n.load(locale);
+    for (const n of [0, 1, 2, 3, 5, 7, 11, 12345]) {
+      const result = resultCount(locale, n);
+      assert(result.includes(n.toLocaleString(locale)) && !result.includes("{"), locale);
+    }
+  }
+  assert.deepEqual([0, 1, 2].map(n => resultCount("en", n)), [
+    "0 channels with schedule data", "1 channel with schedule data", "2 channels with schedule data",
+  ]);
+  assert.match(resultCount("fr", 1), /^1 chaîne avec/);
+  assert.deepEqual([1, 2, 5].map(n => sourceCount("sk", n)), ["1 zdroj", "2 zdroje", "5 zdrojov"]);
+  assert.deepEqual([1, 2, 5].map(n => resultCount("sk", n).split(" ")[1]), ["kanál", "kanály", "kanálov"]);
+});

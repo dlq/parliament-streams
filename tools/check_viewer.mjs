@@ -183,6 +183,18 @@ export async function assertNavigationStyles(page, baseUrl) {
       assert.equal(snapshot.localeSelectorWidth, selectorWidth, `${file}: language selector width is stable`);
       assert.equal(snapshot.overflow, false, `${file}: fresh page fits ${width}px`);
       expected.set(file, snapshot);
+      {
+        if (width === 390) await page.setViewportSize({ width: 320, height: 800 });
+        await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        assert.equal((await layout(selectors)).overflow, false, file + ": reflow with doubled text");
+        assert(await page.evaluate(() => {
+          const brand = document.querySelector(".brand").getBoundingClientRect();
+          const nav = document.querySelector(".header-inner nav").getBoundingClientRect();
+          return brand.width > 0 && (brand.right <= nav.left || brand.bottom <= nav.top);
+        }), file + ": enlarged brand and navigation must not overlap");
+        await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+        await page.setViewportSize({ width, height: 900 });
+      }
     }
     for (const [file, heading, selectors] of pages) {
       const link = file === "index.html" ? '#data-nav-catalogue' : `.site-header nav a[href*="${file}"]`;

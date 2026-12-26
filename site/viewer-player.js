@@ -3,12 +3,15 @@
 const state = { channels: [], fallbacks: [], schedules: {}, selectedId: null, generatedOn: "", hls: null, locale: document.documentElement.lang, detailSheetOpen: false };
 const elements = { detail: document.querySelector("#detail-panel") };
 const { t, label, slug, jurisdictionName, jurisdictionMark, isPlaybackEnabled, playbackMode, formatDate, languageDisplayName, contentLanguageTag, languageAttribute, sentenceCase, escapeHtml, localEventTime } = window.ParliamentStreamsSourceUI.create(() => state.locale, () => state.channels);
+const { scheduleAt, watchSchedules } = window.ParliamentStreamsSourceUI;
+let programmeClock;
 const redundantAccessibilityNotes = new Set([
   "The official service provides accessible variants for some scheduled proceedings.",
   "The official service provides language and accessibility variants for some scheduled proceedings.",
 ]);
 const repositoryBaseUrl = "https://github.com/dlq/parliament-streams/blob/main/";
 function closeDetailSheet() {
+  programmeClock?.abort();
   state.detailSheetOpen = false;
   elements.detail.querySelector("video")?.pause();
   elements.detail.querySelector("iframe")?.remove();
@@ -34,10 +37,31 @@ function dismissDetail() {
   target?.focus({ preventScroll: true });
 }
 function openSource(id, { play = false, trigger = null, focus = false } = {}) {
-  if (!state.channels.some((channel) => channel.id === id)) return;
+  const channel = state.channels.find(item => item.id === id);
+  if (!channel) return;
   const same = state.selectedId === id;
   lastTrigger = trigger;
   state.selectedId = id;
+  programmeClock?.abort();
+  const related = state.fallbacks.filter(item => item.related_channel_ids.includes(id));
+  const schedules = [state.schedules[id], ...related.map(fallbackSchedule)].filter(Boolean);
+  if (schedules.length) {
+    programmeClock = new AbortController();
+    watchSchedules(schedules, null, programmeClock.signal, () => {
+      // Only replace programme text. Leave playback and viewer controls intact.
+      const focus = document.activeElement;
+      const record = elements.detail.querySelector(".programme-record");
+      if (record) record.outerHTML = programmeMarkup(channel);
+      elements.detail.querySelectorAll(".fallback-list li").forEach((item, index) => {
+        const current = item.querySelector(".fallback-schedule");
+        if (current) current.outerHTML = fallbackScheduleMarkup(related[index]);
+      });
+      if (!focus?.isConnected) {
+        const sameLink = [...elements.detail.querySelectorAll("a")].find(link => link.href === focus?.href);
+        (sameLink ?? elements.detail.querySelector("#detail-title"))?.focus({ preventScroll: true });
+      }
+    });
+  }
   state.detailSheetOpen = true;
   elements.detail.classList.remove("is-minimized");
   document.dispatchEvent(new CustomEvent("parliament:sourcechange", { detail: { id: state.selectedId } }));
@@ -134,7 +158,7 @@ function programmeMetadataMarkup(start, fallback, language, location) {
   ].filter(Boolean).join(" · ");
 }
 function programmeMarkup(channel) {
-  const schedule = state.schedules[channel.id];
+  const schedule = scheduleAt(state.schedules[channel.id]);
   if (!schedule) return "";
   const programmeLine = (labelKey, title, time, start, url, language, location) => {
     const titleMarkup = programmeTitleMarkup(title, url, language || contentLanguageTag(channel));
@@ -169,10 +193,13 @@ function programmeMarkup(channel) {
     ${next}${freshness}
   </div>`;
 }
-function fallbackScheduleMarkup(fallback) {
-  const relatedSchedule = fallback.related_channel_ids
+function fallbackSchedule(fallback) {
+  return fallback.related_channel_ids
     .map((channelId) => state.schedules[channelId])
     .find(Boolean);
+}
+function fallbackScheduleMarkup(fallback) {
+  const relatedSchedule = scheduleAt(fallbackSchedule(fallback));
   if (!relatedSchedule) return "";
   const eventLine = (labelKey, title, url, time, start, language, location) => {
     const titleMarkup = programmeTitleMarkup(title, url, language);
@@ -381,7 +408,7 @@ function freshnessMarkup(channel) {
   </div>`;
 }
 function youtubeEmbedUrl(channel) {
-  const videoId = state.schedules[channel.id]?.current_event_id;
+  const videoId = scheduleAt(state.schedules[channel.id])?.current_event_id;
   if (channel.embed?.provider === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(videoId || "")) {
     return `https://www.youtube-nocookie.com/embed/${videoId}`;
   }

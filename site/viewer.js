@@ -29,10 +29,11 @@
     get selectedId() { return selectedId; },
     async open(id, options) {
       const ticket = ++revision;
+      const focus = options?.focus ?? options?.trigger?.matches(":focus-visible");
       document.dispatchEvent(new CustomEvent("parliament:sourcechange", { detail: { id } }));
       try {
         const engine = await player();
-        if (ticket === revision) await engine.open(id, options);
+        if (ticket === revision) await engine.open(id, { ...options, focus });
       }
       catch {
         document.dispatchEvent(new CustomEvent("parliament:sourcechange", { detail: { id: null } }));

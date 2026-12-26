@@ -47,7 +47,7 @@
     "noSchedule": "Nie je zaznamenaný žiadny zdroj programu.",
     "sourceError": "Katalóg sa nepodarilo načítať.",
     "sourceErrorDetail": "Statická stránka očakáva data/channels.json vedľa artefaktu stránky.",
-    "results": "{shown} z {total} zdrojov",
+    "results": "Zdroje: {shown} / {total}",
     "documented": "{count} zdokumentovaných zdrojov · katalóg vytvorený {date}",
     "labels": {
       "official_page": "Oficiálna stránka",
@@ -261,6 +261,8 @@
     "actions": "Akcie",
     "noCurrent": "Aktuálny program nie je uvedený",
     "noNext": "Nasledujúci program nie je uvedený",
+    "resultsOne": "{count} kanál s údajmi programu",
+    "resultsFew": "{count} kanály s údajmi programu",
     "results": "{count} kanálov s údajmi programu",
     "noResults": "Žiadny program nezodpovedá filtrom.",
     "skip": "Prejsť na programový prehľad",
@@ -410,7 +412,8 @@
   },
   "sourceCount": {
     "one": "{count} zdroj",
-    "other": "{count} zdroje"
+    "few": "{count} zdroje",
+    "other": "{count} zdrojov"
   },
   "source": {
     "specialJurisdictions": {

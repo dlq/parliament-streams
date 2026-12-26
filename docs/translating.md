@@ -127,3 +127,20 @@ establish accessibility conformance.
 Suggestions for new languages are welcome too. An issue can establish likely
 users, source-language coverage, terminology, reviewers and any script/layout
 requirements before adding a complete interface pack.
+
+### Result counts reviewed 26 December 2026
+
+- Schedule counts channels, even when several events are available. Selecting
+  Italy in the browser fixture previously produced “1 channels with schedule
+  data”. Fukushima gives zero, clearing the filter gives multiple channels.
+  All 26 packs supply `schedule.resultsOne` and `schedule.results`. Slovak adds
+  `resultsFew` for 2–4. Invariant or label-first phrases can use identical forms.
+- Catalogue `common.results` counts shown and total sources. French previously
+  said “1 sources sur …”. French, Estonian, Irish, Slovak and Inuktitut now use
+  a label and ratio. Legislatures `institutions.results` separately labels
+  entries and country groups. Map search gives visible and total jurisdictions.
+  Map details and official calendar links use `sourceCount`. Slovak now
+  distinguishes 1, 2–4 and 5+ sources. Irish uses a label to avoid mutations.
+- Integer tests include zero, singular, multiple categories and localized digits
+  and separators. The previous Indonesian review is documented above. New copy
+  remains provisional pending fluent review, particularly Inuktitut (#63).

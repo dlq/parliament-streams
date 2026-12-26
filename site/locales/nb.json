@@ -260,6 +260,7 @@
     "actions": "Handlinger",
     "noCurrent": "Ingen nåværende program oppført",
     "noNext": "Ingen neste program oppført",
+    "resultsOne": "{count} kanal med programdata",
     "results": "{count} kanaler med programdata",
     "noResults": "Ingen programmer samsvarer med filtrene.",
     "skip": "Gå til programoversikten",

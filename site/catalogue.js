@@ -131,7 +131,7 @@ function setLocale(locale) {
     setOptionLabel(elements.format, "allTypes", optionValues("source_type"));
     renderList();
     renderResearchSummary();
-    elements.stats.textContent = t("documented", { count: state.channels.length, date: state.generatedOn });
+    elements.stats.textContent = t("documented", { count: state.channels.length.toLocaleString(state.locale), date: state.generatedOn });
   }
 }
 function playbackModeSortValue(channel) {
@@ -306,7 +306,7 @@ function renderSource(channel) {
 function renderList() {
   const channels = filteredSources();
   renderSortHeaders();
-  elements.count.textContent = t("results", { shown: channels.length, total: state.channels.length });
+  elements.count.textContent = t("results", { shown: channels.length.toLocaleString(state.locale), total: state.channels.length.toLocaleString(state.locale) });
   const grouped = state.grouping && !state.sortExplicit;
   elements.groupReset.hidden = !state.grouping || grouped;
   // Read the previous disclosure state before replacing the list. Search
@@ -335,7 +335,7 @@ function mountPage() {
   syncFilterDisclosure(matchMedia("(max-width: 680px)"));
   window.ParliamentStreamsPageLocale.bind(setLocale);
   applyStaticTranslations();
-  elements.stats.textContent = t("documented", { count: state.channels.length, date: state.generatedOn });
+  elements.stats.textContent = t("documented", { count: state.channels.length.toLocaleString(state.locale), date: state.generatedOn });
   setOptionLabel(elements.level, "allJur", optionValues("jurisdiction_level"));
   setOptionLabel(elements.format, "allTypes", optionValues("source_type"));
   renderResearchSummary();

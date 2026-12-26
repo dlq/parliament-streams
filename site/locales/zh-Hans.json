@@ -260,6 +260,7 @@
     "actions": "操作",
     "noCurrent": "未列出当前节目",
     "noNext": "未列出后续节目",
+    "resultsOne": "{count} 个频道有节目表数据",
     "results": "{count} 个频道有节目表数据",
     "noResults": "没有节目符合这些筛选条件。",
     "skip": "跳至节目指南",

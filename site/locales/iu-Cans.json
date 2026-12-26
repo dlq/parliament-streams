@@ -51,7 +51,7 @@
     "noSchedule": "ᐅᓪᓗᖅᓯᐅᑎᐅᑉ ᑐᑭᓯᒋᐊᕐᕕᖓ ᑎᑎᕋᖅᑕᐅᓯᒪᙱᑦᑐᖅ.",
     "sourceError": "ᑎᑎᕋᖅᓯᒪᔪᑦ ᖃᕆᑕᐅᔭᕐᒨᖅᑕᐅᔪᓐᓇᓚᐅᙱᒻᒪᑕ.",
     "sourceErrorDetail": "ᑕᐃᓐᓇ ᓂᕆᐅᒃᑐᖅ data/channels.json ᓴᓂᐊᓂ ᒪᒃᐱᒐᐅᑉ ᓴᓇᐅᒐᖓᑕ.",
-    "results": "{shown} ᐅᑯᓇᙵᑦ {total} ᑐᑭᓯᒋᐊᕐᕕᒃᓴᐃᑦ",
+    "results": "ᑐᑭᓯᒋᐊᕐᕕᒃᓴᐃᑦ: {shown} / {total}",
     "documented": "{count} ᑎᑎᕋᖅᓯᒪᔪᑦ ᓇᑭᙶᕐᓂᖏᑦ · ᑎᑎᕋᖅᓯᒪᔪᑦ ᓴᖅᑭᑕᐅᓯᒪᔪᑦ {date}",
     "labels": {
       "direct_hls": "HLS",
@@ -261,7 +261,8 @@
     "actions": "ᐱᓕᕆᓃᑦ",
     "noCurrent": "ᒫᓐᓇ ᐱᑕᖃᙱᑦᑐᖅ",
     "noNext": "ᑭᖑᓪᓕᖅ ᐱᑕᖃᙱᑦᑐᖅ",
-    "results": "{count} ᑕᕐᕆᔭᒐᒃᓴᐃᑦ",
+    "resultsOne": "ᑕᕐᕆᔭᒐᒃᓴᐃᑦ: {count}",
+    "results": "ᑕᕐᕆᔭᒐᒃᓴᐃᑦ: {count}",
     "noResults": "ᓇᓂᓯᔪᖃᙱᑦᑐᖅ.",
     "skip": "ᑕᕐᕆᔭᒐᒃᓴᓄᑦ",
     "filters": "ᐅᓪᓗᖅᓯᐅᑎᐅᑉ ᕿᓂᕈᑎᖏᑦ",

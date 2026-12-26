@@ -188,5 +188,65 @@ function localEventTime(start, fallback) {
 }
 return { t, label, slug, jurisdictionName, jurisdictionMark, isPlaybackEnabled, playbackMode, playbackModeLabel, playbackModeDescription, formatDate, sourceNameMarkup, languageMarkup, languageDisplayName, contentLanguageTag, languageAttribute, sentenceCase, escapeHtml, localEventTime };
 }
-window.ParliamentStreamsSourceUI = { create };
+// Project normalized events without changing the cached snapshot or its collection time.
+const day = 86400000;
+function instant(value) {
+  return /(?:Z|[+-]\d\d:\d\d)$/i.test(value) ? Date.parse(value) : NaN;
+}
+function scheduleAt(schedule, now = Date.now()) {
+  if (!schedule?.events?.some(event => event.status)) return schedule;
+  const fresh = !schedule.stale && now <= instant(schedule.last_success_at ?? schedule.fetched_at) + day;
+  let live, active, next, untimed;
+  for (const event of schedule.events) {
+    const start = instant(event.start);
+    const end = instant(event.end);
+    if (end <= now || end <= start) continue;
+    if (event.status === "live" && fresh && !(start > now)) live ??= event;
+    if (event.status !== "scheduled") continue;
+    if (start > now && (!next || start < instant(next.start))) next = event;
+    if (fresh && start <= now && now < end && (!active || start > instant(active.start))) active = event;
+    if (!event.start && fresh) untimed ??= event;
+  }
+  const result = { ...schedule };
+  for (const [slot, event] of [["current", live ?? active], ["next", next ?? untimed]]) {
+    const prefix = slot + "_event_";
+    for (const field of ["title", "start", "status", "id", "location", "language", "url"]) {
+      result[prefix + field] = event?.[field];
+    }
+    result[prefix + "time"] = event && !event.start && event.id === schedule[prefix + "id"]
+      ? schedule[prefix + "time"] : null;
+  }
+  return result;
+}
+
+// One wake-up at the next transition, including local midnight for date labels.
+function watchSchedules(schedules, generatedAt, signal, refresh) {
+  let timer, due;
+  function arm() {
+    const now = Date.now();
+    const midnight = new Date(now);
+    due = midnight.setHours(24, 0, 0, 0);
+    function consider(time) { if (time > now && time < due) due = time; }
+    consider(instant(generatedAt) + day + 1);
+    for (const schedule of schedules) {
+      consider(instant(schedule.last_success_at ?? schedule.fetched_at) + day + 1);
+      for (const event of schedule.events ?? []) {
+        consider(instant(event.start));
+        consider(instant(event.end));
+      }
+    }
+    timer = setTimeout(update, due - now);
+  }
+  function update() {
+    clearTimeout(timer);
+    if (document.hidden || signal?.aborted) return;
+    if (Date.now() >= due) refresh();
+    arm();
+  }
+  document.addEventListener("visibilitychange", update, { signal });
+  window.addEventListener("pageshow", update, { signal });
+  signal?.addEventListener("abort", () => clearTimeout(timer), { once: true });
+  arm();
+}
+window.ParliamentStreamsSourceUI = { create, scheduleAt, watchSchedules };
 })();

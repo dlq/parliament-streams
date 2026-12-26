@@ -45,7 +45,7 @@
     "noSchedule": "Aucune source d’horaire enregistrée.",
     "sourceError": "Le catalogue n'a pas pu être chargé.",
     "sourceErrorDetail": "Le site statique attend data/channels.json à côté de l'artefact de page.",
-    "results": "{shown} sources sur {total}",
+    "results": "Sources : {shown} / {total}",
     "documented": "{count} sources documentées · catalogue généré le {date}",
     "labels": {
       "official_page": "Page officielle",
@@ -261,6 +261,7 @@
     "actions": "Actions",
     "noCurrent": "Aucun programme en cours indiqué",
     "noNext": "Aucun prochain programme indiqué",
+    "resultsOne": "{count} chaîne avec des données d’horaire",
     "results": "{count} chaînes avec des données d’horaire",
     "noResults": "Aucun programme ne correspond à ces filtres.",
     "skip": "Aller au guide des programmes",

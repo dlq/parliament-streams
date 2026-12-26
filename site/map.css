@@ -135,3 +135,8 @@
   .jurisdiction-index li:not(:nth-child(3n + 1)) { border-left: 0; }
   .jurisdiction-index li:nth-child(even) { border-left: 1px solid var(--faint); }
 }
+
+@media (forced-colors: active) {
+  /* Match the SVG fills while keeping legend text in system colours. */
+  .map-legend i { forced-color-adjust: none; outline: 1px solid CanvasText; }
+}

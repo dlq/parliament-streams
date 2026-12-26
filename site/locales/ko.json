@@ -260,6 +260,7 @@
     "actions": "작업",
     "noCurrent": "현재 프로그램 정보 없음",
     "noNext": "다음 프로그램 정보 없음",
+    "resultsOne": "일정 데이터가 있는 채널 {count}개",
     "results": "일정 데이터가 있는 채널 {count}개",
     "noResults": "필터에 맞는 프로그램 정보가 없습니다.",
     "skip": "편성 안내로 건너뛰기",

@@ -261,6 +261,7 @@
     "actions": "Acciones",
     "noCurrent": "No hay programa actual indicado",
     "noNext": "No hay próximo programa indicado",
+    "resultsOne": "{count} canal con datos de programación",
     "results": "{count} canales con datos de programación",
     "noResults": "Ningún programa coincide con estos filtros.",
     "skip": "Ir a la guía de programación",

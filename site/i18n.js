@@ -129,7 +129,18 @@ normalizeSearchText(value) {
 },
 
 };
-window.ParliamentStreamsScheduleI18n = family("schedule");
+window.ParliamentStreamsScheduleI18n = {
+  ...family("schedule"),
+  resultCount(locale, count) {
+    const language = packs.has(locale) ? locale : "en";
+    const category = new Intl.PluralRules(language).select(count);
+    const key = category === "one" ? "resultsOne" : category === "few" ? "resultsFew" : "results";
+    const messages = data(language, "schedule");
+    return messageFor("schedule", language, messages[key] ? key : "results", {
+      count: new Intl.NumberFormat(language).format(count),
+    });
+  },
+};
 window.ParliamentStreamsInstitutionsI18n = family("institutions", true);
 window.ParliamentStreamsViewerI18n = family("viewer");
 window.ParliamentStreamsProjectI18n = family("project", true);

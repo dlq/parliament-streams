@@ -260,6 +260,7 @@
     "actions": "Tindakan",
     "noCurrent": "Tidak ada program saat ini yang tercantum",
     "noNext": "Tidak ada program berikutnya yang tercantum",
+    "resultsOne": "{count} saluran dengan data jadwal",
     "results": "{count} saluran dengan data jadwal",
     "noResults": "Tidak ada daftar program yang cocok dengan filter ini.",
     "skip": "Lewati ke panduan program",

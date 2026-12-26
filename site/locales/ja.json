@@ -260,6 +260,7 @@
     "actions": "操作",
     "noCurrent": "現在の番組情報なし",
     "noNext": "次の番組情報なし",
+    "resultsOne": "番組表データのあるチャンネル：{count}件",
     "results": "番組表データのあるチャンネル：{count}件",
     "noResults": "条件に一致する番組情報はありません。",
     "skip": "番組ガイドへスキップ",

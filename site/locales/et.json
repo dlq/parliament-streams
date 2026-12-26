@@ -31,7 +31,7 @@
     "watch": "Vaata siin",
     "official": "Ava ametlik allikas",
     "noResults": "Ükski kataloogikirje ei vasta filtritele.",
-    "results": "{shown} / {total} allikat",
+    "results": "Allikad: {shown} / {total}",
     "documented": "{count} dokumenteeritud allikat · kataloog loodud {date}",
     "labels": {
       "official_page": "Ametlik leht",
@@ -260,6 +260,7 @@
     "actions": "Toimingud",
     "noCurrent": "Praegust saadet pole märgitud",
     "noNext": "Järgmist saadet pole märgitud",
+    "resultsOne": "{count} kanal kavaandmetega",
     "results": "{count} kanalit kavaandmetega",
     "noResults": "Ükski saade ei vasta filtritele.",
     "skip": "Liigu saatekavale",

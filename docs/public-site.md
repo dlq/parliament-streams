@@ -49,11 +49,15 @@ top padding. The catalogue retains its image hero and compact section heading.
 A pale green wash identifies the Data page contribution area; lists retain white
 backgrounds and their existing row spacing. These shared rules and colour/spacing tokens live in `site/styles.css`.
 
+The [26 December accessibility review](../reports/ui/2026-12-26-accessibility.md)
+records keyboard, touch emulation, enlarged text and forced-colour checks, with
+outstanding physical-device and screen-reader journeys.
+
 ## Shared viewer and navigation
 
 Source details use one shared viewer across Catalogue, Coverage map, Schedule,
 Legislatures and Data and methods. Desktop opens it at the bottom right without
-changing list width. Drag its title bar to move it and its upper-left corner to
+changing list width. Keyboard activation focuses the viewer title. Drag its title bar to move it and its upper-left corner to
 resize it. The same controls support arrow keys, with Shift for larger steps;
 Home resets position and size. Minimise keeps the media attached; Close stops
 playback and releases the HLS instance. The window is kept within the viewport.
@@ -106,6 +110,21 @@ twelve-hourly schedule snapshot as compact Now/Next channel listings, with
 jurisdiction and listing-status filters, viewer-local times, explicit
 freshness warnings, and playback handoff for eligible channels. Entries that
 link out also offer the recorded official viewing page directly.
+
+Previously, the Schedule and viewer showed collection-time summaries until
+the next page load. With normalized events they now recalculate at starts,
+ends, local midnight, the 24-hour freshness boundary and tab restoration.
+Leaving Schedule cancels its timer. The viewer updates independently while
+open. These changes use cached data and never restart playback or poll a source.
+
+Now prefers a collected live event. Otherwise it can show a scheduled interval
+from its inclusive start to its exclusive end, without the live badge. The
+badge reflects collected status, not a real-time playback check. A start alone
+expires from Next without establishing a duration. Future dated events take
+precedence over undated ones. Cancelled and completed events are excluded.
+Retained or overdue records cannot establish Now. Times with explicit offsets
+are compared as instants and displayed in the viewer's timezone. Older data
+without normalized events retains its collection-time summaries.
 
 The number of catalogue entries with an `epg_sources` link is deliberately
 larger than the number shown in the programme guide. A linked sitting calendar,

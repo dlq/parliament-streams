@@ -260,6 +260,7 @@
     "actions": "Åtgärder",
     "noCurrent": "Inget aktuellt program angivet",
     "noNext": "Inget nästa program angivet",
+    "resultsOne": "{count} kanal med tablådata",
     "results": "{count} kanaler med tablådata",
     "noResults": "Inga program matchar filtren.",
     "skip": "Hoppa till programguiden",

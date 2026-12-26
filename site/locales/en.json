@@ -260,6 +260,7 @@
     "actions": "Actions",
     "noCurrent": "No current programme listed",
     "noNext": "No next programme listed",
+    "resultsOne": "{count} channel with schedule data",
     "results": "{count} channels with schedule data",
     "noResults": "No programme listings match these filters.",
     "skip": "Skip to programme guide",

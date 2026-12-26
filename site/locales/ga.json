@@ -44,7 +44,7 @@
     "disabled": "Níl athsheinm cumasaithe don fhoinse seo",
     "noResults": "Níl aon iontrálacha catalóige ann a oireann do na scagairí seo.",
     "noSchedule": "Níl aon fhoinse sceidil taifeadta.",
-    "results": "{shown} de {total} fhoinse",
+    "results": "Foinsí: {shown} / {total}",
     "documented": "{count} foinse doiciméadaithe · catalóg ginte {date}",
     "labels": {
       "official_page": "Leathanach oifigiúil",
@@ -261,7 +261,8 @@
     "actions": "Gníomhartha",
     "noCurrent": "Níl clár reatha liostaithe",
     "noNext": "Níl an chéad chlár eile liostaithe",
-    "results": "{count} cainéal le sonraí sceidil",
+    "resultsOne": "Cainéil le sonraí sceidil: {count}",
+    "results": "Cainéil le sonraí sceidil: {count}",
     "noResults": "Ní oireann aon chlár do na scagairí seo.",
     "skip": "Léim chuig an treoir clár",
     "filters": "Scagairí sceidil",
@@ -408,8 +409,8 @@
     "Northern Ireland": "Tuaisceart Éireann"
   },
   "sourceCount": {
-    "one": "{count} fhoinse",
-    "other": "{count} fhoinse"
+    "one": "Foinsí: {count}",
+    "other": "Foinsí: {count}"
   },
   "source": {
     "specialJurisdictions": {
