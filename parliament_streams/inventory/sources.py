@@ -248,7 +248,6 @@ def _parse_chamber(row: object) -> IpuChamber:
         "chamber_name",
         "is_suspended_chamber",
         "is_suspended_parliament",
-        "parliamentary_website_url",
     }
     if not required <= fields.keys():
         raise ValueError("IPU chamber is missing required fields")
@@ -261,16 +260,19 @@ def _parse_chamber(row: object) -> IpuChamber:
     suspension = [fields[key] for key in ("is_suspended_chamber", "is_suspended_parliament")]
     if not name or any(value not in {"Yes", "No"} for value in suspension):
         raise ValueError("IPU chamber name or suspension state is missing or unknown")
+    # A complete ID export can omit the website column and substitute
+    # placeholder translations. Neither is evidence of a changed identity.
+    website = fields.get("parliamentary_website_url", "")
+    parliament = " ".join(unescape(fields.get("parliament_name", "")).split())
     return IpuChamber(
         external_id=chamber,
         country_code=country,
-        name=name,
-        website_urls=_website_urls(fields["parliamentary_website_url"]),
+        name="" if name == "No information available" else name,
+        website_urls=_website_urls(website),
         suspended="Yes" in suspension,
-        parliament_name=" ".join(unescape(fields.get("parliament_name", "")).split()),
+        parliament_name="" if parliament == "No information available" else parliament,
         structure=fields.get("structure_of_parliament", ""),
-        website_urls_known=fields["parliamentary_website_url"].strip()
-        not in {"", "No information available"},
+        website_urls_known=website.strip() not in {"", "No information available"},
     )
 
 

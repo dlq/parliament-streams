@@ -1,4 +1,299 @@
 {
   "schema_version": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "finding_id": "0b2a5fd4fc767d3a607f4a83",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Polish Senate competition announcement for a funding year."
+    },
+    {
+      "finding_id": "2ff7e004fd09b67da7b7cb59",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "London Assembly annual report PDF."
+    },
+    {
+      "finding_id": "3a7d9371b11d8aab55dfed37",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Lesotho Parliament Week daily event programme."
+    },
+    {
+      "finding_id": "43eb173801cba65a48739335",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Suriname agenda item for a delegation visit."
+    },
+    {
+      "finding_id": "4fc7bdae65ad57402049b427",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Lesotho Parliament Week daily event programme."
+    },
+    {
+      "finding_id": "503e3baed979494b305970e5",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Polish Senate competition announcement for a funding year."
+    },
+    {
+      "finding_id": "5532859469a37061260d3875",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Chilean constitutional chapter about the national Congress."
+    },
+    {
+      "finding_id": "5e61bae77a571a2df5778639",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Bundesrat news article about a visit to Paris."
+    },
+    {
+      "finding_id": "6c107f389ca323e5dd165f8f",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "French constitutional bill about Corsica. A proposal alone does not establish a new legislature."
+    },
+    {
+      "finding_id": "8e282cfc4d1ec41b1eb85844",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Polish Senate competition announcement for a funding year."
+    },
+    {
+      "finding_id": "8e9da1287cd3c356fd3104fb",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Lesotho parliamentary health conference announcement."
+    },
+    {
+      "finding_id": "9329c15f309b4d508a4825ba",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "London Assembly meetings calendar."
+    },
+    {
+      "finding_id": "9527a0d3806a206af92c5872",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Tyrol rules of procedure in the Austrian legal database."
+    },
+    {
+      "finding_id": "9b1af6f9874d03137fbe710c",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Uruguay news article thanking an individual."
+    },
+    {
+      "finding_id": "9fc131fe378fff738b5da489",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "UK Parliament glossary entry for a legislative consent motion."
+    },
+    {
+      "finding_id": "ba6ef68dd78de5ab7620b80e",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Polish Senate competition announcement for a funding year."
+    },
+    {
+      "finding_id": "e5c4f7c308e8e0c0e85448ae",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Lesotho Parliament Week daily event programme."
+    },
+    {
+      "finding_id": "f2196732e6c110f7e6dd6ffd",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Lesotho Parliament Week daily event programme."
+    },
+    {
+      "finding_id": "fd6b0b7b1e9005b850bb0581",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Lesotho Parliament Week daily event programme."
+    },
+    {
+      "finding_id": "f3037fdd2730a9073f3e0393",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Uruguay condolence article. A generic news link became a headline at the same URL."
+    },
+    {
+      "finding_id": "022e29b0aec70f9c1d38474d",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Alabama Legislature routes now point to alaleg.gov. The returned legislature title supports continuity, without verifying chamber playback."
+    },
+    {
+      "finding_id": "05a6ef65db0715fd013909ea",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Northern Ireland Assembly homepage upgraded to HTTPS."
+    },
+    {
+      "finding_id": "181f235401321217a6ef29e3",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "South Carolina Legislature website changed paths. The destination title identifies the chamber or video service."
+    },
+    {
+      "finding_id": "1c1598777f69c74d0dfc3b83",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-26",
+      "note": "Unrelated destinations on the historical Manipur route. Superseded with the verified Legislative Assembly homepage at https://assembly.mn.gov.in/."
+    },
+    {
+      "finding_id": "3b6b80059e2e9511fe2777c0",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "South Carolina Legislature website changed paths. The destination title identifies the chamber or video service."
+    },
+    {
+      "finding_id": "43a43fff4c2df7529d7a220d",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Florida Online Sunshine changed session parameters at the same welcome page."
+    },
+    {
+      "finding_id": "4e1d968f9489f89d2aa4287e",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Slovak National Council bot challenge changed path. Access remains unresolved."
+    },
+    {
+      "finding_id": "599555cb64862a0b04574d9a",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Swiss ShareParl changed the selected agenda item or interface parameters on the same host and path."
+    },
+    {
+      "finding_id": "694282a62a8d9c970735bc21",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Florida Online Sunshine changed session parameters at the same welcome page."
+    },
+    {
+      "finding_id": "7adfa822a2faff1bf5b1ab89",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Swiss ShareParl changed the selected agenda item or interface parameters on the same host and path."
+    },
+    {
+      "finding_id": "80ade2403bd7b4706d82a4e2",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Slovak National Council bot challenge changed path. Access remains unresolved."
+    },
+    {
+      "finding_id": "825162c41a2aa7bd4def9f7d",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Swiss ShareParl changed the selected agenda item or interface parameters on the same host and path."
+    },
+    {
+      "finding_id": "8888d693554be1bf2390b9dd",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "The canonical host and path still lead to the Schleswig-Holstein Landtag."
+    },
+    {
+      "finding_id": "8c7c0c7ffacdecab01869e5d",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Alabama Legislature routes now point to alaleg.gov. The returned legislature title supports continuity, without verifying chamber playback."
+    },
+    {
+      "finding_id": "9360e3602b8e702251b26d47",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Kochi Prefectural Assembly homepage upgraded to HTTPS."
+    },
+    {
+      "finding_id": "93aa490c980c2a9bd4b9286b",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Okayama now publishes the prefectural assembly page on its lg.jp host."
+    },
+    {
+      "finding_id": "a3164bc6743b7e071f6f8f1a",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Alabama Legislature routes now point to alaleg.gov. The returned legislature title supports continuity, without verifying chamber playback."
+    },
+    {
+      "finding_id": "af366af37f76d29cdc67198f",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Swiss ShareParl changed the selected agenda item or interface parameters on the same host and path."
+    },
+    {
+      "finding_id": "afe6aa8798a56d59b7f21a40",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Virginia General Assembly or House video site moved within virginia.gov. Destination title corroborates continuity."
+    },
+    {
+      "finding_id": "bcb9397de8df6337d68960c4",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Korean statute viewer preserved the same query values in a different order."
+    },
+    {
+      "finding_id": "bdf5639e882c41c0b3ae793e",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Alabama Legislature routes now point to alaleg.gov. The returned legislature title supports continuity, without verifying chamber playback."
+    },
+    {
+      "finding_id": "c9a4750da41614eae20600b2",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "The Knesset Basic Law URL returned a PDF instead of the maintenance page. Document contents require separate review."
+    },
+    {
+      "finding_id": "d5f1dabe8cdfe729a46f70ea",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-26",
+      "note": "Unrelated destinations on the historical Manipur route. Superseded with the verified Legislative Assembly homepage at https://assembly.mn.gov.in/."
+    },
+    {
+      "finding_id": "dfe2ac99dcea4130987a69ed",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Slovak National Council bot challenge changed path. Access remains unresolved."
+    },
+    {
+      "finding_id": "e5444b2a546127a27ede69ae",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "The Uva Provincial Council homepage moved to the apex government host and still identifies the council."
+    },
+    {
+      "finding_id": "e6564d3ba2450be6f584f1fb",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Swiss ShareParl changed the selected agenda item or interface parameters on the same host and path."
+    },
+    {
+      "finding_id": "f10b7ef82eb330608fb5dab9",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Alabama Legislature routes now point to alaleg.gov. The returned legislature title supports continuity, without verifying chamber playback."
+    },
+    {
+      "finding_id": "fc65977bfadc02dfee11ce39",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "South Carolina Legislature website changed paths. The destination title identifies the chamber or video service."
+    },
+    {
+      "finding_id": "fe6b04c1d0991c7b413dd75f",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Virginia General Assembly or House video site moved within virginia.gov. Destination title corroborates continuity."
+    }
+  ]
 }

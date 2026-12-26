@@ -378,6 +378,20 @@ and evidence are retained as an artifact for 90 days. One persistent `inventory-
 findings requiring attention, including inaccessible evidence. The workflow
 does not automatically close human review when a later run observes no changes.
 
+The issue shows up to 30 priority items. In the JSON report, `counts.review`
+counts priority items, `counts.total_findings` includes all unresolved
+observations and `review_groups` breaks them down. Use the full report for
+HTML fingerprint changes, routine same-route redirects, likely publication
+links and ordinary access failures. IPU gaps, HTTP 404/410, directory collapse,
+changed PDFs, known link withdrawals and unfamiliar destinations stay visible.
+Existing open issues get the latest summary even when priority reaches zero.
+Only priority findings can create or reopen the issue.
+
+A complete set of IPU identifiers can lack translations or websites. In that
+case the monitor reports the incomplete comparison, preserves the earlier
+complete observation and withholds retirement proposals. See the
+[December review and outstanding checks](../reports/discovery/2026-12-26-inventory-triage.md).
+
 The next run restores a snapshot from the preceding successful default-branch
 run's artifact. This avoids depending on an Actions cache that could expire
 between monthly checks. Failed, partial or unparseable sources retain their last

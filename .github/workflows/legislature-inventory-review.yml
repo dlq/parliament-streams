@@ -130,7 +130,7 @@ jobs:
           } > "$RUNNER_TEMP/inventory-review-issue.md"
           if [[ -n "$number" ]]; then
             state=$(gh issue view "$number" --json state --jq '.state')
-            if [[ "$review_count" -gt 0 ]]; then
+            if [[ "$state" == "OPEN" || "$review_count" -gt 0 ]]; then
               gh issue edit "$number" --body-file "$RUNNER_TEMP/inventory-review-issue.md"
             fi
             if [[ "$state" == "CLOSED" && "$review_count" -gt 0 ]]; then

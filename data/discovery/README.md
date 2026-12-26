@@ -60,6 +60,13 @@ and the public projection. Filename patterns do not enroll reports; missing,
 unsafe or malformed registered inputs fail validation. The
 [reports guide](../../reports/README.md) identifies the other retained inputs.
 
+For an obsolete historical service-register reference, add the verified
+replacement to the exact record's `primary_urls` and put the superseded
+reference in `superseded_service_urls`. The monitor checks it matches that
+body's dated register entry. This only retires that input to monitoring.
+Keep the original report and record the reason in a
+[dated review](../../reports/discovery/2026-12-26-inventory-triage.md).
+
 The monthly `Legislature Inventory Review` GitHub Action checks the current IPU
 directory and retained institutional/country evidence for proposed additions,
 possible removals, other changes and access gaps. It produces review reports and

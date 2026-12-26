@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urldefrag, urlsplit
+from urllib.parse import parse_qsl, urldefrag, urlsplit
 
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -139,16 +139,21 @@ def plan_sources(
     for row in records.values():
         for url in row.get("primary_urls", []) + row.get("source_published_institution_urls", []):
             add(url, row["country"], row["id"])
-    for body in services.get("eligible_bodies", []):
-        record = records.get(body["body_id"])
+    historical = {row["body_id"]: row for row in services.get("eligible_bodies", [])}
+    for record_id, record in records.items():
+        body = historical.get(record_id, {})
         url = body.get("official_reference_url")
-        if record and record["country"] == body["country"] and url:
-            add(url, record["country"], record["id"])
+        retired = record.get("superseded_service_urls", [])
+        if retired:
+            if not url or retired != [url] or url in record.get("primary_urls", []):
+                raise ValueError(f"{record_id}: expected the exact superseded service reference")
+            continue
+        if url and record["country"] == body["country"]:
+            add(url, record["country"], record_id)
     for route in reviewed_routes(inventory, reviews or []):
         add(route["url"], route["country"], route["record_id"])
     if catalogue is not None:
         channels = {row["id"]: row for row in catalogue["channels"]}
-        historical = {row["body_id"]: row for row in services.get("eligible_bodies", [])}
         national = (
             exact_chamber_catalogue_ids(directory, list(channels.values())) if directory else {}
         )
@@ -235,10 +240,14 @@ def build_source_observation(
         )
         challenge_title = re.search(
             r"<title[^>]*>\s*(?:access denied|just a moment|security check|"
-            r"attention required|page not found|404\b)",
+            r"attention required|bot detection|page not found|404\b)",
             text,
             re.I,
         )
+        if re.fullmatch(
+            r"/(?:challenge|nrsr-challenge-\d+)/?", urlsplit(fetched["final_url"]).path
+        ):
+            raise ValueError("Access/challenge redirect; previous baseline retained")
         if challenge_title or re.search(
             r"verify you are human|checking your browser", visible, re.IGNORECASE
         ):
@@ -312,7 +321,7 @@ def compare_ipu(
                     IPU_SOURCE_ID,
                     external_id=code,
                     country_code=row["country_code"],
-                    name=row["name"],
+                    name=row["name"] or code,
                     evidence_url=current["url"],
                     caveat=(
                         "Directory identity lead; verify scope, aliases and legislative authority "
@@ -326,7 +335,7 @@ def compare_ipu(
         reference = match["reference"]
         if row["country_code"] != match["country"]:
             raise ValueError("IPU chamber changed country identifier; comparison requires review")
-        if row["name"] not in {old["name"], *old.get("aliases", [])}:
+        if row["name"] and row["name"] not in {old["name"], *old.get("aliases", [])}:
             findings.append(
                 finding(
                     "proposed_rename",
@@ -394,6 +403,22 @@ def compare_ipu(
                         after=row[field],
                     )
                 )
+    names = sum(bool(row["name"]) for row in observed.values())
+    websites = sum(row.get("website_urls_known", True) for row in observed.values())
+    if names < len(observed) or not websites:
+        matched = len(observed.keys() & expected.keys())
+        findings.append(
+            finding(
+                "source_gap",
+                "IPU metadata incomplete, retirement comparison withheld",
+                IPU_SOURCE_ID,
+                evidence_url=current["url"],
+                error=f"Compared {matched}/{len(expected)} expected chamber IDs. "
+                f"Names available for {names}/{len(observed)}, "
+                f"websites for {websites}/{len(observed)}.",
+            )
+        )
+        return findings
     for code, match in expected.items():
         if code not in observed:
             old = match["record"]
@@ -655,6 +680,70 @@ def proposal_resolved(
     return False
 
 
+# Keep low-specificity observations in the full evidence, away from the
+# short list of possible changes. Never filter a known institution by its name.
+NON_BODY = re.compile(
+    r"\b(?:annual report|parliament week|legislative consent motion|assembly meetings|"
+    r"konkurs senat-polonia|projet de loi|geschäftsordnung|constitución política|"
+    r"pre-conference|bezoek van de delegatie|zu besuch in)\b",
+    re.I,
+)
+
+
+def unrelated_host(before: str, after: str) -> bool:
+    first = (urlsplit(before).hostname or "").removeprefix("www.")
+    last = (urlsplit(after).hostname or "").removeprefix("www.")
+    return first != last and not first.endswith("." + last) and not last.endswith("." + first)
+
+
+def routine_redirect(before: str, after: str) -> bool:
+    old, new = urlsplit(before), urlsplit(after)
+    if (old.netloc, old.path) != (new.netloc, new.path):
+        return False
+    if old.scheme != new.scheme and (old.scheme, new.scheme) != ("http", "https"):
+        return False
+    ignored = {"cfid", "cftoken"}
+    if old.path == "/shareparl/":
+        ignored.add("agendaitemuid")
+
+    def parameters(query: str) -> list[tuple[str, str]]:
+        return sorted(
+            (k, v) for k, v in parse_qsl(query, keep_blank_values=True) if k.lower() not in ignored
+        )
+
+    return parameters(old.query) == parameters(new.query)
+
+
+def review_group(item: dict[str, Any], sources: dict[str, Any], known_urls: set[str]) -> str:
+    kind = item["kind"]
+    if item["source_id"] == IPU_SOURCE_ID:
+        return "priority"
+    if kind == "source_gap":
+        error = item.get("error", "")
+        if not error.startswith(("HTTP 404;", "HTTP 410;", "Directory coverage")):
+            return "access"
+    if kind == "evidence_changed":
+        content_type = sources.get(item["source_id"], {}).get("content_type", "")
+        if "html" in content_type:
+            return "page_drift"
+    if (
+        kind == "url_changed"
+        and item.get("before")
+        and item.get("after")
+        and routine_redirect(item["before"], item["after"])
+    ):
+        return "routine_redirect"
+    if (
+        kind in {"directory_link_added", "directory_label_changed"}
+        and item.get("url")
+        and item["url"] not in known_urls
+    ):
+        label = item.get("name", item.get("after", ""))
+        if NON_BODY.search(label) or "/noticias/" in urlsplit(item["url"]).path.lower():
+            return "publication"
+    return "priority"
+
+
 def build_report(
     inventory: dict[str, Any],
     directory: dict[str, Any],
@@ -707,7 +796,15 @@ def build_report(
                 raise ValueError(response.get("error", "Source unavailable"))
             current = build_source_observation(source, response, previous, codes)
             if source["kind"] == "ipu":
-                findings.extend(compare_ipu(current, directory, inventory))
+                changes = compare_ipu(current, directory, inventory)
+                findings.extend(item for item in changes if item["kind"] != "source_gap")
+                for item in changes:
+                    if item["kind"] == "source_gap":
+                        raise ValueError(
+                            "Partial IPU metadata. "
+                            + item["error"]
+                            + " Retirement comparison withheld."
+                        )
             elif previous:
                 changes = compare_evidence(source, current, previous, known_urls)
                 if any(row["kind"] == "source_gap" for row in changes):
@@ -716,6 +813,20 @@ def build_report(
                         "Directory coverage became partial; previous complete baseline retained"
                     )
                 findings.extend(changes)
+            elif unrelated_host(source["url"], current["final_url"]):
+                # A parked domain may already redirect on its first successful check.
+                findings.append(
+                    finding(
+                        "url_changed",
+                        "First observation redirected to a different host",
+                        source["id"],
+                        before=source["url"],
+                        after=current["final_url"],
+                        evidence_url=source["url"],
+                        countries=source["countries"],
+                        record_ids=source["record_ids"],
+                    )
+                )
             next_sources[source["id"]] = current
             successful += 1
             check.update(
@@ -779,7 +890,10 @@ def build_report(
             "coverage_gap", "Limited smoke run; remaining sources were not checked", "run-coverage"
         )
         active[row["id"]] = row
+    for item in active.values():
+        item["review_group"] = review_group(item, next_sources, known_urls)
     counts = Counter(row["kind"] for row in active.values())
+    groups = Counter(row["review_group"] for row in active.values())
     current_records = {
         row["id"]: {
             key: row.get(key) for key in ("name", "country", "authority_status", "relationships")
@@ -814,11 +928,19 @@ def build_report(
             "sources": len(sources),
             "observed": successful,
             "unresolved_sources": len(sources) - successful,
-            "review": len(active),
+            "review": groups["priority"],
+            "total_findings": len(active),
             **dict(counts),
         },
+        "review_groups": dict(groups),
         "findings": sorted(
-            active.values(), key=lambda row: (REVIEW_ORDER.get(row["kind"], 99), row["id"])
+            active.values(),
+            key=lambda row: (
+                row["review_group"] != "priority",
+                row["source_id"] != IPU_SOURCE_ID,
+                REVIEW_ORDER.get(row["kind"], 99),
+                row["id"],
+            ),
         ),
         "reviewed_inventory_updates": reviewed_updates,
         "checks": checks,
@@ -870,6 +992,9 @@ def markdown_text(value: Any, limit: int = 300) -> str:
 
 def render_markdown(report: dict[str, Any], maximum_findings: int | None = None) -> str:
     counts = report["counts"]
+    priority = Counter(
+        item["kind"] for item in report["findings"] if item["review_group"] == "priority"
+    )
     lines = [
         "## Monthly legislature inventory review",
         "",
@@ -877,12 +1002,12 @@ def render_markdown(report: dict[str, Any], maximum_findings: int | None = None)
         f"{report['country_groups']} country groups.",
         f"Sources observed: {counts['observed']}/{counts['sources']}; "
         f"unresolved sources: {counts['unresolved_sources']}; "
-        f"findings for review: {counts['review']}.",
+        f"priority findings: {counts['review']} of {counts['total_findings']}.",
         "",
         f"Proposed national additions: {counts.get('proposed_addition', 0)}; "
         f"possible national retirements: {counts.get('proposed_removal', 0)}; "
-        f"directory link additions/withdrawals: {counts.get('directory_link_added', 0)}/"
-        f"{counts.get('directory_link_removed', 0)}.",
+        f"directory link additions/withdrawals: {priority['directory_link_added']}/"
+        f"{priority['directory_link_removed']}.",
         "",
         (
             "No inventory changes were made. Every addition, retirement, rename or "
@@ -905,9 +1030,36 @@ def render_markdown(report: dict[str, Any], maximum_findings: int | None = None)
         lines.extend(
             ["**Limited smoke run:** this report does not cover all maintained sources.", ""]
         )
-    selected = (
-        report["findings"] if maximum_findings is None else report["findings"][:maximum_findings]
+    if any(
+        row["source_id"] == IPU_SOURCE_ID and row["status"] == "unresolved"
+        for row in report["checks"]
+    ):
+        lines.extend(
+            [
+                "**National comparison incomplete.** Check IPU coverage before interpreting zeros.",
+                "",
+            ]
+        )
+    groups = report["review_groups"]
+    lines.extend(
+        [
+            "### Other observations in the full report",
+            "",
+            f"- Access gaps: {groups.get('access', 0)}",
+            f"- HTML content changes: {groups.get('page_drift', 0)}",
+            f"- Routine redirects: {groups.get('routine_redirect', 0)}",
+            f"- Likely publications or events: {groups.get('publication', 0)}",
+            "",
+            "Only priority findings are listed in the issue. HTTP 404/410, partial directories "
+            "and IPU failures remain priorities.",
+            "",
+        ]
     )
+    selected = report["findings"]
+    if maximum_findings is not None:
+        selected = [item for item in selected if item["review_group"] == "priority"][
+            :maximum_findings
+        ]
     for item in selected:
         lines.extend(
             [
@@ -918,6 +1070,7 @@ def render_markdown(report: dict[str, Any], maximum_findings: int | None = None)
             ]
         )
         for key in (
+            "review_group",
             "first_seen_at",
             "last_seen_at",
             "pending_from_prior_observation",

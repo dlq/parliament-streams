@@ -17070,7 +17070,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.gesetze-im-internet.de/gg/art_70.html",
-        "https://www.bundestag.de/en/parliament/function/legislation/competencies-245700"
+        "https://www.bundestag.de/en/parliament/function/legislation/competencies-245700",
+        "https://www.bremische-buergerschaft.de/"
       ],
       "provenance": [
         {
@@ -17082,7 +17083,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://www.bremische-buergerschaft.de/?noMobile=1"
+      ]
     },
     {
       "id": "germany--hamburgische-burgerschaft",
@@ -20309,7 +20313,11 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://assembly.mn.gov.in/"
+      ],
+      "superseded_service_urls": [
+        "https://manipurassembly.net/"
       ],
       "provenance": [
         {
@@ -20427,7 +20435,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://nagaland.neva.gov.in/"
       ],
       "provenance": [
         {
@@ -20439,7 +20448,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://www.nagaland.gov.in/portal/portal/StatePortal/Government/StateLegislature"
+      ]
     },
     {
       "id": "india--odisha",
@@ -20624,7 +20636,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.sci.gov.in/constitution/"
+        "https://www.sci.gov.in/constitution/",
+        "https://tsla.neva.gov.in/"
       ],
       "provenance": [
         {
@@ -20636,7 +20649,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://www.telanganalegislature.org.in/web/legislative-assembly/home"
+      ]
     },
     {
       "id": "india--telangana--organ--telangana-legislative-council",
@@ -24575,7 +24591,8 @@
       "aliases": [],
       "primary_urls": [
         "https://laws.e-gov.go.jp/law/322AC0000000067",
-        "https://www.clair.or.jp/j/forum/pub/docs/jichi2023-en.pdf"
+        "https://www.clair.or.jp/j/forum/pub/docs/jichi2023-en.pdf",
+        "https://www.pref.nara.lg.jp/n161/1690.html"
       ],
       "provenance": [
         {
@@ -24587,7 +24604,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://www.pref.nara.jp/dd_aspx_menuid-1690.htm"
+      ]
     },
     {
       "id": "japan--niigata",
@@ -35786,7 +35806,8 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.gov.za/documents/constitution/constitution-republic-south-africa-1996-chapter-6-provinces-07-feb-1997"
+        "https://www.gov.za/documents/constitution/constitution-republic-south-africa-1996-chapter-6-provinces-07-feb-1997",
+        "https://nwpl.gov.za/"
       ],
       "provenance": [
         {
@@ -35798,7 +35819,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://nwpl.co.za/"
+      ]
     },
     {
       "id": "south-africa--northern-cape",
@@ -39781,7 +39805,8 @@
       "aliases": [],
       "primary_urls": [
         "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003",
-        "https://english.president.gov.tw/Page/106"
+        "https://english.president.gov.tw/Page/106",
+        "https://www.ntcc.gov.tw/"
       ],
       "provenance": [
         {
@@ -39793,7 +39818,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://www.ntcc.gov.tw/index.aspx"
+      ]
     },
     {
       "id": "taiwan--new-taipei",
@@ -39984,7 +40012,8 @@
       "aliases": [],
       "primary_urls": [
         "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003",
-        "https://english.president.gov.tw/Page/106"
+        "https://english.president.gov.tw/Page/106",
+        "https://www.taitungcc.gov.tw/"
       ],
       "provenance": [
         {
@@ -39996,7 +40025,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://www.taitungcc.gov.tw/Index.aspx"
+      ]
     },
     {
       "id": "taiwan--taoyuan",

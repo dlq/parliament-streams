@@ -20,6 +20,8 @@ from tools.check_legislature_inventory import (
     markdown_text,
     plan_sources,
     render_markdown,
+    review_group,
+    routine_redirect,
     stale_review_findings,
     validate_baseline,
 )
@@ -180,6 +182,96 @@ def report_for(
 
 
 class LegislatureInventoryReviewTests(unittest.TestCase):
+    def test_placeholder_export_preserves_identity_checks_and_full_baseline(self) -> None:
+        source = source_fixture("ipu")
+        baseline = baseline_for(source, ipu_body(chambers_fixture()))
+        payload = json.loads(ipu_body(chambers_fixture()[:1]))
+        for row in payload["table_array"]["body"]:
+            row["row_data"] = [
+                cell for cell in row["row_data"] if cell["field_id"] != "parliamentary_website_url"
+            ]
+            for cell in row["row_data"]:
+                if cell["field_id"] in {"chamber_name", "parliament_name"}:
+                    cell["cell_value"] = "No information available"
+        report, snapshot = report_for(
+            source, fetched_fixture(source, json.dumps(payload)), baseline
+        )
+        self.assertEqual(snapshot["sources"], baseline["sources"])
+        self.assertEqual([row["kind"] for row in report["findings"]], ["source_gap"])
+        self.assertIn("1/2 expected chamber IDs", render_markdown(report, 30))
+        self.assertEqual(report["counts"]["review"], 1)
+
+    def test_issue_separates_publications_and_drift_from_institution_changes(self) -> None:
+        source = source_fixture()
+        baseline = baseline_for(source, "<main>Old evidence</main>")
+        body = """<main>
+          <a href="/events">Parliament Week programme</a>
+          <a href="/annual">Read the London Assembly annual report</a>
+          <a href="/assembly">New Legislative Assembly</a>
+          <a href="/regional">Asamblea Legislativa</a>
+        </main>"""
+        report, snapshot = report_for(source, fetched_fixture(source, body), baseline)
+        self.assertEqual(
+            report["review_groups"], {"page_drift": 1, "publication": 2, "priority": 2}
+        )
+        self.assertEqual(report["counts"]["review"], 2)
+        self.assertEqual(len(snapshot["pending_findings"]), 5)
+        self.assertIn("Parliament Week", render_markdown(report))
+        issue = render_markdown(report, 30)
+        self.assertNotIn("Parliament Week", issue)
+        self.assertIn("New Legislative Assembly", issue)
+        self.assertIn("Asamblea Legislativa", issue)
+        self.assertIn("directory link additions/withdrawals: 2/0", issue)
+        repeated, _ = report_for(source, fetched_fixture(source, body), snapshot)
+        self.assertEqual(repeated["review_groups"], report["review_groups"])
+
+    def test_review_keeps_legal_documents_known_links_and_route_changes(self) -> None:
+        pdf = finding("evidence_changed", "Changed", "document")
+        self.assertEqual(
+            review_group(pdf, {"document": {"content_type": "application/pdf"}}, set()), "priority"
+        )
+        url = "https://www.parl.ca/noticias/assembly/"
+        label = finding(
+            "directory_label_changed", "Label", "dir", url=url, after="Assembly meetings"
+        )
+        self.assertEqual(review_group(label, {}, {url}), "priority")
+        self.assertTrue(routine_redirect("http://www.parl.ca/", "https://www.parl.ca/"))
+        self.assertTrue(routine_redirect(url + "?CFID=1", url + "?CFID=2"))
+        for dest in (
+            "http://www.parl.ca/noticias/assembly/",
+            "https://www.other.ca/",
+            url + "?chamber=1",
+            url + "bill",
+        ):
+            self.assertFalse(routine_redirect(url, dest))
+
+    def test_access_gaps_retain_checks_and_prioritize_missing_routes(self) -> None:
+        source = source_fixture()
+        for status, priority in [(403, 0), (404, 1), (410, 1)]:
+            fetched = {"ok": False, "error": f"HTTP {status}; access gap", "http_status": status}
+            report, _ = report_for(source, fetched)
+            self.assertEqual(report["counts"]["review"], priority)
+            self.assertEqual(report["counts"]["unresolved_sources"], 1)
+            self.assertEqual(report["checks"][0]["http_status"], status)
+        fetched = fetched_fixture(source, "<title>Challenge</title>")
+        fetched["final_url"] = "https://www.nrsr.sk/nrsr-challenge-1234"
+        report, snapshot = report_for(source, fetched)
+        self.assertEqual(report["counts"]["source_gap"], 1)
+        self.assertFalse(snapshot["sources"])
+
+    def test_superseded_route_only_excludes_exact_historical_reference(self) -> None:
+        inventory = inventory_fixture()
+        old = "https://old.parl.ca/"
+        inventory["records"][0]["superseded_service_urls"] = [old]
+        services = {
+            "eligible_bodies": [
+                {"country": "Canada", "body_id": "national--ca-lc01", "official_reference_url": old}
+            ]
+        }
+        sources = plan_sources(inventory, services, TODAY.isoformat())
+        self.assertNotIn(old, [s["url"] for s in sources])
+        self.assertIn("https://www.ourcommons.ca/", [s["url"] for s in sources])
+
     def test_unchanged_national_directory_uses_current_inventory_names_and_aliases(self) -> None:
         inventory = inventory_fixture()
         directory = directory_fixture()
@@ -352,6 +444,18 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
             source, current, previous, {"https://sencanada.ca/", "https://new.parl.ca/"}
         )
         self.assertFalse(any(row["kind"] == "directory_link_added" for row in known))
+
+    def test_first_external_redirect_needs_review_even_without_earlier_success(self) -> None:
+        source = source_fixture()
+        fetched = fetched_fixture(source, "<main>Unverified destination</main>")
+        fetched["final_url"] = "https://unrelated.example.org/"
+        report, snapshot = report_for(source, fetched)
+        self.assertEqual(report["findings"][0]["kind"], "url_changed")
+        self.assertEqual(report["counts"]["review"], 1)
+        self.assertEqual(len(snapshot["pending_findings"]), 1)
+        fetched["final_url"] = "https://parl.ca/"
+        report, _ = report_for(source, fetched)
+        self.assertEqual(report["findings"], [])
 
     def test_first_generic_observation_only_establishes_baseline(self) -> None:
         source = source_fixture()
