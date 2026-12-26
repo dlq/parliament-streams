@@ -11,7 +11,22 @@ retrieved locally listed 282736 in the morning and 282745 in the evening.
 The failed HTML was unavailable. Moving 282736 immediately after 282745
 in the local copy reproduced the reported clock order. The revised parser
 produced the same 127 events in both orders, including 282736 at 06:30 UTC
-on 27 December. Hosted confirmation remains pending.
+on 27 December.
+
+The [Pages run on commit 25aec2c](https://github.com/dlq/parliament-streams/actions/runs/51981450290)
+fetched the same official route at 17:26:47 UTC on 26 December. Normal collection
+returned 126 fresh programmes with zero consecutive failures and
+`used_last_good: false`. All 126 matched the local guide by official ID,
+title, start and end time. All appeared in XMLTV. The live JSON and XMLTV
+files matched the deployment artifact byte for byte.
+
+The collector reads the dated HTML table and reminder attributes, interprets
+clocks in `Asia/Jerusalem` and advances the broadcast date only at a connected
+midnight boundary. Programme 282736 appeared on 27 December at 08:30–09:00
+local time (06:30–07:00 UTC) in both products. The hosted run confirmed
+access and publication. The local replay tested the previously failing order.
+This resolves the [guide access investigation](https://github.com/dlq/parliament-streams/issues/56).
+Normal retries and the 24-hour last-good limit remain in effect.
 
 ## Recording sites and TLS
 

@@ -113,8 +113,7 @@ Collector maintenance is tracked in
 - Track supported access and live-contract investigations in
   [Taiwan #53](https://github.com/dlq/parliament-streams/issues/53),
   [US Senate hearings XML #54](https://github.com/dlq/parliament-streams/issues/54),
-  [New York Senate ICS #55](https://github.com/dlq/parliament-streams/issues/55),
-  and [Knesset TV #56](https://github.com/dlq/parliament-streams/issues/56).
+  and [New York Senate ICS #55](https://github.com/dlq/parliament-streams/issues/55).
   Keep access holds separate from parser correctness, use bounded requests and
   honest last-good/error reporting, and require real time precision for programmes.
 - [ ] Follow the [new structured-source priorities](reports/epg/2026-10-28-structured-candidate-priorities.md)

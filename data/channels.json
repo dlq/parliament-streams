@@ -1190,7 +1190,7 @@
           "method": "GET",
           "kind": "dated_linear_broadcast_guide",
           "scraper_status": "implemented",
-          "notes": "On 2026-12-26 the hosted guide reported out-of-order clocks for 27 December. Replaying that order locally preserved 127 events after the parser change. Hosted verification remains pending. See reports/health/2026-12-26-source-review.md and the earlier reports/epg/2026-12-14-source-health-review.md."
+          "notes": "Verified 2026-12-26 at 17:26 UTC in GitHub Actions run 51981450290. The official dated guide returned 126 fresh programmes with IDs and explicit start and end times, all exported to XMLTV. No last-good data was used. Programme 282736 retained its 27 December 08:30–09:00 Asia/Jerusalem slot. Out-of-order cards were tested separately by local replay. See reports/health/2026-12-26-source-review.md."
         },
         {
           "scraper": "planned",
