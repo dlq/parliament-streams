@@ -225,6 +225,26 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
         repeated, _ = report_for(source, fetched_fixture(source, body), snapshot)
         self.assertEqual(repeated["review_groups"], report["review_groups"])
 
+    def test_jeonnam_gwangju_bulletins_are_publications_only_for_unknown_posts(self) -> None:
+        host = "https://council.jeonnam-gwangju.go.kr"
+        path = "/jngjassem/board/42/read/2292"
+        for kind in ("directory_link_added", "directory_label_changed"):
+            post = finding(kind, "Notice", "dir", url=host + path)
+            self.assertEqual(review_group(post, {}, set()), "publication")
+            self.assertEqual(review_group(post, {}, {host + path}), "priority")
+            for url in (
+                "https://other.go.kr" + path,
+                host + "/jngjassem/board/42",
+                host + path + "/members",
+            ):
+                self.assertEqual(review_group({**post, "url": url}, {}, set()), "priority")
+        self.assertEqual(
+            review_group(
+                finding("directory_link_removed", "Removed", "dir", url=host + path), {}, set()
+            ),
+            "priority",
+        )
+
     def test_review_keeps_legal_documents_known_links_and_route_changes(self) -> None:
         pdf = finding("evidence_changed", "Changed", "document")
         self.assertEqual(
@@ -535,6 +555,21 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
                 report, snapshot = report_for(source, fetched, baseline)
                 self.assertEqual({row["kind"] for row in report["findings"]}, {"source_gap"})
                 self.assertEqual(snapshot["sources"], baseline["sources"])
+
+    def test_suspended_hosts_and_pdf_landings_are_priority_gaps(self) -> None:
+        for path, dest, title in [
+            ("/", "/cgi-sys/suspendedpage.cgi", "Unavailable"),
+            ("/", "/", "Account Suspended"),
+            ("/act.pdf", "/", "Law portal"),
+        ]:
+            source = {**source_fixture(), "url": "https://www.parl.ca" + path}
+            baseline = baseline_for(source_fixture(), "<main>Previous evidence</main>")
+            fetched = fetched_fixture(source, f"<title>{title}</title>")
+            fetched["final_url"] = "https://www.parl.ca" + dest
+            report, snapshot = report_for(source, fetched, baseline)
+            self.assertEqual(report["review_groups"], {"priority": 1})
+            self.assertEqual(report["findings"][0]["kind"], "source_gap")
+            self.assertEqual(snapshot["sources"], baseline["sources"])
 
     def test_normal_institution_page_with_captcha_script_is_observed(self) -> None:
         source = source_fixture()

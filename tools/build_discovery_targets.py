@@ -100,6 +100,8 @@ def build_targets(
     for row in historical.get("eligible_bodies", []):
         if row["body_id"] in eligible:
             body = eligible[row["body_id"]]
+            if row.get("official_reference_url") in body.get("superseded_service_urls", []):
+                continue
             add(
                 body["country"],
                 row.get("official_reference_url"),

@@ -231,6 +231,12 @@ def build_source_observation(
             for chamber in chambers
         ]
     elif "html" in content_type:
+        if urlsplit(source["url"]).path.lower().endswith(".pdf"):
+            raise ValueError("Expected PDF, received HTML; previous baseline retained")
+        if urlsplit(fetched["final_url"]).path == "/cgi-sys/suspendedpage.cgi" or re.search(
+            r"<title[^>]*>\s*account suspended\b", text, re.I
+        ):
+            raise ValueError("Hosting account suspended; previous baseline retained")
         visible = html.unescape(
             re.sub(
                 r"<[^>]+>",
@@ -720,7 +726,15 @@ def review_group(item: dict[str, Any], sources: dict[str, Any], known_urls: set[
         return "priority"
     if kind == "source_gap":
         error = item.get("error", "")
-        if not error.startswith(("HTTP 404;", "HTTP 410;", "Directory coverage")):
+        if not error.startswith(
+            (
+                "HTTP 404;",
+                "HTTP 410;",
+                "Directory coverage",
+                "Expected PDF,",
+                "Hosting account suspended;",
+            )
+        ):
             return "access"
     if kind == "evidence_changed":
         content_type = sources.get(item["source_id"], {}).get("content_type", "")
@@ -739,7 +753,12 @@ def review_group(item: dict[str, Any], sources: dict[str, Any], known_urls: set[
         and item["url"] not in known_urls
     ):
         label = item.get("name", item.get("after", ""))
-        if NON_BODY.search(label) or "/noticias/" in urlsplit(item["url"]).path.lower():
+        link = urlsplit(item["url"])
+        if link.hostname == "council.jeonnam-gwangju.go.kr" and re.fullmatch(
+            r"/jngjassem/board/[0-9]+/read/[0-9]+/?", link.path
+        ):
+            return "publication"
+        if NON_BODY.search(label) or "/noticias/" in link.path.lower():
             return "publication"
     return "priority"
 

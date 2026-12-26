@@ -294,6 +294,96 @@
       "decision": "dismissed",
       "reviewed_on": "2026-12-26",
       "note": "Virginia General Assembly or House video site moved within virginia.gov. Destination title corroborates continuity."
+    },
+    {
+      "finding_id": "140f5c3939f5fab8b7accabc",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Ghana PPA still serves Entity Categorization after the www and trailing slash changes."
+    },
+    {
+      "finding_id": "177cec011ee780c9b874a471",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-26",
+      "note": "Confirmed suspended hosting. Replaced the Sorsogon service reference with the regional DILG roster, page 31."
+    },
+    {
+      "finding_id": "59ca923aec3c224a772894db",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Diputados TV confirmed on the dedicated HCDN host."
+    },
+    {
+      "finding_id": "64a97a59b10182024e6c11b1",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Brazil Senate multimedia page confirmed after trailing slash change."
+    },
+    {
+      "finding_id": "6bcc10cd4493152a8571feca",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Japanese House webcast confirmed at the same host root."
+    },
+    {
+      "finding_id": "72f483b39eeccc8ac10bcb99",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Santa Fe Chamber of Deputies confirmed at the root without /web/."
+    },
+    {
+      "finding_id": "7bc39e5bcb89ca92c7e057e6",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-26",
+      "note": "India Code served a generic homepage. Replaced with the verified government PDF of Act 34 of 2019."
+    },
+    {
+      "finding_id": "7ee881315b5d2ed3ee03223f",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Thurgau GRvisio still opens ShareParl. The default agenda item and language parameter changed."
+    },
+    {
+      "finding_id": "f1fdf8dc75ad2a69a29c2143",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-26",
+      "note": "Verified the Shimane assembly secretariat over HTTPS and replaced the HTTP service reference."
+    },
+    {
+      "finding_id": "402440f843051b7cc0f4f45f",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Current hash matches the 22-page Basic Law on the Knesset. Prior maintenance response is not evidence of a legislative change."
+    },
+    {
+      "finding_id": "61e2c4187dc51eaa3de7ead2",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Verified Belgian Chamber sheet 26.00 on the Brussels Parliament. This hash recurred after a reversal."
+    },
+    {
+      "finding_id": "959f2f108869b995add4b902",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Intermediate hash in a reversed Belgian Chamber sheet 26.00 change. Current document confirmed, historical text unavailable."
+    },
+    {
+      "finding_id": "679f2befa7128aac9e487ba1",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Panama Law 188 print summary generates a fresh timestamp. Two local extractions differed only on the Fecha line. Historical text unavailable."
+    },
+    {
+      "finding_id": "8b60bc7f353c439e034c7f05",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Intermediate Law 188 print digest superseded. Current record confirms Naso Tjër Di, with a variable print timestamp."
+    },
+    {
+      "finding_id": "c45e0b6c688da6ea3f3c9fde",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-26",
+      "note": "Law 188 summary identity verified. New downloads vary by print time. Digest alone cannot establish a legal change."
     }
   ]
 }

@@ -1878,7 +1878,7 @@
       ],
       "retained_primary_sources": [
         "https://www.lagtinget.ax/english/tasks-parliament",
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county",
         "https://www.calrenet.eu/members/"
       ],
@@ -2290,7 +2290,7 @@
       "framework_reconciliation_report": "reports/discovery/2026-10-24-inventory-reconciliation-b.json",
       "primary_evidence": [
         "https://www.government.is/library/01-Ministries/Prime-Ministrers-Office/constitution_of_iceland.pdf",
-        "https://ministryoftransport.is/page/947122a2-c44d-41b9-9c6e-6e37f3ac14c5/"
+        "https://www.government.is/library/04-Legislation/Local%20Authorities%20Act%20No%20138_2011.pdf"
       ],
       "retained_primary_sources": [],
       "known_scope_hold_ids": [],
@@ -4056,7 +4056,7 @@
       "framework_reconciliation_report": "reports/discovery/2026-10-24-inventory-reconciliation-c.json",
       "primary_evidence": [
         "https://www.dna.sr/",
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf"
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf"
       ],
       "retained_primary_sources": [
         {
@@ -4064,7 +4064,7 @@
           "decision": "eligible_legislature",
           "assessment": "Constitution Articles 169–173 entrust district household regulation to district councils. Regional Organs Act Articles 12–13 assigns district ordinances and executive information/scrutiny; its financial chapter adds district budgets. These ten first-level councils pass the regional-ordinance gate; village/resort councils do not follow by analogy.",
           "sources": [
-            "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+            "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
             "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
             "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
           ],
@@ -4102,7 +4102,7 @@
       "framework_reconciliation_report": "reports/discovery/2026-10-24-inventory-reconciliation-c.json",
       "primary_evidence": [
         "https://www.regeringen.se/sa-styrs-sverige/arbetet-pa-regional-niva/",
-        "https://www.sametinget.se/english"
+        "https://sametinget.se/"
       ],
       "retained_primary_sources": [
         {
@@ -4192,7 +4192,7 @@
           "decision": "eligible_legislature",
           "assessment": "The canton’s official explanation distinguishes the Landsgemeinde, the GrosserRat and the executive Standeskommission. The cantonal parliament prepares constitutional/statutory proposals for the Landsgemeinde, enacts implementing ordinances and resolutions, supervises all authorities and determines budget, tax rate and accounts. It qualifies as part of the cantonal parliamentary/legislative system, not an ordinary local council.",
           "sources": [
-            "https://www.ai.ch/politik",
+            "https://www.ai.ch/themen/staat-und-recht/politik",
             "https://www.ch-info.swiss/en/die-schweiz/foederalismus"
           ],
           "source_review": "Primary published statutory/institutional explanation read; framework-level scope application, with institution-specific media gates retained.",
@@ -14695,7 +14695,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14724,7 +14724,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14753,7 +14753,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14782,7 +14782,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14811,7 +14811,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14840,7 +14840,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14869,7 +14869,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14898,7 +14898,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14927,7 +14927,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14956,7 +14956,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -14985,7 +14985,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15014,7 +15014,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15043,7 +15043,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15072,7 +15072,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15101,7 +15101,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15130,7 +15130,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15159,7 +15159,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15188,7 +15188,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15217,7 +15217,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15246,7 +15246,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15275,7 +15275,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15304,7 +15304,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15333,7 +15333,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15362,7 +15362,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15391,7 +15391,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15420,7 +15420,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15449,7 +15449,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15478,7 +15478,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15507,7 +15507,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15536,7 +15536,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15565,7 +15565,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15594,7 +15594,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15623,7 +15623,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15652,7 +15652,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15708,7 +15708,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15737,7 +15737,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15766,7 +15766,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15795,7 +15795,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15824,7 +15824,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -15853,7 +15853,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://stat.fi/meta/kas/kuntayhtyma_en.html",
+        "https://stat.fi/en/luokitukset/sektoriluokitus/sektoriluokitus_1_20000101/code/S13132",
         "https://www.suomi.fi/citizen/rights-and-participation-in-society/legal-and-consumer-protection/guide/how-finlands-public-administration-works/wellbeing-services-county"
       ],
       "provenance": [
@@ -19961,7 +19961,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.indiacode.nic.in/bitstream/123456789/12030/7/a2019-34.pdf",
+        "https://cdnbbsr.s3waas.gov.in/s3ec04d494020ff8ec181ef98ed97ac3f2/uploads/2023/11/2023110440.pdf",
         "https://www.mha.gov.in/union-territories-divisions",
         "https://www.mha.gov.in/jammu-kashmir-ladakh-affairs"
       ],
@@ -20496,7 +20496,8 @@
       "aliases": [],
       "primary_urls": [
         "https://www.mha.gov.in/union-territories-divisions",
-        "https://www.mha.gov.in/files/acts_rules_documets/GovernmentUnionterritoriesAct1963.pdf"
+        "https://www.mha.gov.in/files/acts_rules_documets/GovernmentUnionterritoriesAct1963.pdf",
+        "https://puddu.neva.gov.in/"
       ],
       "provenance": [
         {
@@ -20508,7 +20509,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://py.gov.in/government/mlas.html"
+      ]
     },
     {
       "id": "india--punjab-india",
@@ -24856,7 +24860,8 @@
       "aliases": [],
       "primary_urls": [
         "https://laws.e-gov.go.jp/law/322AC0000000067",
-        "https://www.clair.or.jp/j/forum/pub/docs/jichi2023-en.pdf"
+        "https://www.clair.or.jp/j/forum/pub/docs/jichi2023-en.pdf",
+        "https://www.pref.shimane.lg.jp/gikai/"
       ],
       "provenance": [
         {
@@ -24868,7 +24873,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "http://www.pref.shimane.lg.jp/gikai/"
+      ]
     },
     {
       "id": "japan--shizuoka",
@@ -29382,8 +29390,7 @@
       "aliases": [],
       "primary_urls": [
         "https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/governance-of-bonaire-st-eustatius-and-saba",
-        "https://wetten.overheid.nl/BWBR0028142/",
-        "https://www.statiagovernment.com/binaries/sint-eustatius-en/documenten/decrees-orders-and-decisions/2010/05/17/the-public-entities-bonaire-st.-eustatius-and-saba-act/WOLBES_ENG.pdf"
+        "https://wetten.overheid.nl/BWBR0028142/"
       ],
       "provenance": [
         {
@@ -29716,8 +29723,7 @@
       "aliases": [],
       "primary_urls": [
         "https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/governance-of-bonaire-st-eustatius-and-saba",
-        "https://wetten.overheid.nl/BWBR0028142/",
-        "https://www.statiagovernment.com/binaries/sint-eustatius-en/documenten/decrees-orders-and-decisions/2010/05/17/the-public-entities-bonaire-st.-eustatius-and-saba-act/WOLBES_ENG.pdf"
+        "https://wetten.overheid.nl/BWBR0028142/"
       ],
       "provenance": [
         {
@@ -29746,8 +29752,7 @@
       "aliases": [],
       "primary_urls": [
         "https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/governance-of-bonaire-st-eustatius-and-saba",
-        "https://wetten.overheid.nl/BWBR0028142/",
-        "https://www.statiagovernment.com/binaries/sint-eustatius-en/documenten/decrees-orders-and-decisions/2010/05/17/the-public-entities-bonaire-st.-eustatius-and-saba-act/WOLBES_ENG.pdf"
+        "https://wetten.overheid.nl/BWBR0028142/"
       ],
       "provenance": [
         {
@@ -32299,7 +32304,8 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
-        "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
+        "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf",
+        "https://www.riseaurora.region3.dilg.gov.ph/lgus/pg-aurora"
       ],
       "provenance": [
         {
@@ -32311,7 +32317,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://auroraprovince.gov.ph/elected-officials/"
+      ]
     },
     {
       "id": "philippines--bangsamoro",
@@ -32936,7 +32945,8 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
-        "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
+        "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf",
+        "https://davaodelsur.gov.ph/province/elected-officials"
       ],
       "provenance": [
         {
@@ -32948,7 +32958,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://davaodelsur.gov.ph/sp-legislative/"
+      ]
     },
     {
       "id": "philippines--davao-occidental",
@@ -34125,7 +34138,8 @@
       "aliases": [],
       "primary_urls": [
         "https://officialgazette.gov.ph/1991/10/10/republic-act-no-7160/",
-        "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf"
+        "https://ldr.senate.gov.ph/sites/default/files/2022-12/RA%207160.pdf",
+        "https://region5.dilg.gov.ph/wp-content/uploads/2026/05/Masterlist-of-Local-Officials-2025-2028.pdf"
       ],
       "provenance": [
         {
@@ -34137,7 +34151,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://sorsogon.gov.ph/about/legislative/"
+      ]
     },
     {
       "id": "philippines--south-cotabato",
@@ -37538,7 +37555,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37568,7 +37585,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37598,7 +37615,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37628,7 +37645,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37658,7 +37675,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37688,7 +37705,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37718,7 +37735,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37748,7 +37765,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37778,7 +37795,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -37808,7 +37825,7 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.dna.sr/media/18316/grondwet_suriname.pdf",
+        "https://www.dna.sr/media/vyjchhar/grondwet-suriname.pdf",
         "https://chs.gov.sr/wp-content/uploads/2025/03/Verkiezingswetgeving-COMPLEET-V2025.pdf",
         "https://www.sris.sr/wp-content/uploads/2018/02/wet_regionale_organen.pdf"
       ],
@@ -38622,8 +38639,9 @@
       "relationships": [],
       "aliases": [],
       "primary_urls": [
-        "https://www.ai.ch/politik",
-        "https://www.ch-info.swiss/en/die-schweiz/foederalismus"
+        "https://www.ai.ch/themen/staat-und-recht/politik",
+        "https://www.ch-info.swiss/en/die-schweiz/foederalismus",
+        "https://www.ai.ch/themen/staat-und-recht/politik/grosser-rat"
       ],
       "provenance": [
         {
@@ -38635,7 +38653,10 @@
       "service_validation_register": "reports/discovery/2026-10-24-current-validation-register.json",
       "service_register_scope": "Historical 652-entry cohort only; authority clearance is not service validation.",
       "automatic_catalogue_promotion": false,
-      "metadata_stream_epg_rights_validation_complete": false
+      "metadata_stream_epg_rights_validation_complete": false,
+      "superseded_service_urls": [
+        "https://ai.ch/politik/grosser-rat/medienmitteilungen-grosser-rat"
+      ]
     },
     {
       "id": "switzerland--appenzell-innerrhoden--organ--landsgemeinde-des-kantons-appenzell-innerrhoden",
@@ -38670,7 +38691,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://ai.ch/politik/landsgemeinde/landsgemeinden/26-april-2026": "https://www.ai.ch/themen/staat-und-recht/politik/landsgemeinde"
+      }
     },
     {
       "id": "switzerland--basel-landschaft",
@@ -40178,7 +40202,10 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://www.senate.go.th/": "https://www.senate.go.th/view/1/Senate_Homepage/EN-US"
+      }
     },
     {
       "id": "thailand--amnat-charoen",
@@ -43742,7 +43769,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://www.akleg.gov/house.php": "https://akleg.gov/house.php"
+      }
     },
     {
       "id": "united-states--alaska--organ--alaska-senate",
@@ -43779,7 +43809,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://www.akleg.gov/senate.php": "https://akleg.gov/senate.php"
+      }
     },
     {
       "id": "united-states--american-samoa",
@@ -45996,7 +46029,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://cloud.castus.tv/vod/misenate": "https://tv.senate.michigan.gov/"
+      }
     },
     {
       "id": "united-states--minnesota",
@@ -47737,7 +47773,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://vimeo.com/tucamarapr/videos": null
+      }
     },
     {
       "id": "united-states--puerto-rico--organ--senado-de-puerto-rico",
@@ -47774,7 +47813,12 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://vimeo.com/tucamarapr/videos": null,
+        "https://www.camara.pr.gov/": "https://senado.pr.gov/",
+        "https://www.camara.pr.gov/en/camara-tv/": null
+      }
     },
     {
       "id": "united-states--rhode-island",
@@ -47841,7 +47885,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://www.rilegislature.gov/house/": "https://www.rilegislature.gov/representatives/"
+      }
     },
     {
       "id": "united-states--rhode-island--organ--rhode-island-senate",
@@ -47878,7 +47925,10 @@
       "catalogue_service_crosswalk_complete": false,
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
-      "aliases": []
+      "aliases": [],
+      "review_route_replacements": {
+        "https://www.rilegislature.gov/senate/": "https://www.rilegislature.gov/senators/Pages/default.aspx"
+      }
     },
     {
       "id": "united-states--south-carolina",

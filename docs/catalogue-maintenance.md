@@ -390,7 +390,21 @@ Only priority findings can create or reopen the issue.
 A complete set of IPU identifiers can lack translations or websites. In that
 case the monitor reports the incomplete comparison, preserves the earlier
 complete observation and withholds retirement proposals. See the
-[December review and outstanding checks](../reports/discovery/2026-12-26-inventory-triage.md).
+[December review](../reports/discovery/2026-12-26-inventory-triage.md) and
+[follow-up by finding](../reports/discovery/2026-12-26-inventory-followup.md).
+
+Jeonnam–Gwangju board posts appear in the full publication list. The filter
+covers additions and label changes on individual posts only. Known institution
+links and withdrawals still receive priority. Suspended hosting pages and HTML
+returned for PDF URLs are priority access gaps.
+
+Keep dated reports intact when correcting a route. In the maintained inventory,
+use `superseded_service_urls` for the exact historical register reference and
+add the verified replacement to `primary_urls`. For dated service reviews,
+`review_route_replacements` maps an exact old URL on one body to its verified
+replacement, preserving the institution or media purpose. A null value retires
+that route for that body. Document the reason in the review report. Separately
+published IPU addresses stay available for comparison.
 
 The next run restores a snapshot from the preceding successful default-branch
 run's artifact. This avoids depending on an Actions cache that could expire

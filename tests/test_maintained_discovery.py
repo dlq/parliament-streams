@@ -112,6 +112,26 @@ class MaintainedDiscoveryTests(unittest.TestCase):
         self.assertEqual(notes["child"][0]["unresolved"], ["Programme mapping remains unresolved."])
         self.assertNotIn("parent", notes)
 
+    def test_exact_review_replacements_preserve_purpose_and_history(self):
+        inventory, _, _, _, reviews = inputs()
+        original = copy.deepcopy(reviews)
+        overrides = {
+            "https://assembly.ca/": "https://assembly.ca/new",
+            "https://assembly.ca/watch": None,
+        }
+        inventory["records"][1]["review_route_replacements"] = overrides
+        routes = reviewed_routes(inventory, reviews)
+        self.assertEqual(
+            [(r["purpose"], r["url"]) for r in routes], [("institution", "https://assembly.ca/new")]
+        )
+        self.assertEqual(reviews, original)
+        overrides["https://assembly.ca/"] = "http://localhost/"
+        with self.assertRaisesRegex(ValueError, "unsafe"):
+            reviewed_routes(inventory, reviews)
+        inventory["records"][1]["review_route_replacements"] = {"https://other.ca/": None}
+        with self.assertRaisesRegex(ValueError, "exact reviewed"):
+            reviewed_routes(inventory, reviews)
+
     def test_duplicate_or_held_review_identity_fails_the_offline_plan(self):
         inventory, _, _, _, reviews = inputs()
         for key in ("hold", "unknown"):

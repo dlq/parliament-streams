@@ -165,6 +165,13 @@ def reviewed_routes(
     successful access. Named media routes remain research leads until publication.
     """
     result: dict[tuple[str, str, str], dict[str, Any]] = {}
+    # Keep dated reviews immutable. Only replace exact links for the reviewed body.
+    overrides = {
+        (record["id"], old): replacement
+        for record in inventory["records"]
+        for old, replacement in record.get("review_route_replacements", {}).items()
+    }
+    unused = set(overrides)
     for path, _report, row, institution in _review_rows(inventory, reviews):
         key = row["id"]
         values = [
@@ -181,6 +188,14 @@ def reviewed_routes(
                     url = maintained_page_url(item)
                     if not url:
                         continue
+                    if (key, url) in overrides:
+                        unused.discard((key, url))
+                        replacement = overrides[key, url]
+                        if replacement is None:
+                            continue
+                        if not replacement or maintained_page_url(replacement) != replacement:
+                            raise ValueError(f"{key}: unsafe review route replacement")
+                        url = replacement
                     identity = (key, purpose, url)
                     route = result.setdefault(
                         identity,
@@ -194,6 +209,8 @@ def reviewed_routes(
                     )
                     if path not in route["reports"]:
                         route["reports"].append(path)
+    if reviews and unused:
+        raise ValueError(f"{min(unused)[0]}: expected an exact reviewed route to replace")
     return [result[key] for key in sorted(result)]
 
 
