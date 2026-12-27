@@ -450,6 +450,30 @@
       "decision": "accepted",
       "reviewed_on": "2026-12-26",
       "note": "Confirmed the SINALEVI destination identifies Costa Rica’s Constitución Política of 7 November 1949, record 871 version 85571. Use its direct URL."
+    },
+    {
+      "finding_id": "f3178baacd6478f148bc0665",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-27",
+      "note": "South African Parliament identifies committee 246 as the Joint Standing Committee on the Financial Management of Parliament. It is an internal committee, not a separate legislature."
+    },
+    {
+      "finding_id": "08c1c079476004ef645f1140",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-27",
+      "note": "CAG India redirected to CloudFront. The PDF matches the hosted fingerprint and identifies the Tripura Tribal Areas Autonomous District Council 2018–19 audit on page 3. Retain the CAG URL."
+    },
+    {
+      "finding_id": "df1dfaa1c06b8bc3c2bdd524",
+      "decision": "accepted",
+      "reviewed_on": "2026-12-27",
+      "note": "CAG India redirected to CloudFront. The PDF matches the hosted fingerprint and identifies the Jaintia Hills Autonomous District Council audit to 31 March 2018 on page 1. Retain the CAG URL."
+    },
+    {
+      "finding_id": "80b989ff5f183faec6d34f2a",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-27",
+      "note": "The previous observation was HTML. The current Greek Army PDF describes Mount Athos on page 28 as geographic background. The Charter and ratifying decree remain the basis for distinguishing the Synaxis from the Holy Community."
     }
   ]
 }

@@ -126,6 +126,8 @@ class InstitutionInventorySourcesTests(unittest.TestCase):
         self.assertEqual(params["current_page"], ["2"])
         self.assertEqual(params["per_page"], ["250"])
         self.assertIn("is_suspended_parliament", params["fields"][0])
+        for field in ("is_meetings_broadcast", "media_used_channel", "meet_broadcast_chann"):
+            self.assertIn(field, params["fields"][0].split(","))
         self.assertTrue(params["fields"][0].endswith("parliamentary_website_url,"))
         for args in (("20261101", 1, 500), ("2026-11-01", 0, 500), ("2026-11-01", 1, 501)):
             with self.subTest(args=args), self.assertRaises(ValueError):

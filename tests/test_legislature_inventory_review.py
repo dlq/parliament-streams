@@ -168,6 +168,7 @@ def report_for(
     inventory: dict[str, Any] | None = None,
     decisions: dict[str, Any] | None = None,
     limited: bool = False,
+    catalogue: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     return build_report(
         inventory or inventory_fixture(),
@@ -178,10 +179,98 @@ def report_for(
         decisions or {"schema_version": 1, "decisions": []},
         TODAY,
         limited=limited,
+        catalogue=catalogue,
     )
 
 
 class LegislatureInventoryReviewTests(unittest.TestCase):
+    def test_live_broadcast_comparison_is_separate_from_identity_findings(self) -> None:
+        source = source_fixture("ipu")
+        payload = json.loads(ipu_body(chambers_fixture()))
+        for row, dedicated, media in zip(
+            payload["table_array"]["body"], ["Yes", "No"], ["TV<br />Webcast", "TV"], strict=True
+        ):
+            row["row_data"].extend(
+                [
+                    {"field_id": "media_used_channel", "cell_value": media},
+                    {
+                        "field_id": "meet_broadcast_chann",
+                        "cell_value": "Plenary sittings<br>Committee meetings",
+                    },
+                    {"field_id": "is_meetings_broadcast", "cell_value": dedicated},
+                ]
+            )
+        catalogue = {
+            "channels": [
+                {
+                    "id": "upper",
+                    "jurisdiction_level": "national",
+                    "external_ids": {"ipu_country_code": "CA", "ipu_chamber_code": "CA-UC01"},
+                },
+                {
+                    "id": "both",
+                    "jurisdiction_level": "national",
+                    "external_ids": {"ipu_country_code": "CA"},
+                },
+                {
+                    "id": "province",
+                    "jurisdiction_level": "subnational",
+                    "external_ids": {"ipu_country_code": "CA", "ipu_chamber_code": "CA-LC01"},
+                },
+            ]
+        }
+        response = fetched_fixture(source, json.dumps(payload))
+        report, snapshot = report_for(source, response, catalogue=catalogue)
+        lower, upper = report["broadcast_review"]["chambers"]
+        self.assertEqual(lower["flags"], ["check_shared_service"])
+        self.assertEqual(lower["parliament_wide_candidates"], ["both"])
+        self.assertEqual(lower["catalogue_ids"], [])
+        self.assertEqual(lower["broadcast_meetings"], ["Committee meetings", "Plenary sittings"])
+        self.assertEqual(upper["flags"], ["check_parline"])
+        self.assertEqual(report["counts"]["review"], 0)
+        self.assertIn("CA-LC01", render_markdown(report, 30))
+        self.assertIn("CA-UC01", render_markdown(report, 30))
+        catalogue["channels"].pop(1)
+        second, _ = report_for(source, response, snapshot, catalogue=catalogue)
+        self.assertEqual(
+            second["broadcast_review"]["counts"], {"find_viewing_source": 1, "check_parline": 1}
+        )
+        failed, _ = report_for(source, {"ok": False}, snapshot, catalogue=catalogue)
+        self.assertIsNone(failed["broadcast_review"])
+
+    def test_unknown_broadcast_data_and_suspension_do_not_imply_absence(self) -> None:
+        source = source_fixture("ipu")
+        chambers = chambers_fixture()
+        chambers[1]["suspended"] = True
+        catalogue = {
+            "channels": [
+                {
+                    "id": "lower",
+                    "jurisdiction_level": "national",
+                    "external_ids": {"ipu_country_code": "CA", "ipu_chamber_code": "CA-LC01"},
+                }
+            ]
+        }
+        payload = json.loads(ipu_body(chambers))
+        response = fetched_fixture(source, json.dumps(payload))
+        report, _ = report_for(source, response, catalogue=catalogue)
+        self.assertEqual(len(report["broadcast_review"]["chambers"]), 1)
+        self.assertEqual(report["broadcast_review"]["counts"], {})
+        self.assertIn("broadcast data unavailable", render_markdown(report))
+        payload["table_array"]["body"][0]["row_data"].extend(
+            [
+                {"field_id": "media_used_channel", "cell_value": "Webcast"},
+                {"field_id": "is_meetings_broadcast", "cell_value": "No"},
+            ]
+        )
+        report, _ = report_for(
+            source, fetched_fixture(source, json.dumps(payload)), catalogue=catalogue
+        )
+        self.assertEqual(
+            report["broadcast_review"]["counts"],
+            {"conflicting_parline_fields": 1, "check_parline": 1},
+        )
+
     def test_placeholder_export_preserves_identity_checks_and_full_baseline(self) -> None:
         source = source_fixture("ipu")
         baseline = baseline_for(source, ipu_body(chambers_fixture()))

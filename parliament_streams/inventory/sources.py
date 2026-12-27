@@ -29,6 +29,9 @@ IPU_FIELDS = (
     "structure_of_parliament",
     "is_suspended_chamber",
     "is_suspended_parliament",
+    "is_meetings_broadcast",
+    "media_used_channel",
+    "meet_broadcast_chann",
     "parliamentary_website_url",
 )
 
@@ -50,6 +53,9 @@ class IpuChamber:
     parliament_name: str = ""
     structure: str = ""
     website_urls_known: bool = True
+    dedicated_channel: bool | None = None
+    broadcast_media: tuple[str, ...] = ()
+    broadcast_meetings: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -234,6 +240,18 @@ def _website_urls(value: str) -> tuple[str, ...]:
     return tuple(sorted({url for url in urls if url is not None}))
 
 
+def _broadcast_terms(value: str, allowed: set[str]) -> tuple[str, ...]:
+    return tuple(
+        sorted(
+            {
+                term.strip()
+                for term in re.split(r"<br\s*/?>", value, flags=re.I)
+                if term.strip() in allowed
+            }
+        )
+    )
+
+
 def _parse_chamber(row: object) -> IpuChamber:
     cells = _mapping(row, "row").get("row_data")
     if not isinstance(cells, list):
@@ -272,6 +290,15 @@ def _parse_chamber(row: object) -> IpuChamber:
         country_code=country,
         name="" if name == "No information available" else name,
         website_urls=_website_urls(website),
+        dedicated_channel={"Yes": True, "No": False}.get(
+            fields.get("is_meetings_broadcast", "").strip()
+        ),
+        broadcast_media=_broadcast_terms(
+            fields.get("media_used_channel", ""), {"TV", "Radio", "Webcast"}
+        ),
+        broadcast_meetings=_broadcast_terms(
+            fields.get("meet_broadcast_chann", ""), {"Plenary sittings", "Committee meetings"}
+        ),
         suspended="Yes" in suspension,
         parliament_name="" if parliament == "No information available" else parliament,
         structure=fields.get("structure_of_parliament", ""),

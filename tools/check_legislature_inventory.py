@@ -234,6 +234,9 @@ def build_source_observation(
                 "website_urls_known": chamber.website_urls_known,
                 "parliament_name": chamber.parliament_name,
                 "structure": chamber.structure,
+                "dedicated_channel": chamber.dedicated_channel,
+                "broadcast_media": list(chamber.broadcast_media),
+                "broadcast_meetings": list(chamber.broadcast_meetings),
             }
             for chamber in chambers
         ]
@@ -314,6 +317,91 @@ def expected_ipu_records(
             raise ValueError("Ambiguous maintained IPU identifier crosswalk")
         expected[code] = {"record": record, "reference": reference, "country": country}
     return expected
+
+
+def broadcast_review(
+    chambers: list[dict[str, Any]],
+    expected: dict[str, dict[str, Any]],
+    catalogue: dict[str, Any],
+) -> dict[str, Any]:
+    """Compare exact active chamber IDs. A viewing page can be an archive."""
+    exact: dict[tuple[str, str], list[str]] = {}
+    shared: dict[str, list[str]] = {}
+    for channel in catalogue["channels"]:
+        if channel["jurisdiction_level"] != "national":
+            continue
+        ids = channel.get("external_ids", {})
+        country, code = ids.get("ipu_country_code"), ids.get("ipu_chamber_code")
+        if country and code:
+            exact.setdefault((country, code), []).append(channel["id"])
+        elif country:
+            shared.setdefault(country, []).append(channel["id"])
+
+    rows = []
+    for chamber in chambers:
+        code = chamber["external_id"]
+        match = expected.get(code)
+        if (
+            not match
+            or chamber["suspended"]
+            or match["record"]["authority_status"] != "eligible_legislature"
+        ):
+            continue
+        country = match["country"]
+        sources = exact.get((country, code), [])
+        media = chamber.get("broadcast_media", [])
+        dedicated = chamber.get("dedicated_channel")
+        webcast = "Webcast" in media
+        flags = []
+        if webcast and not sources:
+            flags.append("check_shared_service" if country in shared else "find_viewing_source")
+        if sources and (dedicated is False or (media and not webcast)):
+            flags.append("check_parline")
+        if dedicated is False and webcast:
+            flags.append("conflicting_parline_fields")
+        rows.append(
+            {
+                "chamber_code": code,
+                "record_id": match["record"]["id"],
+                "dedicated_channel": dedicated,
+                "broadcast_media": media,
+                "broadcast_meetings": chamber.get("broadcast_meetings", []),
+                "catalogue_ids": sorted(sources),
+                "parliament_wide_candidates": sorted(shared.get(country, []))
+                if not sources
+                else [],
+                "flags": flags,
+            }
+        )
+    return {
+        "chambers": rows,
+        "counts": dict(Counter(flag for row in rows for flag in row["flags"])),
+    }
+
+
+def broadcast_summary(review: dict[str, Any]) -> list[str]:
+    rows = review["chambers"]
+    lines = ["### Broadcast leads for human review", ""]
+    if not any(row["broadcast_media"] or row["dedicated_channel"] is not None for row in rows):
+        return lines + ["Parline broadcast data unavailable for comparison.", ""]
+    lines.append(
+        f"Compared {len(rows)} active chambers. Shared services need chamber confirmation. "
+        "An archive or webcast alone cannot establish a dedicated channel."
+    )
+    lines.append("")
+    for flag, label in (
+        ("find_viewing_source", "Webcast without an exact catalogue match"),
+        ("check_shared_service", "Check possible parliament-wide coverage"),
+        ("check_parline", "Catalogue source with no dedicated channel or other media only"),
+        ("conflicting_parline_fields", "Parline lists webcasting but denies a dedicated channel"),
+    ):
+        codes = [row["chamber_code"] for row in rows if flag in row["flags"]]
+        if codes:
+            lines.append(f"- {label} ({len(codes)}): {', '.join(codes)}")
+    lines.extend(
+        ["", "See `broadcast_review` in report.json for source IDs and meeting types.", ""]
+    )
+    return lines
 
 
 def compare_ipu(
@@ -833,6 +921,7 @@ def build_report(
     today: date,
     stale_days: int = 365,
     limited: bool = False,
+    catalogue: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Reconcile observations while retaining valid baselines and unreviewed proposals."""
     if baseline is not None:
@@ -858,6 +947,7 @@ def build_report(
     }
     known_urls |= {row["url"] for row in sources if row["record_ids"]}
     findings: list[dict[str, Any]] = stale_review_findings(inventory, today, stale_days)
+    broadcasts = None
     successful = 0
     checks: list[dict[str, Any]] = []
     for source in sources:
@@ -884,6 +974,10 @@ def build_report(
                             + item["error"]
                             + " Retirement comparison withheld."
                         )
+                if catalogue is not None:
+                    broadcasts = broadcast_review(
+                        current["chambers"], expected_ipu_records(directory, inventory), catalogue
+                    )
             elif previous:
                 changes = compare_evidence(
                     source, current, previous, known_urls, response.get("body", b"")
@@ -1013,6 +1107,7 @@ def build_report(
             "total_findings": len(active),
             **dict(counts),
         },
+        "broadcast_review": broadcasts,
         "review_groups": dict(groups),
         "findings": sorted(
             active.values(),
@@ -1121,6 +1216,8 @@ def render_markdown(report: dict[str, Any], maximum_findings: int | None = None)
                 "",
             ]
         )
+    if report.get("broadcast_review"):
+        lines.extend(broadcast_summary(report["broadcast_review"]))
     groups = report["review_groups"]
     lines.extend(
         [
@@ -1280,12 +1377,13 @@ def main() -> int:
         if baseline is not None:
             validate_baseline(baseline)
         today = datetime.now(UTC).date()
+        catalogue = load_json_object(ROOT / "data/channels.json")
         sources = plan_sources(
             inventory,
             services,
             today.isoformat(),
             load_reviews(),
-            load_json_object(ROOT / "data/channels.json"),
+            catalogue,
             directory,
         )
         if args.validate_inputs:
@@ -1314,6 +1412,7 @@ def main() -> int:
             today,
             args.stale_days,
             limited,
+            catalogue=catalogue,
         )
         args.output_dir.mkdir(parents=True, exist_ok=True)
         for name, value in (("report.json", report), ("snapshot.json", snapshot)):

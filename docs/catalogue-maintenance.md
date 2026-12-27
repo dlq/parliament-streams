@@ -353,6 +353,36 @@ with unresolved access remains a monitored lead, not a successfully validated
 service. Arbitrary prose, raw media files, API/calendar payloads and credential
 URLs are excluded from this added page-route projection.
 
+The same IPU request collects the dedicated-channel answer
+(`is_meetings_broadcast`), media (`media_used_channel`) and meeting types
+(`meet_broadcast_chann`). See `broadcast_review` in `report.json` for the
+comparison. The issue summary groups the chamber codes for manual review.
+Only active eligible chambers with exact IPU country and chamber codes
+participate. A national source with a country code alone is a potential
+shared service. A source for the other house does not count as a match.
+
+Look for webcasts without an exact catalogue match, and check catalogue
+matches where Parline says no dedicated channel or lists only other media.
+A negative answer alongside webcasting is flagged independently and may
+overlap another group. Missing values remain unknown. Meeting types are
+context for follow-up because the catalogue lacks equivalent structured
+meeting metadata. An unsuccessful IPU check produces no fresh comparison.
+These leads are recalculated separately from the pending institutional
+decisions and do not reopen a closed issue or change the catalogue.
+See the [first chamber review](../reports/discovery/2026-12-27-parline-webcasts.md).
+
+For [IPU Parline feedback](https://data.ipu.org/for-parliaments/), compare
+the exact national chamber code, field and reporting date with a dated
+official source. Record the published value, suggested correction and
+supporting URL for human review. For example, check the
+[dedicated broadcast channel field](https://data.ipu.org/data-dictionary/is_meetings_broadcast/)
+against an official channel description. A single webcast does not establish
+a dedicated channel. Access failures alone cannot establish an incorrect URL.
+Send verified discrepancies through the [Parline contact form](https://data.ipu.org/contact/)
+only after review and approval. See the
+[December evidence review](../reports/discovery/2026-12-27-inventory-evidence.md)
+for the distinction between shared directory and individual evidence.
+
 The result separates proposed additions, possible removals and other changes
 from access failures and review gaps. A disappeared directory entry is a proposed
 review, not a dissolution decision. A changed page, redirect or broken link does

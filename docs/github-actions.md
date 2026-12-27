@@ -27,7 +27,7 @@ All times below are UTC. Every workflow also supports a manual Actions run.
 | [CodeQL](../.github/workflows/codeql.yml) | `main` pushes, pull requests to `main`, and Mondays at 03:23 | Python and JavaScript/TypeScript security analysis |
 | [Catalogue Audit](../.github/workflows/catalogue-audit.yml) | Daily at 06:41; additional browser job on Sundays | Published-source health, schedules, supporting links and regression alerts |
 | [Candidate Discovery](../.github/workflows/candidate-discovery.yml) | First day of each month at 07:19 | Manifest findings and unverified viewing/programme page leads |
-| [Legislature Inventory Review](../.github/workflows/legislature-inventory-review.yml) | Fifth day of each month at 08:23 | Proposed inventory changes, evidence gaps and a retained comparison baseline |
+| [Legislature Inventory Review](../.github/workflows/legislature-inventory-review.yml) | Fifth day of each month at 08:23 | Proposed inventory changes, Parline broadcast leads, evidence gaps and a retained comparison baseline |
 | [Deploy GitHub Pages](../.github/workflows/pages.yml) | Relevant `main` pushes and every twelve hours at minute 17 | Static site, current schedules, playlists and partial XMLTV guide |
 
 These are requested schedules, not delivery guarantees. GitHub can delay or drop

@@ -229,6 +229,12 @@ supported locale; key completeness does not establish linguistic quality.
 
 ## Research And Advocacy
 
+- [ ] In January 2027, approach [IPU Parline](https://data.ipu.org/contact/)
+  about working together on official viewing links and broadcast metadata.
+  Refresh the [chamber comparison](reports/discovery/2026-12-27-parline-webcasts.md)
+  against #51 and prepare a short introduction for review. Ask how Parline
+  handles shared services, archives and corrections from external projects.
+
 - [ ] Prepare a project introduction and a readable audit summary with dates,
   methods, limitations and evidence links; refresh counts before publication.
 - [ ] Develop a coordinated clarification/advocacy package for relevant parliamentary,
