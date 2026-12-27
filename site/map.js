@@ -18,6 +18,7 @@ const lienchiangGeometryUrl = mapAssetUrl("lienchiang-odbl.geojson");
 
 
 const fallbackCountryNames = {
+  MT: "Malta",
   HU: "Hungary",
   UY: "Uruguay",
   BG: "Bulgaria",

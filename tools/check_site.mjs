@@ -1490,7 +1490,8 @@ try {
     "true",
   );
   assert.match(await mapPage.locator("#map-detail").innerText(), /European Union.*27.*Member States/si);
-  assert.equal(await mapPage.locator(".map-country.is-member").count(), 26);
+  assert.equal(await mapPage.locator(".map-country.is-member").count(), 27);
+  assert.equal(await mapPage.getByRole("button", { name: "Malta, Member State", exact: true }).count(), 1);
   await mapPage.getByRole("button", { name: "Germany, Member State", exact: true }).click();
   const germanRegionalNames = new Set(documentedSubnationalGeometry.features
     .filter((feature) => feature.properties.parent_code === "DE")

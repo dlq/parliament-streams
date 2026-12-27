@@ -6,6 +6,15 @@ import { geoArea, geoContains } from "d3";
 const features = JSON.parse(await readFile(new URL("../site/assets/maps/documented-admin1.geojson", import.meta.url), "utf8")).features;
 const regions = new Map(features.map((feature) => [feature.properties.name, feature]));
 
+test("the national overview includes both Malta and Gozo", async () => {
+  const overview = JSON.parse(await readFile(new URL("../site/assets/maps/countries-110m.geojson", import.meta.url), "utf8"));
+  const malta = overview.features.find((feature) => feature.properties.iso_a2 === "MT");
+  assert(malta);
+  assert(geoContains(malta, [14.514, 35.898]), "Valletta");
+  assert(geoContains(malta, [14.24, 36.04]), "Victoria, Gozo");
+  assert(!geoContains(malta, [14, 36]), "open sea west of Gozo");
+});
+
 test("detailed country context preserves navigation identity and spherical polygon interiors", async () => {
   const index = JSON.parse(await readFile(new URL("../site/assets/maps/country-detail-index.json", import.meta.url), "utf8"));
   const parents = new Set(features.map((feature) => feature.properties.parent_code));

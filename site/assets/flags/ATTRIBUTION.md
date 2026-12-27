@@ -282,7 +282,7 @@ artwork are verified. Details and primary sources are in the flag review.
   successor flag was not verified, and the predecessor flags represent the
   former jurisdictions.
 
-The flags of Bulgaria, Cyprus, Hungary, Latvia, Singapore, South Africa, Trinidad and Tobago and Uruguay
-(`bg.svg`, `cy.svg`, `hu.svg`, `lv.svg`, `sg.svg`, `za.svg`, `tt.svg`, `uy.svg`) are unchanged 4:3 assets from
+The flags of Bulgaria, Cyprus, Hungary, Latvia, Malta, Singapore, South Africa, Trinidad and Tobago and Uruguay
+(`bg.svg`, `cy.svg`, `hu.svg`, `lv.svg`, `mt.svg`, `sg.svg`, `za.svg`, `tt.svg`, `uy.svg`) are unchanged 4:3 assets from
 [flag-icons v7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2/flags/4x3)
 under the bundled [MIT licence](LICENSE-flag-icons.txt).

@@ -71,9 +71,9 @@
     "default_displayed_records": 948,
     "eligible_records": 940,
     "legal_holds_excluded_from_service_queue": 8,
-    "eligible_records_with_exact_catalogue_matches": 257,
-    "eligible_records_without_exact_catalogue_matches": 683,
-    "distinct_catalogue_ids_linked": 270,
+    "eligible_records_with_exact_catalogue_matches": 258,
+    "eligible_records_without_exact_catalogue_matches": 682,
+    "distinct_catalogue_ids_linked": 271,
     "historical_service_cohort": 652,
     "outside_historical_service_cohort": 288,
     "records_with_new_source_followups": 308,
@@ -83,14 +83,14 @@
       "partial_source_followup": 308
     },
     "all_dimensions_validated": 0,
-    "catalogue_sources": 284,
+    "catalogue_sources": 285,
     "catalogue_sources_with_implemented_schedule_parser": 42,
     "catalogue_aggregate_permission_statuses": {
       "embed_only": 4,
       "explicit_reuse_with_conditions": 47,
       "no_third_party_reuse": 20,
       "noncommercial_pending_review": 11,
-      "personal_use_pending_review": 202
+      "personal_use_pending_review": 203
     },
     "aggregate_permission_status_is_not_per_use_clearance": true
   },
@@ -8290,7 +8290,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "malta-parliament-tv"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {

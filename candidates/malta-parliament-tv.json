@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "Parlament ta’ Malta links to parlament.mt. On 27 December 2026 at 20:01 Malta time, Parliament TV showed Speaker Carmelo Abela and the Ripetizzjoni label during the scheduled repeat of Sitting 55. Between programmes the channel can display a schedule.",
+    "Use the channel live page because individual broadcast IDs can change. The schedule is a planned source only."
+  ],
+  "channel": {
+    "id": "malta-parliament-tv",
+    "name": "Malta Parliament TV",
+    "jurisdiction_level": "national",
+    "country_or_region": "Malta",
+    "legislature": "House of Representatives",
+    "external_ids": {
+      "wikidata_qid": "Q1817866",
+      "ipu_country_code": "MT",
+      "ipu_parliament_code": "MT",
+      "ipu_chamber_code": "MT-LC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1817866",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and parliamentary website checked in Wikidata revision 2563775578."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/MT/MT-LC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline identifies the House of Representatives. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Maltese",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/channel/UCPel8U2B_8RjhBnQyQVWC4w/live",
+    "provenance_note": "Parlament ta’ Malta links to parlament.mt. On 27 December 2026 at 20:01 Malta time, Parliament TV showed Speaker Carmelo Abela and the Ripetizzjoni label during the scheduled repeat of Sitting 55. Between programmes the channel can display a schedule.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://parlament.mt/en/reference-material/media?date=&tab=parliament-on-tv",
+        "method": "GET",
+        "kind": "tv_schedule_page"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "Public channel carrying parliamentary proceedings and repeats. No independent audiovisual reuse grant verified.",
+      "evidence": [
+        "https://parlament.mt/en/reference-material/media?date=&tab=parliament-on-tv",
+        "https://www.youtube.com/channel/UCPel8U2B_8RjhBnQyQVWC4w/live"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T19:01:47.471+00:00",
+        "report_path": "reports/health/2026-12-27-malta-parliament-tv-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "Parlament ta’ Malta links to parlament.mt. On 27 December 2026 at 20:01 Malta time, Parliament TV showed Speaker Carmelo Abela and the Ripetizzjoni label during the scheduled repeat of Sitting 55. Between programmes the channel can display a schedule."
+      }
+    ]
+  }
+}

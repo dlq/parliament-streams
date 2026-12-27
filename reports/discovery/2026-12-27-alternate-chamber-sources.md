@@ -1,10 +1,10 @@
 # Alternative chamber viewing sources — 27 December 2026
 
 The [hosted review](https://github.com/dlq/parliament-streams/actions/runs/52143904434)
-had 12 unmatched webcast claims among 102 active chambers. Replaying the same
-Parline data with the revised catalogue leaves Malta unmatched and preserves
-the six [reverse flags](2026-12-27-webcast-followup.md). The 13 new links
-cover 11 chambers. Slovenia has three distinct programme indexes.
+had 12 unmatched webcast claims among 102 active chambers. The [next hosted review](https://github.com/dlq/parliament-streams/actions/runs/52153395882)
+confirmed 13 links across 11 chambers, including three Slovenian programme
+indexes. After the Malta follow-up, a local replay matches all 12 chambers
+and preserves the six [reverse flags](2026-12-27-webcast-followup.md).
 
 ## Evidence for publication
 
@@ -31,16 +31,22 @@ unavailable in other regions.
 | UY-LC01 | [Representatives](https://www.wikidata.org/wiki/Q320303) matches [@diputados_uy](https://www.youtube.com/channel/UCUxioxgZ7obrP3wVJApAK1w/streams). The 15 December extraordinary sitting played. |
 | UY-UC01 | [Senate](https://www.wikidata.org/wiki/Q1149788) matches [@SenadoUY](https://www.youtube.com/channel/UCyM7oro5NhR5oPyMEFB_rUA/streams). A separate Senate sitting on 15 December played. Joint events were excluded from both chamber checks. |
 
-## Malta — MT-LC01
+## Malta — MT-LC01 — verified on follow-up
 
 [Parlament ta’ Malta](https://www.youtube.com/channel/UCPel8U2B_8RjhBnQyQVWC4w/streams)
 links back to parlament.mt. [Parliament TV](https://www.youtube.com/watch?v=ivkiCyAb6AI)
 advanced with a branded programme slate listing sitting 56 and committee
 repeats. The [earlier stream](https://www.youtube.com/watch?v=otOACC3WxvU)
-was unavailable. Seeking did not establish a parliamentary recording. Check
-the [official television schedule](https://parlament.mt/en/reference-material/media?date=&tab=parliament-on-tv)
-in Malta local time and sample the current channel during a listed sitting
-or repeat. Verify the chamber, date and actual debate before promotion.
+was unavailable. Seeking did not establish a parliamentary recording.
+
+At 20:01 CET on 27 December, two muted checks of the [channel’s live page](https://www.youtube.com/channel/UCPel8U2B_8RjhBnQyQVWC4w/live)
+showed Speaker Carmelo Abela presiding with the Parliament of Malta logo
+and the Maltese repeat label. The [official television schedule](https://parlament.mt/en/reference-material/media?date=&tab=parliament-on-tv)
+listed a 20:00 repeat of [Sitting 55 from 10 December](https://parlament.mt/en/parliamentary-business/legislature-15/plenary-session/ps-055-10122026-0300-pm).
+The [playback evidence](../health/2026-12-27-malta-parliament-tv-deep-browser.json)
+supports a viewing link for the House of Representatives. Use the permanent
+channel ID because individual transmissions can expire. The TV schedule is
+listed for future collection.
 
 ## Scope
 

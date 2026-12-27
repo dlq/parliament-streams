@@ -430,7 +430,8 @@ Detailed context is fetched only at regional zoom; the initial overview is
 unchanged. The Indonesian context costs about 0.84 MB gzip versus 0.08 MB before,
 reflecting the additional source islands and coastline detail.
 
-Singapore supplements the world overview because the 1:110m source omits it.
-The SGP polygon is from the same public-domain 1:10m Admin 0 Countries
-v5.1.1 file and checksum recorded in `country-detail-index.json`. It retains
-the original coordinates with the exterior ring oriented for D3.
+Singapore and Malta supplement the world overview because the 1:110m source
+omits them. The SGP polygon and MLT multipolygon (Malta and Gozo) come from
+the public-domain 1:10m Admin 0 Countries v5.1.1 file whose checksum is
+recorded in `country-detail-index.json`. They retain the original coordinates
+with exterior rings oriented for D3.

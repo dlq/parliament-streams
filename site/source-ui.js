@@ -3,6 +3,7 @@
 const jurisdictionFlagAssets = window.ParliamentStreamsFlags;
 
 const jurisdictionCodes = {
+  "Malta": "MT",
   "Hungary": "HU",
   "Uruguay": "UY",
   "Bulgaria": "BG",

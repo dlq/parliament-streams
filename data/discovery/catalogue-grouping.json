@@ -144,6 +144,7 @@
     "national--lv-lc01": "lv",
     "national--md-lc01": "md",
     "national--mk-lc01": "mk",
+    "national--mt-lc01": "mt",
     "national--mu-lc01": "mu",
     "national--my-lc01": "my",
     "national--my-uc01": "my",
@@ -1114,6 +1115,11 @@
       "label": "Montserrat",
       "parent_id": "gb",
       "region_code": "MS"
+    },
+    "mt": {
+      "kind": "national",
+      "label": "Malta",
+      "region_code": "MT"
     },
     "mu": {
       "kind": "national",

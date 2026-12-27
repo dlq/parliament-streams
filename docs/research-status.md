@@ -14,10 +14,12 @@ plenary coverage. That pass left 12 unmatched chambers and
 six reverse flags. Of 32 newly inaccessible URLs, 27 worked on local recheck.
 
 The [alternate source review](../reports/discovery/2026-12-27-alternate-chamber-sources.md)
-then added 13 viewing links for 11 of those 12 chambers. Malta remains open.
-A local replay leaves the same six reverse flags. The catalogue has 284 sources,
-including 243 official viewing links. There are 257 eligible identities with
-a documented match across 270 distinct catalogue IDs. No new IPTV or XMLTV
+then added 13 viewing links for 11 of those 12 chambers.
+A [scheduled repeat on Malta Parliament TV](../reports/health/2026-12-27-malta-parliament-tv-deep-browser.json)
+confirmed the last chamber. A local replay now has no unmatched Parline
+webcast claims and the same six reverse flags. The catalogue has 285 sources,
+including 244 official viewing links. There are 258 eligible identities with
+a documented match across 271 distinct catalogue IDs. No new IPTV or XMLTV
 admissions.
 
 ## US Senate hearing schedules — 26 December 2026

@@ -1,6 +1,7 @@
 // Shared jurisdiction flags for catalogue and schedule.
 // Provenance: assets/flags/ATTRIBUTION.md; uncertain flags remain neutral.
 window.ParliamentStreamsFlags = Object.freeze({
+  "Malta": "assets/flags/mt.svg",
   "Hungary": "assets/flags/hu.svg",
   "Uruguay": "assets/flags/uy.svg",
   "Bulgaria": "assets/flags/bg.svg",

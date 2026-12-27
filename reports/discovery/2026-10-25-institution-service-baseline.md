@@ -9,12 +9,12 @@ and distinct organs; counts are not interchangeable with jurisdictions or stream
 | Measure | Records | Interpretation |
 | --- | ---: | --- |
 | Eligible identities | 940 | Authority-cleared service queue |
-| Exact catalogue matches | 257 | 270 distinct catalogue IDs; no automatic parent/chamber inheritance |
-| Without exact documented match | 683 | Crosswalk or service-evidence gap, not proof of no broadcast |
+| Exact catalogue matches | 258 | 271 distinct catalogue IDs; no automatic parent/chamber inheritance |
+| Without exact documented match | 682 | Crosswalk or service-evidence gap, not proof of no broadcast |
 | Renewed partial source follow-ups | 308 | Specific recorded findings and unresolved questions |
 | Earlier service checks only | 632 | Dated evidence, not a fresh replay in this batch |
 | Expanded identities with no individual disposition | 0 | Evidence coverage, not universal validation |
-| Catalogue sources | 284 | Usable viewing routes; nine unready feed records retained in candidates |
+| Catalogue sources | 285 | Usable viewing routes; nine unready feed records retained in candidates |
 | Sources with implemented guide parsers | 42 | Parser coverage is separate from current programmes and IPTV admission |
 
 The derived counts follow the current catalogue (updated 27 December after the
