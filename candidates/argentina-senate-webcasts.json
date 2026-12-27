@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-parline-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "argentina-senate-webcasts",
+    "name": "Argentina Senate Webcasts",
+    "jurisdiction_level": "national",
+    "country_or_region": "Argentina",
+    "legislature": "Senado de la Nación Argentina",
+    "external_ids": {
+      "wikidata_qid": "Q2118303",
+      "ipu_country_code": "AR",
+      "ipu_parliament_code": "AR",
+      "ipu_chamber_code": "AR-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2118303",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2555387724."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/AR/AR-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for AR-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Spanish",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/senadotvargentina/streams",
+    "provenance_note": "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/senadotvargentina/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.senado.gob.ar/"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T03:39:04.455222+00:00",
+        "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events."
+      }
+    ]
+  }
+}

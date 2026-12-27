@@ -1,0 +1,348 @@
+{
+  "reviewed_on": "2026-12-27",
+  "scope": "37 Parline webcast leads. Shared links identify chamber coverage only. No change to guide mappings or reuse rights.",
+  "playback_report": "reports/health/2026-12-27-parline-deep-browser.json",
+  "records": [
+    {
+      "id": "national--ar-uc01",
+      "code": "AR-UC01",
+      "decision": "publish_link",
+      "catalogue_id": "argentina-senate-webcasts",
+      "basis": "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events.",
+      "urls": [
+        "https://www.senado.gob.ar/",
+        "https://www.youtube.com/senadotvargentina/streams"
+      ]
+    },
+    {
+      "id": "national--au-lc01",
+      "code": "AU-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "australia-parliament-youtube",
+      "basis": "The Australian Parliament channel explicitly covers the House, Senate and committees.",
+      "urls": [
+        "https://www.youtube.com/@AUSParliamentLive/live"
+      ]
+    },
+    {
+      "id": "national--au-uc01",
+      "code": "AU-UC01",
+      "decision": "link_existing",
+      "catalogue_id": "australia-parliament-youtube",
+      "basis": "The Australian Parliament channel explicitly covers the House, Senate and committees.",
+      "urls": [
+        "https://www.youtube.com/@AUSParliamentLive/live"
+      ]
+    },
+    {
+      "id": "national--at-lc01",
+      "code": "AT-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "austria-parliament-mediathek",
+      "basis": "The Mediathek lists the 999th Bundesrat sitting and the 112th Nationalrat sitting in December 2026.",
+      "urls": [
+        "https://www.parlament.gv.at/aktuelles/mediathek"
+      ]
+    },
+    {
+      "id": "national--at-uc01",
+      "code": "AT-UC01",
+      "decision": "link_existing",
+      "catalogue_id": "austria-parliament-mediathek",
+      "basis": "The Mediathek lists the 999th Bundesrat sitting and the 112th Nationalrat sitting in December 2026.",
+      "urls": [
+        "https://www.parlament.gv.at/aktuelles/mediathek"
+      ]
+    },
+    {
+      "id": "national--be-uc01",
+      "code": "BE-UC01",
+      "decision": "hold",
+      "reason": "Senate video index returned HTTP 403.",
+      "url": "https://www.senate.be/www/?LANG=nl&MIval=%2FVideo%2FVideoIndex"
+    },
+    {
+      "id": "national--bg-lc01",
+      "code": "BG-LC01",
+      "decision": "hold",
+      "reason": "Rendered live and archive controls. No playable sitting confirmed from the year selector.",
+      "url": "https://www.parliament.bg/tv/video"
+    },
+    {
+      "id": "national--cl-uc01",
+      "code": "CL-UC01",
+      "decision": "hold",
+      "reason": "Senate communications page presented a challenge.",
+      "url": "https://www.senado.cl/comunicaciones"
+    },
+    {
+      "id": "national--cy-lc01",
+      "code": "CY-LC01",
+      "decision": "publish_link",
+      "catalogue_id": "cyprus-house-webcasts",
+      "basis": "The House links to HoR Cyprus and embedded the 16 December 2026 budget plenary on its live page. The channel lists recurring plenaries. Chromium encountered a challenge on the House site.",
+      "urls": [
+        "https://www.parliament.cy/el/live-streaming",
+        "https://www.youtube.com/channel/UC16VW_MkPM-9zu_E3wYweOw/streams"
+      ]
+    },
+    {
+      "id": "national--do-uc01",
+      "code": "DO-UC01",
+      "decision": "hold",
+      "reason": "Senate homepage includes video embeds. Full sitting still unverified.",
+      "url": "https://www.senadord.gob.do/"
+    },
+    {
+      "id": "national--fr-uc01",
+      "code": "FR-UC01",
+      "decision": "hold",
+      "reason": "Direct Sénat is accessible. Retain the existing prior-link notification hold in candidates/france-senate.json.",
+      "url": "https://videos.senat.fr/index"
+    },
+    {
+      "id": "national--de-uc01",
+      "code": "DE-UC01",
+      "decision": "publish_link",
+      "catalogue_id": "germany-bundesrat-webcasts",
+      "basis": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark.",
+      "urls": [
+        "https://www.bundesrat.de/DE/service/mediathek/mediathek-node.html",
+        "https://www.youtube.com/BundesratDeutschland/streams"
+      ]
+    },
+    {
+      "id": "national--hu-lc01",
+      "code": "HU-LC01",
+      "decision": "hold",
+      "reason": "CAPTCHA returned.",
+      "url": "https://www.parlament.hu/elo-kozvetitesek"
+    },
+    {
+      "id": "national--in-lc01",
+      "code": "IN-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "india-sansad-tv-1",
+      "basis": "India’s Ministry of Information and Broadcasting assigns Sansad TV 1 to Lok Sabha. The broadcaster homepage timed out. This identifies the service without certifying the feed.",
+      "urls": [
+        "https://mib.gov.in/sites/default/files/2025-01/advisory-for-carriage-of-mandatory-channels_1.pdf#page=2"
+      ]
+    },
+    {
+      "id": "national--in-uc01",
+      "code": "IN-UC01",
+      "decision": "link_existing",
+      "catalogue_id": "india-sansad-tv-2",
+      "basis": "India’s Ministry of Information and Broadcasting assigns Sansad TV 2 to Rajya Sabha. The broadcaster homepage timed out. This identifies the service without certifying the feed.",
+      "urls": [
+        "https://mib.gov.in/sites/default/files/2025-01/advisory-for-carriage-of-mandatory-channels_1.pdf#page=2"
+      ]
+    },
+    {
+      "id": "national--ie-lc01",
+      "code": "IE-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "ireland-oireachtas-tv",
+      "basis": "Oireachtas TV links to dedicated Dáil and Seanad pages with dated sitting lists. This maps the shared service only. Both sampled HEAnet archive players returned HTTP 403. The linear guide remains unchanged.",
+      "urls": [
+        "https://www.oireachtas.ie/en/oireachtas-tv/oireachtas-tv-channel/",
+        "https://www.oireachtas.ie/en/oireachtas-tv/dail-eireann-live/"
+      ]
+    },
+    {
+      "id": "national--ie-uc01",
+      "code": "IE-UC01",
+      "decision": "link_existing",
+      "catalogue_id": "ireland-oireachtas-tv",
+      "basis": "Oireachtas TV links to dedicated Dáil and Seanad pages with dated sitting lists. This maps the shared service only. Both sampled HEAnet archive players returned HTTP 403. The linear guide remains unchanged.",
+      "urls": [
+        "https://www.oireachtas.ie/en/oireachtas-tv/oireachtas-tv-channel/",
+        "https://www.oireachtas.ie/en/oireachtas-tv/seanad-eireann-live/"
+      ]
+    },
+    {
+      "id": "national--lv-lc01",
+      "code": "LV-LC01",
+      "decision": "publish_link",
+      "catalogue_id": "latvia-saeima-webcasts",
+      "basis": "The Saeima welcome page links to @Jekaba11. The chamber proceedings of 10 December 2026 played with the agenda displayed. The earlier archive route now redirects.",
+      "urls": [
+        "https://www.saeima.lv/lv/welcome-to-the-saeima-the-heart-of-latvias-democracy/",
+        "https://www.youtube.com/@Jekaba11/streams"
+      ]
+    },
+    {
+      "id": "national--my-lc01",
+      "code": "MY-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "malaysia-parliament-webcasts",
+      "basis": "The parliamentary channel lists Persidangan Dewan Rakyat and Persidangan Dewan Negara proceedings.",
+      "urls": [
+        "https://www.youtube.com/channel/UCu2I5HXcZudP59E5Ld10K_g/streams"
+      ]
+    },
+    {
+      "id": "national--my-uc01",
+      "code": "MY-UC01",
+      "decision": "link_existing",
+      "catalogue_id": "malaysia-parliament-webcasts",
+      "basis": "The parliamentary channel lists Persidangan Dewan Rakyat and Persidangan Dewan Negara proceedings.",
+      "urls": [
+        "https://www.youtube.com/channel/UCu2I5HXcZudP59E5Ld10K_g/streams"
+      ]
+    },
+    {
+      "id": "national--mt-lc01",
+      "code": "MT-LC01",
+      "decision": "hold",
+      "reason": "Parliament site presented a challenge.",
+      "url": "https://parlament.mt/en/home/"
+    },
+    {
+      "id": "national--nl-uc01",
+      "code": "NL-UC01",
+      "decision": "hold",
+      "reason": "The official YouTube playlist contains selected older items. Its full archive link at https://www.eerstekamer.nl/debat_gemist_2 and schedule returned blocked pages in Chromium.",
+      "url": "https://www.eerstekamer.nl/planning_livestreams"
+    },
+    {
+      "id": "national--pl-lc01",
+      "code": "PL-LC01",
+      "decision": "publish_link",
+      "catalogue_id": "poland-sejm-webcasts",
+      "basis": "The Sejm homepage links to Sejm RP. The second day of sitting 72 on 18 December 2026 played on the channel. The iTV page returned HTTP 403 in Chromium. This record covers the Sejm alone.",
+      "urls": [
+        "https://www.sejm.gov.pl/",
+        "https://www.youtube.com/channel/UCN5seY_Oy_GiJRhF06GfRlw/streams"
+      ]
+    },
+    {
+      "id": "national--pl-uc01",
+      "code": "PL-UC01",
+      "decision": "hold",
+      "reason": "Senate transmissions page presented a challenge. The Sejm channel covers the lower house only.",
+      "url": "https://www.senat.gov.pl/transmisje"
+    },
+    {
+      "id": "national--sg-lc01",
+      "code": "SG-LC01",
+      "decision": "publish_link",
+      "catalogue_id": "singapore-parliament-webcasts",
+      "basis": "The Ministry of Digital Development and Information (MDDI Singapore) directs viewers to its channel. Look for Parliament Sitting among other ministry broadcasts. The 4 November 2026 sitting played at 90 minutes. The ministry page returned HTTP 403 in Chromium.",
+      "urls": [
+        "https://www.mddi.gov.sg/resources/parliament-livestream/",
+        "https://www.youtube.com/@SingaporeMDDI/streams"
+      ]
+    },
+    {
+      "id": "national--si-lc01",
+      "code": "SI-LC01",
+      "decision": "hold",
+      "reason": "National Assembly site timed out.",
+      "url": "https://www.dz-rs.si/"
+    },
+    {
+      "id": "national--za-lc01",
+      "code": "ZA-LC01",
+      "decision": "publish_link",
+      "catalogue_id": "south-africa-parliament-webcasts",
+      "basis": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium.",
+      "urls": [
+        "https://www.parliament.gov.za/parliament-tv",
+        "https://www.youtube.com/ParliamentofRSA/streams"
+      ]
+    },
+    {
+      "id": "national--za-uc01",
+      "code": "ZA-UC01",
+      "decision": "publish_link",
+      "catalogue_id": "south-africa-parliament-webcasts",
+      "basis": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium.",
+      "urls": [
+        "https://www.parliament.gov.za/parliament-tv",
+        "https://www.youtube.com/ParliamentofRSA/streams"
+      ]
+    },
+    {
+      "id": "national--es-uc01",
+      "code": "ES-UC01",
+      "decision": "hold",
+      "reason": "Senate live page denied access.",
+      "url": "https://www.senado.es/web/actividadparlamentaria/actualidad/senadoendirecto/index.html?lang=es_ES"
+    },
+    {
+      "id": "national--ch-uc01",
+      "code": "CH-UC01",
+      "decision": "hold",
+      "reason": "Council of States URL returned HTTP 403.",
+      "url": "https://www.parlament.ch/en/sr/livestream"
+    },
+    {
+      "id": "national--th-lc01",
+      "code": "TH-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "thailand-parliament-tv",
+      "basis": "TPChannel identifies live broadcasts of House of Representatives meetings in its programme listings. The channel also carries other programming.",
+      "urls": [
+        "https://www.tpchannel.org/program/7321",
+        "https://www.tpchannel.org/program/7355"
+      ]
+    },
+    {
+      "id": "national--tt-lc01",
+      "code": "TT-LC01",
+      "decision": "publish_link",
+      "catalogue_id": "trinidad-tobago-parlview",
+      "basis": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill.",
+      "urls": [
+        "https://www.ttparliament.org/parliament-channel/",
+        "https://www.youtube.com/parlview/streams"
+      ]
+    },
+    {
+      "id": "national--tt-uc01",
+      "code": "TT-UC01",
+      "decision": "publish_link",
+      "catalogue_id": "trinidad-tobago-parlview",
+      "basis": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill.",
+      "urls": [
+        "https://www.ttparliament.org/parliament-channel/",
+        "https://www.youtube.com/parlview/streams"
+      ]
+    },
+    {
+      "id": "national--gb-lc01",
+      "code": "GB-LC01",
+      "decision": "link_existing",
+      "catalogue_id": "uk-parliament-youtube",
+      "basis": "The UK Parliament channel describes coverage of the House of Commons and House of Lords. Coverage includes selected events and clips.",
+      "urls": [
+        "https://www.youtube.com/channel/UCMasyWuE1P2AaEKw_FkGq9g/live"
+      ]
+    },
+    {
+      "id": "national--gb-uc01",
+      "code": "GB-UC01",
+      "decision": "link_existing",
+      "catalogue_id": "uk-parliament-youtube",
+      "basis": "The UK Parliament channel describes coverage of the House of Commons and House of Lords. Coverage includes selected events and clips.",
+      "urls": [
+        "https://www.youtube.com/channel/UCMasyWuE1P2AaEKw_FkGq9g/live"
+      ]
+    },
+    {
+      "id": "national--uy-lc01",
+      "code": "UY-LC01",
+      "decision": "hold",
+      "reason": "Parliament site blocked the request. Verify a House viewing route.",
+      "url": "https://www.parlamento.gub.uy/"
+    },
+    {
+      "id": "national--uy-uc01",
+      "code": "UY-UC01",
+      "decision": "hold",
+      "reason": "Parliament site blocked the request. Verify a Senate viewing route.",
+      "url": "https://www.parlamento.gub.uy/"
+    }
+  ]
+}

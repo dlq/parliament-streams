@@ -1,7 +1,7 @@
 {
   "schema_version": 9,
   "generated_from": "curated research and live endpoint validation",
-  "generated_on": "2026-10-26",
+  "generated_on": "2026-12-27",
   "description": "Public parliamentary stream and source catalogue maintained through research notes, official pages, and live endpoint validation.",
   "channels": [
     {
@@ -19135,6 +19135,582 @@
         "recommendation": "Link to the official viewing page. The Assembly's terms retain attribution, non-commercial use, integrity and no-endorsement conditions; this entry does not enable native playback or grant rights beyond those terms."
       },
       "playback_policy": "link_out"
+    },
+    {
+      "id": "cyprus-house-webcasts",
+      "name": "Cyprus House of Representatives Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Cyprus",
+      "legislature": "House of Representatives",
+      "external_ids": {
+        "wikidata_qid": "Q1112381",
+        "ipu_country_code": "CY",
+        "ipu_parliament_code": "CY",
+        "ipu_chamber_code": "CY-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1112381",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2551877612."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/CY/CY-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for CY-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Greek",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UC16VW_MkPM-9zu_E3wYweOw/streams",
+      "provenance_note": "The House links to HoR Cyprus and embedded the 16 December 2026 budget plenary on its live page. The channel lists recurring plenaries. Chromium encountered a challenge on the House site.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UC16VW_MkPM-9zu_E3wYweOw/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.parliament.cy/el/live-streaming"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The House links to HoR Cyprus and embedded the 16 December 2026 budget plenary on its live page. The channel lists recurring plenaries. Chromium encountered a challenge on the House site."
+        }
+      ]
+    },
+    {
+      "id": "poland-sejm-webcasts",
+      "name": "Poland Sejm Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Poland",
+      "legislature": "Sejm",
+      "external_ids": {
+        "wikidata_qid": "Q98964",
+        "ipu_country_code": "PL",
+        "ipu_parliament_code": "PL",
+        "ipu_chamber_code": "PL-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q98964",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2552270261."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/PL/PL-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for PL-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Polish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UCN5seY_Oy_GiJRhF06GfRlw/streams",
+      "provenance_note": "The Sejm homepage links to Sejm RP. The second day of sitting 72 on 18 December 2026 played on the channel. The iTV page returned HTTP 403 in Chromium. This record covers the Sejm alone.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UCN5seY_Oy_GiJRhF06GfRlw/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.sejm.gov.pl/"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Sejm homepage links to Sejm RP. The second day of sitting 72 on 18 December 2026 played on the channel. The iTV page returned HTTP 403 in Chromium. This record covers the Sejm alone."
+        }
+      ]
+    },
+    {
+      "id": "singapore-parliament-webcasts",
+      "name": "Singapore Parliament Webcasts (MDDI)",
+      "jurisdiction_level": "national",
+      "country_or_region": "Singapore",
+      "legislature": "Parliament of Singapore",
+      "external_ids": {
+        "wikidata_qid": "Q1517231",
+        "ipu_country_code": "SG",
+        "ipu_parliament_code": "SG",
+        "ipu_chamber_code": "SG-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1517231",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2588763442."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/SG/SG-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for SG-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "English / Mandarin / Malay / Tamil",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/@SingaporeMDDI/streams",
+      "provenance_note": "The Ministry of Digital Development and Information (MDDI Singapore) directs viewers to its channel. Look for Parliament Sitting among other ministry broadcasts. The 4 November 2026 sitting played at 90 minutes. The ministry page returned HTTP 403 in Chromium.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/@SingaporeMDDI/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.mddi.gov.sg/resources/parliament-livestream/"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Ministry of Digital Development and Information (MDDI Singapore) directs viewers to its channel. Look for Parliament Sitting among other ministry broadcasts. The 4 November 2026 sitting played at 90 minutes. The ministry page returned HTTP 403 in Chromium."
+        }
+      ]
+    },
+    {
+      "id": "argentina-senate-webcasts",
+      "name": "Argentina Senate Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Argentina",
+      "legislature": "Senado de la Nación Argentina",
+      "external_ids": {
+        "wikidata_qid": "Q2118303",
+        "ipu_country_code": "AR",
+        "ipu_parliament_code": "AR",
+        "ipu_chamber_code": "AR-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2118303",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2555387724."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/AR/AR-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for AR-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Spanish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/senadotvargentina/streams",
+      "provenance_note": "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/senadotvargentina/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.senado.gob.ar/"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events."
+        }
+      ]
+    },
+    {
+      "id": "latvia-saeima-webcasts",
+      "name": "Latvia Saeima Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Latvia",
+      "legislature": "Saeima",
+      "external_ids": {
+        "wikidata_qid": "Q822919",
+        "ipu_country_code": "LV",
+        "ipu_parliament_code": "LV",
+        "ipu_chamber_code": "LV-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q822919",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2550151151."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/LV/LV-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for LV-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Latvian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/@Jekaba11/streams",
+      "provenance_note": "The Saeima welcome page links to @Jekaba11. The chamber proceedings of 10 December 2026 played with the agenda displayed. The earlier archive route now redirects.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/@Jekaba11/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.saeima.lv/lv/welcome-to-the-saeima-the-heart-of-latvias-democracy/"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Saeima welcome page links to @Jekaba11. The chamber proceedings of 10 December 2026 played with the agenda displayed. The earlier archive route now redirects."
+        }
+      ]
+    },
+    {
+      "id": "south-africa-parliament-webcasts",
+      "name": "South Africa Parliament Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "South Africa",
+      "legislature": "Parliament of South Africa",
+      "external_ids": {
+        "wikidata_qid": "Q2185780",
+        "ipu_country_code": "ZA",
+        "ipu_parliament_code": "ZA",
+        "ipu_chamber_code": null
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2185780",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2576860379."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/ZA/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for ZA-LC01, ZA-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Multilingual",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/ParliamentofRSA/streams",
+      "provenance_note": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/ParliamentofRSA/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.parliament.gov.za/parliament-tv"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium."
+        }
+      ]
+    },
+    {
+      "id": "trinidad-tobago-parlview",
+      "name": "Trinidad and Tobago ParlView",
+      "jurisdiction_level": "national",
+      "country_or_region": "Trinidad and Tobago",
+      "legislature": "Parliament of Trinidad and Tobago",
+      "external_ids": {
+        "wikidata_qid": "Q7138943",
+        "ipu_country_code": "TT",
+        "ipu_parliament_code": "TT",
+        "ipu_chamber_code": null
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q7138943",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2585460644."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/TT/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for TT-LC01, TT-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "English",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/parlview/streams",
+      "provenance_note": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/parlview/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.ttparliament.org/parliament-channel/"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:39:04.455222+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill."
+        }
+      ]
+    },
+    {
+      "id": "germany-bundesrat-webcasts",
+      "name": "Germany Bundesrat Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Germany",
+      "legislature": "Bundesrat",
+      "external_ids": {
+        "wikidata_qid": "Q146138",
+        "ipu_country_code": "DE",
+        "ipu_parliament_code": "DE",
+        "ipu_chamber_code": "DE-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q146138",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2588758155."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/DE/DE-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for DE-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "German",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/BundesratDeutschland/streams",
+      "provenance_note": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/BundesratDeutschland/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.bundesrat.de/DE/service/mediathek/mediathek-node.html"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T03:43:31.716158+00:00",
+          "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark."
+        }
+      ]
     }
   ]
 }

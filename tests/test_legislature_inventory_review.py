@@ -230,6 +230,16 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
         self.assertEqual(report["counts"]["review"], 0)
         self.assertIn("CA-LC01", render_markdown(report, 30))
         self.assertIn("CA-UC01", render_markdown(report, 30))
+        inventory = inventory_fixture()
+        inventory["records"][0]["catalogue_crosswalk"] = {
+            "catalogue_ids": ["both", "missing", "upper", "province"]
+        }
+        mapped, _ = report_for(source, response, snapshot, inventory=inventory, catalogue=catalogue)
+        lower, upper = mapped["broadcast_review"]["chambers"]
+        self.assertEqual(lower["catalogue_ids"], ["both"])
+        self.assertEqual(lower["flags"], [])
+        self.assertEqual(lower["parliament_wide_candidates"], [])
+        self.assertEqual(upper["catalogue_ids"], ["upper"])
         catalogue["channels"].pop(1)
         second, _ = report_for(source, response, snapshot, catalogue=catalogue)
         self.assertEqual(

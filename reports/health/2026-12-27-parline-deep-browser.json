@@ -1,0 +1,232 @@
+{
+  "checked_at": "2026-12-27T03:43:31.716158+00:00",
+  "scope": "Muted Chromium checks of public recordings. Playback advanced and decoded frames were visually inspected beyond title cards. Fresh opens at a timestamp succeeded where in-player seeks sometimes stalled. No assurance of uninterrupted live coverage, language tracks or reuse permission.",
+  "results": [
+    {
+      "id": "cyprus-house-webcasts",
+      "status": "ok",
+      "note": "The House links to HoR Cyprus and embedded the 16 December 2026 budget plenary on its live page. The channel lists recurring plenaries. Chromium encountered a challenge on the House site.",
+      "chambers": [
+        "CY-LC01"
+      ],
+      "official_reference": "https://www.parliament.cy/el/live-streaming",
+      "viewing_page": "https://www.youtube.com/channel/UC16VW_MkPM-9zu_E3wYweOw/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=LXLc4EN--l8",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1804.386722,
+            1812.611518
+          ],
+          "total_frames": [
+            174,
+            421
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "poland-sejm-webcasts",
+      "status": "ok",
+      "note": "The Sejm homepage links to Sejm RP. The second day of sitting 72 on 18 December 2026 played on the channel. The iTV page returned HTTP 403 in Chromium. This record covers the Sejm alone.",
+      "chambers": [
+        "PL-LC01"
+      ],
+      "official_reference": "https://www.sejm.gov.pl/",
+      "viewing_page": "https://www.youtube.com/channel/UCN5seY_Oy_GiJRhF06GfRlw/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=BL-9SY33uUI",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.693037,
+            1813.952267
+          ],
+          "total_frames": [
+            358,
+            605
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "singapore-parliament-webcasts",
+      "status": "ok",
+      "note": "The Ministry of Digital Development and Information (MDDI Singapore) directs viewers to its channel. Look for Parliament Sitting among other ministry broadcasts. The 4 November 2026 sitting played at 90 minutes. The ministry page returned HTTP 403 in Chromium.",
+      "chambers": [
+        "SG-LC01"
+      ],
+      "official_reference": "https://www.mddi.gov.sg/resources/parliament-livestream/",
+      "viewing_page": "https://www.youtube.com/@SingaporeMDDI/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=OzG7-p7-ECU",
+          "offset_seconds": 5400,
+          "playback_seconds": [
+            5406.283172,
+            5414.565285
+          ],
+          "total_frames": [
+            194,
+            441
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "argentina-senate-webcasts",
+      "status": "ok",
+      "note": "The Senate links to SenadoTVArgentina. The public session of 17 December 2026 showed a chamber vote. The channel also carries cultural events.",
+      "chambers": [
+        "AR-UC01"
+      ],
+      "official_reference": "https://www.senado.gob.ar/",
+      "viewing_page": "https://www.youtube.com/senadotvargentina/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=7fnW0HxReRE",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1806.329009,
+            1814.614075
+          ],
+          "total_frames": [
+            296,
+            544
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "latvia-saeima-webcasts",
+      "status": "ok",
+      "note": "The Saeima welcome page links to @Jekaba11. The chamber proceedings of 10 December 2026 played with the agenda displayed. The earlier archive route now redirects.",
+      "chambers": [
+        "LV-LC01"
+      ],
+      "official_reference": "https://www.saeima.lv/lv/welcome-to-the-saeima-the-heart-of-latvias-democracy/",
+      "viewing_page": "https://www.youtube.com/@Jekaba11/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=8UkcCgtYprA",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1806.284975,
+            1814.582032
+          ],
+          "total_frames": [
+            194,
+            442
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "south-africa-parliament-webcasts",
+      "status": "ok",
+      "note": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium.",
+      "chambers": [
+        "ZA-LC01",
+        "ZA-UC01"
+      ],
+      "official_reference": "https://www.parliament.gov.za/parliament-tv",
+      "viewing_page": "https://www.youtube.com/ParliamentofRSA/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=MYu9Nz--NWo",
+          "offset_seconds": 5400,
+          "playback_seconds": [
+            5406.113153,
+            5414.395041
+          ],
+          "total_frames": [
+            338,
+            586
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cSkd5JD28FM",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1806.225489,
+            1814.48038
+          ],
+          "total_frames": [
+            206,
+            453
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "trinidad-tobago-parlview",
+      "status": "ok",
+      "note": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill.",
+      "chambers": [
+        "TT-LC01",
+        "TT-UC01"
+      ],
+      "official_reference": "https://www.ttparliament.org/parliament-channel/",
+      "viewing_page": "https://www.youtube.com/parlview/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=nSHXoXYCgCE",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1806.578677,
+            1814.82493
+          ],
+          "total_frames": [
+            352,
+            599
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=MN05Lo5qobs",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1806.61032,
+            1814.896488
+          ],
+          "total_frames": [
+            353,
+            602
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:39:04.455222+00:00"
+    },
+    {
+      "id": "germany-bundesrat-webcasts",
+      "status": "ok",
+      "note": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark.",
+      "chambers": [
+        "DE-UC01"
+      ],
+      "official_reference": "https://www.bundesrat.de/DE/service/mediathek/mediathek-node.html",
+      "viewing_page": "https://www.youtube.com/BundesratDeutschland/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=vJNCDSv3KzQ",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.923884,
+            1814.158747
+          ],
+          "total_frames": [
+            264,
+            510
+          ]
+        }
+      ],
+      "checked_at": "2026-12-27T03:43:31.716158+00:00"
+    }
+  ]
+}

@@ -9,17 +9,16 @@ and distinct organs; counts are not interchangeable with jurisdictions or stream
 | Measure | Records | Interpretation |
 | --- | ---: | --- |
 | Eligible identities | 940 | Authority-cleared service queue |
-| Exact catalogue matches | 221 | 239 distinct catalogue IDs; no automatic parent/chamber inheritance |
-| Without exact documented match | 719 | Crosswalk or service-evidence gap, not proof of no broadcast |
+| Exact catalogue matches | 244 | 255 distinct catalogue IDs; no automatic parent/chamber inheritance |
+| Without exact documented match | 696 | Crosswalk or service-evidence gap, not proof of no broadcast |
 | Renewed partial source follow-ups | 308 | Specific recorded findings and unresolved questions |
 | Earlier service checks only | 632 | Dated evidence, not a fresh replay in this batch |
 | Expanded identities with no individual disposition | 0 | Evidence coverage, not universal validation |
-| Catalogue sources | 261 | Usable viewing routes; nine unready feed records retained in candidates |
-| Sources with implemented guide parsers | 45 | Parser coverage is separate from current programmes and IPTV admission |
+| Catalogue sources | 269 | Usable viewing routes; nine unready feed records retained in candidates |
+| Sources with implemented guide parsers | 42 | Parser coverage is separate from current programmes and IPTV admission |
 
-The derived counts follow the current catalogue (updated 26 October after the
-[catalogue separation](2026-10-26-catalogue-research-separation.md) and
-[Nordic calendar continuation](../epg/2026-10-26-nordic-coverage.md)).
+The derived counts follow the current catalogue (updated 27 December after the
+[Parline chamber review](2026-12-27-chamber-viewing-review.json)).
 Institutional authority and service-review dates remain those of the linked
 evidence; this count refresh is not a new validation of every legislature.
 

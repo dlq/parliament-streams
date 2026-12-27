@@ -359,7 +359,10 @@ The same IPU request collects the dedicated-channel answer
 comparison. The issue summary groups the chamber codes for manual review.
 Only active eligible chambers with exact IPU country and chamber codes
 participate. A national source with a country code alone is a potential
-shared service. A source for the other house does not count as a match.
+shared service. The monthly comparison counts it for a chamber only when
+that record's dated `catalogue_crosswalk` explicitly identifies the source
+and the IPU country matches. This does not assign channel-wide schedules
+to individual chambers. A source for the other house does not count as a match.
 
 Look for webcasts without an exact catalogue match, and check catalogue
 matches where Parline says no dedicated channel or lists only other media.

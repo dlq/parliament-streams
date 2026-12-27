@@ -3,6 +3,11 @@
 const jurisdictionFlagAssets = window.ParliamentStreamsFlags;
 
 const jurisdictionCodes = {
+  "Cyprus": "CY",
+  "Singapore": "SG",
+  "Latvia": "LV",
+  "Trinidad and Tobago": "TT",
+  "South Africa": "ZA",
   Serbia: "RS",
   "United States Virgin Islands": "VI",
   Montenegro: "ME", "Åland": "AX",

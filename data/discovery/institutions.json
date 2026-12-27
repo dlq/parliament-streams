@@ -7109,7 +7109,9 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Senado de la Nación Argentina"
+      ]
     },
     {
       "id": "australia--australian-capital-territory",
@@ -7934,7 +7936,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "australia-parliament-youtube"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--au-lc01",
+        "basis": "The Australian Parliament channel explicitly covers the House, Senate and committees."
+      }
     },
     {
       "id": "national--au-uc01",
@@ -7963,7 +7974,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "australia-parliament-youtube"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--au-uc01",
+        "basis": "The Australian Parliament channel explicitly covers the House, Senate and committees."
+      }
     },
     {
       "id": "austria--karntner-landtag",
@@ -8245,7 +8265,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Nationalrat"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "austria-parliament-mediathek"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--at-lc01",
+        "basis": "The Mediathek lists the 999th Bundesrat sitting and the 112th Nationalrat sitting in December 2026."
+      }
     },
     {
       "id": "national--at-uc01",
@@ -8273,7 +8304,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Bundesrat"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "austria-parliament-mediathek"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--at-uc01",
+        "basis": "The Mediathek lists the 999th Bundesrat sitting and the 112th Nationalrat sitting in December 2026."
+      }
     },
     {
       "id": "belgium--commission-communautaire-commune",
@@ -13674,7 +13716,9 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Βουλή των Αντιπροσώπων"
+      ]
     },
     {
       "id": "czech-republic--jihocesky-kraj",
@@ -20979,7 +21023,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Lok Sabha"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "india-sansad-tv-1"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--in-lc01",
+        "basis": "India’s Ministry of Information and Broadcasting assigns Sansad TV 1 to Lok Sabha. The broadcaster homepage timed out. This identifies the service without certifying the feed."
+      }
     },
     {
       "id": "national--in-uc01",
@@ -21007,7 +21062,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Rajya Sabha"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "india-sansad-tv-2"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--in-uc01",
+        "basis": "India’s Ministry of Information and Broadcasting assigns Sansad TV 2 to Rajya Sabha. The broadcaster homepage timed out. This identifies the service without certifying the feed."
+      }
     },
     {
       "id": "indonesia--aceh",
@@ -22607,7 +22673,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Dáil Éireann"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "ireland-oireachtas-tv"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--ie-lc01",
+        "basis": "Oireachtas TV links to dedicated Dáil and Seanad pages with dated sitting lists. This maps the shared service only. Both sampled HEAnet archive players returned HTTP 403. The linear guide remains unchanged."
+      }
     },
     {
       "id": "national--ie-uc01",
@@ -22635,7 +22712,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Seanad Éireann"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "ireland-oireachtas-tv"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--ie-uc01",
+        "basis": "Oireachtas TV links to dedicated Dáil and Seanad pages with dated sitting lists. This maps the shared service only. Both sampled HEAnet archive players returned HTTP 403. The linear guide remains unchanged."
+      }
     },
     {
       "id": "national--il-lc01",
@@ -25477,7 +25565,9 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Saeima"
+      ]
     },
     {
       "id": "lesotho--berea",
@@ -26605,7 +26695,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Dewan Rakyat"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "malaysia-parliament-webcasts"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--my-lc01",
+        "basis": "The parliamentary channel lists Persidangan Dewan Rakyat and Persidangan Dewan Negara proceedings."
+      }
     },
     {
       "id": "national--my-uc01",
@@ -26634,7 +26735,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "Dewan Negara"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "malaysia-parliament-webcasts"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--my-uc01",
+        "basis": "The parliamentary channel lists Persidangan Dewan Rakyat and Persidangan Dewan Negara proceedings."
+      }
     },
     {
       "id": "malta--eastern",
@@ -35765,7 +35877,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "south-africa-parliament-webcasts"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--za-lc01",
+        "basis": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium."
+      }
     },
     {
       "id": "national--za-uc01",
@@ -35793,7 +35914,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "south-africa-parliament-webcasts"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--za-uc01",
+        "basis": "Parliament TV designates ParliamentofRSA. Both the National Assembly and National Council of Provinces plenaries of 3 December 2026 played. The channel also carries other events. The Parliament TV page was blocked in Chromium."
+      }
     },
     {
       "id": "south-africa--eastern-cape",
@@ -40352,7 +40482,18 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [
+        "สภาผู้แทนราษฎร"
+      ],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "thailand-parliament-tv"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--th-lc01",
+        "basis": "TPChannel identifies live broadcasts of House of Representatives meetings in its programme listings. The channel also carries other programming."
+      }
     },
     {
       "id": "national--th-uc01",
@@ -42821,7 +42962,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "trinidad-tobago-parlview"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--tt-lc01",
+        "basis": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill."
+      }
     },
     {
       "id": "national--tt-uc01",
@@ -42849,7 +42999,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "trinidad-tobago-parlview"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--tt-uc01",
+        "basis": "The Parliament Channel links to ParlView. December 2026 recordings of the 20th House sitting and 17th Senate sitting show both chambers debating the Finance (No. 2) Bill."
+      }
     },
     {
       "id": "trinidad-and-tobago--tobago",
@@ -42908,7 +43067,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "uk-parliament-youtube"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--gb-lc01",
+        "basis": "The UK Parliament channel describes coverage of the House of Commons and House of Lords. Coverage includes selected events and clips."
+      }
     },
     {
       "id": "national--gb-uc01",
@@ -42937,7 +43105,16 @@
       "automatic_catalogue_promotion": false,
       "metadata_stream_epg_rights_validation_complete": false,
       "relationships": [],
-      "aliases": []
+      "aliases": [],
+      "catalogue_crosswalk": {
+        "catalogue_ids": [
+          "uk-parliament-youtube"
+        ],
+        "reviewed_on": "2026-12-27",
+        "report": "reports/discovery/2026-12-27-chamber-viewing-review.json",
+        "record_id": "national--gb-uc01",
+        "basis": "The UK Parliament channel describes coverage of the House of Commons and House of Lords. Coverage includes selected events and clips."
+      }
     },
     {
       "id": "united-kingdom--alderney",

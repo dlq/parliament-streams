@@ -281,3 +281,8 @@ artwork are verified. Details and primary sources are in the flag review.
 - Jeonnam–Gwangju Integrated Special City retains the neutral mark. A
   successor flag was not verified, and the predecessor flags represent the
   former jurisdictions.
+
+The Cyprus, Latvia, Singapore, South Africa and Trinidad and Tobago flags
+(`cy.svg`, `lv.svg`, `sg.svg`, `za.svg`, `tt.svg`) are unchanged 4:3 assets from
+[flag-icons v7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2/flags/4x3)
+under the bundled [MIT licence](LICENSE-flag-icons.txt).

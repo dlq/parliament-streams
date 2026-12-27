@@ -429,3 +429,8 @@ areas are not added to the legislature inventory through this geometry work.
 Detailed context is fetched only at regional zoom; the initial overview is
 unchanged. The Indonesian context costs about 0.84 MB gzip versus 0.08 MB before,
 reflecting the additional source islands and coastline detail.
+
+Singapore supplements the world overview because the 1:110m source omits it.
+The SGP polygon is from the same public-domain 1:10m Admin 0 Countries
+v5.1.1 file and checksum recorded in `country-detail-index.json`. It retains
+the original coordinates with the exterior ring oriented for D3.

@@ -348,7 +348,10 @@ def broadcast_review(
         ):
             continue
         country = match["country"]
-        sources = exact.get((country, code), [])
+        # A shared channel covers only the chambers with a reviewed mapping.
+        reviewed = match["record"].get("catalogue_crosswalk", {}).get("catalogue_ids", [])
+        mapped = set(reviewed).intersection(shared.get(country, []))
+        sources = mapped.union(exact.get((country, code), []))
         media = chamber.get("broadcast_media", [])
         dedicated = chamber.get("dedicated_channel")
         webcast = "Webcast" in media

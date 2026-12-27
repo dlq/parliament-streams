@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-10-25",
+  "reviewed_on": "2026-12-27",
   "purpose": "Eligible-identity service baseline; source-wide validation remains open.",
   "inputs": {
     "inventory": "data/discovery/institutions.json",
@@ -71,9 +71,9 @@
     "default_displayed_records": 948,
     "eligible_records": 940,
     "legal_holds_excluded_from_service_queue": 8,
-    "eligible_records_with_exact_catalogue_matches": 221,
-    "eligible_records_without_exact_catalogue_matches": 719,
-    "distinct_catalogue_ids_linked": 239,
+    "eligible_records_with_exact_catalogue_matches": 244,
+    "eligible_records_without_exact_catalogue_matches": 696,
+    "distinct_catalogue_ids_linked": 255,
     "historical_service_cohort": 652,
     "outside_historical_service_cohort": 288,
     "records_with_new_source_followups": 308,
@@ -83,14 +83,14 @@
       "partial_source_followup": 308
     },
     "all_dimensions_validated": 0,
-    "catalogue_sources": 261,
+    "catalogue_sources": 269,
     "catalogue_sources_with_implemented_schedule_parser": 42,
     "catalogue_aggregate_permission_statuses": {
       "embed_only": 4,
       "explicit_reuse_with_conditions": 47,
       "no_third_party_reuse": 20,
       "noncommercial_pending_review": 11,
-      "personal_use_pending_review": 179
+      "personal_use_pending_review": 187
     },
     "aggregate_permission_status_is_not_per_use_clearance": true
   },
@@ -6925,7 +6925,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "argentina-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -6943,7 +6945,9 @@
       "name": "National Council",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "austria-parliament-mediathek"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -6961,7 +6965,9 @@
       "name": "Federal Council",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "austria-parliament-mediathek"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -6979,7 +6985,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "australia-parliament-youtube"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -6997,7 +7005,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "australia-parliament-youtube"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7325,7 +7335,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "cyprus-house-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7401,7 +7413,9 @@
       "name": "Federal Council",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "germany-bundesrat-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7603,7 +7617,9 @@
       "name": "House of Commons",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "uk-parliament-youtube"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7621,7 +7637,9 @@
       "name": "House of Lords",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "uk-parliament-youtube"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7757,7 +7775,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "ireland-oireachtas-tv"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7775,7 +7795,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "ireland-oireachtas-tv"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7813,7 +7835,9 @@
       "name": "House of the People",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "india-sansad-tv-1"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7831,7 +7855,9 @@
       "name": "Council of States",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "india-sansad-tv-2"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8142,7 +8168,9 @@
       "name": "Parliament",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "latvia-saeima-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8284,7 +8312,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "malaysia-parliament-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8302,7 +8332,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "malaysia-parliament-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8495,7 +8527,9 @@
       "name": "Sejm",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "poland-sejm-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8591,7 +8625,9 @@
       "name": "Parliament",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "singapore-parliament-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8687,7 +8723,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "thailand-parliament-tv"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8743,7 +8781,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "trinidad-tobago-parlview"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8761,7 +8801,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "trinidad-tobago-parlview"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8875,7 +8917,9 @@
       "name": "National Assembly",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "south-africa-parliament-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8893,7 +8937,9 @@
       "name": "National Council of Provinces",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "south-africa-parliament-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {

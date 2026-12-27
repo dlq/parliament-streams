@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-parline-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "germany-bundesrat-webcasts",
+    "name": "Germany Bundesrat Webcasts",
+    "jurisdiction_level": "national",
+    "country_or_region": "Germany",
+    "legislature": "Bundesrat",
+    "external_ids": {
+      "wikidata_qid": "Q146138",
+      "ipu_country_code": "DE",
+      "ipu_parliament_code": "DE",
+      "ipu_chamber_code": "DE-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q146138",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2588758155."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/DE/DE-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for DE-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "German",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/BundesratDeutschland/streams",
+    "provenance_note": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/BundesratDeutschland/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.bundesrat.de/DE/service/mediathek/mediathek-node.html"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T03:43:31.716158+00:00",
+        "report_path": "reports/health/2026-12-27-parline-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark."
+      }
+    ]
+  }
+}

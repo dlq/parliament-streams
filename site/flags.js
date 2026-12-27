@@ -1,6 +1,11 @@
 // Shared jurisdiction flags for catalogue and schedule.
 // Provenance: assets/flags/ATTRIBUTION.md; uncertain flags remain neutral.
 window.ParliamentStreamsFlags = Object.freeze({
+  "Cyprus": "assets/flags/cy.svg",
+  "Singapore": "assets/flags/sg.svg",
+  "Latvia": "assets/flags/lv.svg",
+  "Trinidad and Tobago": "assets/flags/tt.svg",
+  "South Africa": "assets/flags/za.svg",
   "Kepulauan Riau": "assets/flags/kepulauan-riau.svg",
   // Further 25 October source-backed additions; see continued-catalogue-flags report.
   "Iceland": "assets/flags/is.svg",
