@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-27T16:31:30.125597+00:00",
+  "scope": "Muted Chromium checks of public recordings. Playback advanced and decoded frames were visually inspected beyond title cards. Fresh opens at a timestamp succeeded where in-player seeks sometimes stalled. No assurance of uninterrupted live coverage, language tracks or reuse permission.",
+  "results": [
+    {
+      "id": "dominican-republic-senate-webcasts",
+      "status": "ok",
+      "note": "The Senate homepage embeds videos from @SenadoRD, including 5TRXX6pFrvs. Its channel lists recurring sessions. Sessions 155 and 153 from 16 and 10 December 2026 played with legislative documents and the chamber in view.",
+      "chambers": [
+        "DO-UC01"
+      ],
+      "official_reference": "https://www.senadord.gob.do/",
+      "viewing_page": "https://www.youtube.com/@SenadoRD/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=Crlu_Xjh86A",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1804.386472,
+            1812.614924
+          ],
+          "total_frames": [
+            146,
+            393
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7M-hTdWBhuc",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.652552,
+            1813.915548
+          ],
+          "total_frames": [
+            320,
+            567
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghana-parliament-committee-webcasts",
+      "status": "ok",
+      "note": "The official Parliament Watch channel carries plenary and committee recordings. Proceedings of 18 December 2026 showed the House in session at the 30-minute mark. Public Accounts Committee recordings were verified in October.",
+      "chambers": [
+        "GH-LC01"
+      ],
+      "official_reference": "https://www.parliament.gh/",
+      "viewing_page": "https://www.youtube.com/@parliamentofghana816/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=MI63SzHL620",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.667209,
+            1813.912695
+          ],
+          "total_frames": [
+            187,
+            434
+          ]
+        }
+      ]
+    }
+  ]
+}

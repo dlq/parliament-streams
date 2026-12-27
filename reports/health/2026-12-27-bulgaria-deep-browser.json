@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-27T16:35:12.099884+00:00",
+  "scope": "Muted Chromium checks of public recordings. Playback advanced and decoded frames were visually inspected beyond title cards. No assurance of uninterrupted live coverage, language tracks or reuse permission.",
+  "results": [
+    {
+      "id": "bulgaria-national-assembly-webcasts",
+      "status": "ok",
+      "note": "Choose a month under Архив пленарни заседания, then a sitting date and the Видео архив 1 tab. The 18 December 2026 recording showed the 52nd National Assembly in session at 30 minutes.",
+      "chambers": [
+        "BG-LC01"
+      ],
+      "official_reference": "https://www.parliament.bg/tv/video",
+      "viewing_page": "https://www.parliament.bg/bg/video?lng=1&page=archive",
+      "samples": [
+        {
+          "url": "https://www.parliament.bg/bg/video/ID/2058",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1802.72438,
+            1808.741017
+          ],
+          "total_frames": [
+            199,
+            350
+          ]
+        }
+      ]
+    }
+  ]
+}

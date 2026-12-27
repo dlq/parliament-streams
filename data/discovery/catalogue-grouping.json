@@ -92,6 +92,7 @@
     "national--au-lc01": "au",
     "national--au-uc01": "au",
     "national--be-lc01": "be",
+    "national--bg-lc01": "bg",
     "national--br-lc01": "br",
     "national--br-uc01": "br",
     "national--bw-lc01": "bw",
@@ -108,6 +109,7 @@
     "national--de-uc01": "de",
     "national--dk-lc01": "dk",
     "national--do-lc01": "do",
+    "national--do-uc01": "do",
     "national--ee-lc01": "ee",
     "national--es-lc01": "es",
     "national--fi-lc01": "fi",
@@ -377,6 +379,11 @@
       "kind": "subnational",
       "label": "Wallonia",
       "parent_id": "be"
+    },
+    "bg": {
+      "kind": "national",
+      "label": "Bulgaria",
+      "region_code": "BG"
     },
     "bm": {
       "kind": "subnational",

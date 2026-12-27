@@ -71,9 +71,9 @@
     "default_displayed_records": 948,
     "eligible_records": 940,
     "legal_holds_excluded_from_service_queue": 8,
-    "eligible_records_with_exact_catalogue_matches": 244,
-    "eligible_records_without_exact_catalogue_matches": 696,
-    "distinct_catalogue_ids_linked": 255,
+    "eligible_records_with_exact_catalogue_matches": 246,
+    "eligible_records_without_exact_catalogue_matches": 694,
+    "distinct_catalogue_ids_linked": 257,
     "historical_service_cohort": 652,
     "outside_historical_service_cohort": 288,
     "records_with_new_source_followups": 308,
@@ -83,14 +83,14 @@
       "partial_source_followup": 308
     },
     "all_dimensions_validated": 0,
-    "catalogue_sources": 269,
+    "catalogue_sources": 271,
     "catalogue_sources_with_implemented_schedule_parser": 42,
     "catalogue_aggregate_permission_statuses": {
       "embed_only": 4,
       "explicit_reuse_with_conditions": 47,
       "no_third_party_reuse": 20,
       "noncommercial_pending_review": 11,
-      "personal_use_pending_review": 187
+      "personal_use_pending_review": 189
     },
     "aggregate_permission_status_is_not_per_use_clearance": true
   },
@@ -7063,7 +7063,9 @@
       "name": "National Assembly",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "bulgaria-national-assembly-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7473,7 +7475,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "dominican-republic-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {

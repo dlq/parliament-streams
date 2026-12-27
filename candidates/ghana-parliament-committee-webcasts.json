@@ -2,17 +2,18 @@
   "candidate_version": 1,
   "status": "promoted",
   "created_on": "2026-10-23",
-  "updated_on": "2026-10-23",
+  "updated_on": "2026-12-27",
   "decision_notes": [
     "National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. Primary evidence: https://data.ipu.org/parliament/GH/GH-LC01/",
     "The official Parliament Watch links designate this channel. Public Accounts Committee recordings labelled 19 and 20 October 2026 play. Homepage lists the next plenary meeting from 3 November; current plenary on-air coverage is not claimed.",
     "Source conditions: The reviewed official viewing pages designate public access, but no independent audiovisual reuse grant was established. Institutional ownership and working platform playback are not permission to extract, embed or redistribute media.",
     "Full decision and playback chain: reports/discovery/2026-10-23-full-queue-decisions.json",
-    "Catalogue, flags, localized country/jurisdiction search, map and planned schedule-source links reconciled. Link-out only; no HLS or implemented EPG promotion."
+    "Catalogue, flags, localized country/jurisdiction search, map and planned schedule-source links reconciled. Link-out only; no HLS or implemented EPG promotion.",
+    "2026-12-27 — The official Parliament Watch channel carries plenary and committee recordings. Proceedings of 18 December 2026 showed the House in session at the 30-minute mark. Public Accounts Committee recordings were verified in October."
   ],
   "channel": {
     "id": "ghana-parliament-committee-webcasts",
-    "name": "Ghana Parliament Committee Webcasts",
+    "name": "Ghana Parliament Webcasts",
     "jurisdiction_level": "national",
     "country_or_region": "Ghana",
     "legislature": "Parliament of Ghana",
@@ -44,7 +45,7 @@
     "playback_url": null,
     "playback_policy": "link_out",
     "official_url": "https://www.youtube.com/@parliamentofghana816/streams",
-    "provenance_note": "National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. The official Parliament Watch links designate this channel. Public Accounts Committee recordings labelled 19 and 20 October 2026 play. Homepage lists the next plenary meeting from 3 November; current plenary on-air coverage is not claimed.",
+    "provenance_note": "The official Parliament Watch channel carries plenary and committee recordings. Proceedings of 18 December 2026 showed the House in session at the 30-minute mark. Public Accounts Committee recordings were verified in October.",
     "technical_status": "link_only",
     "stability_risk": "unknown",
     "availability": "event_based",
@@ -71,7 +72,23 @@
         "https://parliament.gh/disclaimer",
         "https://www.parliament.gh/"
       ],
-      "recommendation": "Open the official viewing service. This is a committee archive; plenary and other rooms remain separately unvalidated. Retain link-out playback; media reuse and an implemented XMLTV parser require their own evidence."
-    }
+      "recommendation": "Open the official channel for recorded proceedings. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T16:31:30.125597+00:00",
+        "report_path": "reports/health/2026-12-27-webcast-followup-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The official Parliament Watch channel carries plenary and committee recordings. Proceedings of 18 December 2026 showed the House in session at the 30-minute mark. Public Accounts Committee recordings were verified in October."
+      },
+      {
+        "checked_at": "2026-10-23T16:01:13.781996+00:00",
+        "report_path": "reports/health/2026-10-23-full-queue-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The official Parliament Watch links designate this channel. Public Accounts Committee recordings labelled 19 and 20 October 2026 play. Homepage lists the next plenary meeting from 3 November; current plenary on-air coverage is not claimed."
+      }
+    ]
   }
 }

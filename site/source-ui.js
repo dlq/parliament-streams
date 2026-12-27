@@ -3,6 +3,7 @@
 const jurisdictionFlagAssets = window.ParliamentStreamsFlags;
 
 const jurisdictionCodes = {
+  "Bulgaria": "BG",
   "Cyprus": "CY",
   "Singapore": "SG",
   "Latvia": "LV",

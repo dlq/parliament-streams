@@ -10328,7 +10328,7 @@
     },
     {
       "id": "ghana-parliament-committee-webcasts",
-      "name": "Ghana Parliament Committee Webcasts",
+      "name": "Ghana Parliament Webcasts",
       "jurisdiction_level": "national",
       "country_or_region": "Ghana",
       "legislature": "Parliament of Ghana",
@@ -10360,7 +10360,7 @@
       "playback_url": null,
       "playback_policy": "link_out",
       "official_url": "https://www.youtube.com/@parliamentofghana816/streams",
-      "provenance_note": "National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. The official Parliament Watch links designate this channel. Public Accounts Committee recordings labelled 19 and 20 October 2026 play. Homepage lists the next plenary meeting from 3 November; current plenary on-air coverage is not claimed.",
+      "provenance_note": "The official Parliament Watch channel carries plenary and committee recordings. Proceedings of 18 December 2026 showed the House in session at the 30-minute mark. Public Accounts Committee recordings were verified in October.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -10387,9 +10387,16 @@
           "https://parliament.gh/disclaimer",
           "https://www.parliament.gh/"
         ],
-        "recommendation": "Open the official viewing service. This is a committee archive; plenary and other rooms remain separately unvalidated. Retain link-out playback; media reuse and an implemented XMLTV parser require their own evidence."
+        "recommendation": "Open the official channel for recorded proceedings. Review permission separately before embedding or redistribution."
       },
       "validation_history": [
+        {
+          "checked_at": "2026-12-27T16:31:30.125597+00:00",
+          "report_path": "reports/health/2026-12-27-webcast-followup-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The official Parliament Watch channel carries plenary and committee recordings. Proceedings of 18 December 2026 showed the House in session at the 30-minute mark. Public Accounts Committee recordings were verified in October."
+        },
         {
           "checked_at": "2026-10-23T16:01:13.781996+00:00",
           "report_path": "reports/health/2026-10-23-full-queue-deep-browser.json",
@@ -19709,6 +19716,150 @@
           "method": "browser_player",
           "status": "ok",
           "note": "The Bundesrat Mediathek links to Bundesrat Deutschland. The recording of plenary sitting 1071 played at the 30-minute mark."
+        }
+      ]
+    },
+    {
+      "id": "dominican-republic-senate-webcasts",
+      "name": "Dominican Republic Senate Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Dominican Republic",
+      "legislature": "Senado de la República Dominicana",
+      "external_ids": {
+        "wikidata_qid": "Q2119267",
+        "ipu_country_code": "DO",
+        "ipu_parliament_code": "DO",
+        "ipu_chamber_code": "DO-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2119267",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2567533187."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/DO/DO-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for DO-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Spanish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/@SenadoRD/streams",
+      "provenance_note": "The Senate homepage embeds videos from @SenadoRD, including 5TRXX6pFrvs. Its channel lists recurring sessions. Sessions 155 and 153 from 16 and 10 December 2026 played with legislative documents and the chamber in view.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/@SenadoRD/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.senadord.gob.do/"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T16:31:30.125597+00:00",
+          "report_path": "reports/health/2026-12-27-webcast-followup-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate homepage embeds videos from @SenadoRD, including 5TRXX6pFrvs. Its channel lists recurring sessions. Sessions 155 and 153 from 16 and 10 December 2026 played with legislative documents and the chamber in view."
+        }
+      ]
+    },
+    {
+      "id": "bulgaria-national-assembly-webcasts",
+      "name": "Bulgaria National Assembly Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Bulgaria",
+      "legislature": "National Assembly",
+      "external_ids": {
+        "wikidata_qid": "Q639704",
+        "ipu_country_code": "BG",
+        "ipu_parliament_code": "BG",
+        "ipu_chamber_code": "BG-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q639704",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2568195454."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/BG/BG-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for BG-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Bulgarian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.parliament.bg/bg/video?lng=1&page=archive",
+      "provenance_note": "Choose a month under Архив пленарни заседания, then a sitting date and the Видео архив 1 tab. The 18 December 2026 recording showed the 52nd National Assembly in session at 30 minutes.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.parliament.bg/bg/video?lng=1&page=archive",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "The National Assembly publishes its own video archive. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.parliament.bg/tv/video"
+        ],
+        "recommendation": "Open the Assembly archive. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T16:35:12.099884+00:00",
+          "report_path": "reports/health/2026-12-27-bulgaria-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "Choose a month under Архив пленарни заседания, then a sitting date and the Видео архив 1 tab. The 18 December 2026 recording showed the 52nd National Assembly in session at 30 minutes."
         }
       ]
     }

@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The Senate homepage embeds videos from @SenadoRD, including 5TRXX6pFrvs. Its channel lists recurring sessions. Sessions 155 and 153 from 16 and 10 December 2026 played with legislative documents and the chamber in view.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-webcast-followup-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "dominican-republic-senate-webcasts",
+    "name": "Dominican Republic Senate Webcasts",
+    "jurisdiction_level": "national",
+    "country_or_region": "Dominican Republic",
+    "legislature": "Senado de la República Dominicana",
+    "external_ids": {
+      "wikidata_qid": "Q2119267",
+      "ipu_country_code": "DO",
+      "ipu_parliament_code": "DO",
+      "ipu_chamber_code": "DO-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2119267",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2567533187."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/DO/DO-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for DO-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Spanish",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/@SenadoRD/streams",
+    "provenance_note": "The Senate homepage embeds videos from @SenadoRD, including 5TRXX6pFrvs. Its channel lists recurring sessions. Sessions 155 and 153 from 16 and 10 December 2026 played with legislative documents and the chamber in view.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/@SenadoRD/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "The institution directs viewers to this public channel. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.senadord.gob.do/"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T16:31:30.125597+00:00",
+        "report_path": "reports/health/2026-12-27-webcast-followup-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The Senate homepage embeds videos from @SenadoRD, including 5TRXX6pFrvs. Its channel lists recurring sessions. Sessions 155 and 153 from 16 and 10 December 2026 played with legislative documents and the chamber in view."
+      }
+    ]
+  }
+}
