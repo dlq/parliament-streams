@@ -85,6 +85,9 @@ def _usable_prior(
 ) -> bool:
     if not previous or source.get("kind") == "ipu":
         return False
+    # Older evidence requests preferred JSON and could cache a format error.
+    if "json" in str(previous.get("content_type", "")).lower():
+        return False
     fingerprint = previous.get("fingerprint")
     source_url = previous.get("url")
     final_url = previous.get("final_url")
@@ -167,7 +170,11 @@ def fetch_source(
                     time.sleep(0.3 - elapsed)
                 headers = {
                     "User-Agent": USER_AGENT,
-                    "Accept": "application/json,text/html,application/pdf;q=0.8,*/*;q=0.5",
+                    "Accept": (
+                        "application/json"
+                        if source["kind"] == "ipu"
+                        else "text/html,application/pdf;q=0.8,*/*;q=0.5"
+                    ),
                 }
                 conditionals: dict[str, str] = {}
                 if (

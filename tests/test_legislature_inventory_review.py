@@ -669,6 +669,10 @@ class LegislatureInventoryReviewTests(unittest.TestCase):
                 **fetched_fixture(source, b"image bytes"),
                 "content_type": "image/png",
             },
+            {
+                **fetched_fixture(source, "format json not implemented yet"),
+                "content_type": "application/json; charset=utf-8",
+            },
         ]
         for fetched in responses:
             with self.subTest(fetched=fetched):

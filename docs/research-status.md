@@ -2,6 +2,23 @@
 
 [Documentation index](README.md) · [Catalogue eligibility](catalogue-scope.md)
 
+## Inventory evidence follow-up — 27 December 2026
+
+The [hosted review](https://github.com/dlq/parliament-streams/actions/runs/52159120169)
+flagged two changes to the [Italian Chamber homepage](https://www.camera.it/).
+Requesting JSON reproduced the 31-byte error response and requesting HTML
+reproduced the homepage. The fingerprints matched both directions of the
+change. We dismissed those two transitions and kept monitoring the site.
+
+All 77 provincial boards assessed under the Philippine Local Government
+Code share three government citations. Two returned 403 and the regional
+PDF timed out, leaving 36 without another current observation. The
+[Lawphil copy of Republic Act 7160](https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html)
+provided Section 468 in a local check. We added it alongside the government
+sources for all 77 boards. The five boards reviewed under Bangsamoro law
+retain their separate references. This check covers statutory authority
+only. The next hosted review will test access from GitHub.
+
 ## Parline viewing review — 27 December 2026
 
 The [37 chamber decisions](../reports/discovery/2026-12-27-chamber-viewing-review.json)

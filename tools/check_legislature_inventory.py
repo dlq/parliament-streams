@@ -240,6 +240,11 @@ def build_source_observation(
             }
             for chamber in chambers
         ]
+    elif "json" in content_type:
+        # Some parliamentary websites return status 200 with a plain-text
+        # error when the client requests an unsupported representation.
+        if not isinstance(json.loads(text), (dict, list)):
+            raise ValueError("Expected structured JSON evidence")
     elif "html" in content_type:
         if urlsplit(source["url"]).path.lower().endswith(".pdf"):
             raise ValueError("Expected PDF, received HTML; previous baseline retained")
@@ -273,7 +278,7 @@ def build_source_observation(
             raise ValueError("Empty JavaScript shell; institutional content not confirmed")
     elif "pdf" in content_type and not pdf_digest and not body.lstrip().startswith(b"%PDF-"):
         raise ValueError("PDF response lacks a PDF header; incomplete evidence")
-    elif not ("pdf" in content_type or "json" in content_type or "text/" in content_type):
+    elif not ("pdf" in content_type or "text/" in content_type):
         raise ValueError("Unsupported evidence content type; baseline retained")
     return dict(sanitize_value(row))
 

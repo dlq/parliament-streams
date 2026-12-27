@@ -85,6 +85,8 @@ class InstitutionInventoryFetchTests(unittest.TestCase):
             request.get_header("User-agent").startswith("ParliamentStreamsInventoryReview")
         )
         self.assertIsNone(request.get_header("Authorization"))
+        self.assertTrue(request.get_header("Accept").startswith("text/html"))
+        self.assertNotIn("application/json", request.get_header("Accept"))
         self.assertEqual(self.opener.open.call_args.kwargs["timeout"], 5.0)
         self.opener.open.return_value.read.assert_called_once_with(1001)
         self.assertIn("cafile", self.ssl.call_args.kwargs)
@@ -307,6 +309,14 @@ class InstitutionInventoryFetchTests(unittest.TestCase):
         broken.read.side_effect = IncompleteRead(b"partial", 300)
         self.opener.open.return_value = broken
         self.assertFalse(self.fetch()["ok"])
+
+    def test_ipu_requests_json_and_pages_refetch_old_json_responses(self) -> None:
+        self.fetch(source(kind="ipu"))
+        self.assertEqual(
+            self.opener.open.call_args.args[0].get_header("Accept"), "application/json"
+        )
+        self.fetch(previous={**prior(), "content_type": "application/json; charset=utf-8"})
+        self.assertIsNone(self.opener.open.call_args.args[0].get_header("If-none-match"))
 
     def test_304_requires_matched_valid_prior_and_a_conditional_request(self) -> None:
         self.opener.open.side_effect = http_error(304, "https://www.parliament.ca/")

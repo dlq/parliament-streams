@@ -353,6 +353,12 @@ with unresolved access remains a monitored lead, not a successfully validated
 service. Arbitrary prose, raw media files, API/calendar payloads and credential
 URLs are excluded from this added page-route projection.
 
+The monitor requests JSON from IPU and prefers HTML for evidence pages.
+It fetches JSON responses afresh and checks their structure before recording
+them. This prevents a server's unsupported-format message from becoming
+the baseline for a parliamentary homepage. A shared reference is fetched
+once and associated with each record that cites it.
+
 The same IPU request collects the dedicated-channel answer
 (`is_meetings_broadcast`), media (`media_used_channel`) and meeting types
 (`meet_broadcast_chann`). See `broadcast_review` in `report.json` for the

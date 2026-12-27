@@ -474,6 +474,18 @@
       "decision": "dismissed",
       "reviewed_on": "2026-12-27",
       "note": "The previous observation was HTML. The current Greek Army PDF describes Mount Athos on page 28 as geographic background. The Charter and ratifying decree remain the basis for distinguishing the Synaxis from the Holy Community."
+    },
+    {
+      "finding_id": "239a597bc19a66072cd4637f",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-27",
+      "note": "Italian Chamber homepage switched from HTML to a format error. Changing the Accept header reproduced both fingerprints at /leg19/1. No institutional change identified."
+    },
+    {
+      "finding_id": "b6d9f3f7a5ef582cad39e71d",
+      "decision": "dismissed",
+      "reviewed_on": "2026-12-27",
+      "note": "Italian Chamber homepage switched from a format error to HTML. Changing the Accept header reproduced both fingerprints at /leg19/1. No institutional change identified."
     }
   ]
 }
