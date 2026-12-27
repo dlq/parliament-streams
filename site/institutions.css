@@ -12,7 +12,7 @@
 .institutions-results { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; }
 .institutions-results p { margin: .6rem 0; color: var(--muted); font-size: .8rem; }
 .institutions-results button { min-height: 44px; padding: .5rem .7rem; border: 0; background: transparent; color: var(--red); font-size: .8rem; cursor: pointer; }
-#institution-list { --body-columns: minmax(0, 1.65fr) minmax(0, .85fr) minmax(0, 1.55fr); }
+#institution-list { --body-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.15fr); }
 .institution-header { grid-template-columns: var(--place-width) var(--body-columns); }
 .institution-rows, .institution-children { margin: 0; padding: 0; list-style: none; }
 .institution-row { min-width: 0; scroll-margin-top: 1rem; }
@@ -22,15 +22,16 @@
 .institution-children .institution-name { border-inline-start: 2px solid var(--faint); padding-inline-start: .7rem; font-weight: 500; }
 .institution-name { margin: 0; font-size: .86rem; line-height: 1.35; font-weight: 650; }
 .institution-jurisdiction { display: block; margin-top: .2rem; color: var(--muted); font-size: .74rem; line-height: 1.4; }
-.institution-status { font-size: .8rem; line-height: 1.4; }
-.institution-status[data-status="specific_authority_evidence_hold"] { color: #815711; }
-.institution-status[data-status="outside_default_scope"], .institution-status[data-status="historical_institution_superseded"] { color: var(--muted); }
-.institution-actions, .institution-viewing { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .85rem; color: var(--muted); font-size: .77rem; line-height: 1.4; }
-.institution-viewing a, .institution-evidence > summary { display: flex; align-items: center; min-height: 32px; color: var(--red); font-weight: 600; text-decoration: none; cursor: pointer; }
-.institution-evidence > summary { display: list-item; padding-block: .45rem; }
-.institution-viewing a:hover, .institution-evidence > summary:hover { text-decoration: underline; }
-.institution-row-heading:has(.institution-evidence[open]) .institution-actions { grid-column: 1 / -1; }
-.institution-evidence[open] { width: 100%; }
+.institution-status { display: block; margin-top: .16rem; font-size: .74rem; line-height: 1.4; color: var(--muted); }
+.institution-row[data-status="specific_authority_evidence_hold"] > .institution-row-heading .institution-status { color: #815711; }
+.institution-evidence, .institution-viewing { min-width: 0; color: var(--muted); font-size: .77rem; line-height: 1.4; }
+.institution-viewing a, .institution-row-heading summary { color: var(--red); font-weight: 600; text-decoration: none; cursor: pointer; }
+.institution-viewing a { display: flex; align-items: center; width: fit-content; min-height: 32px; }
+.institution-viewing details a { padding-block: .35rem; border-top: 1px solid var(--faint); width: 100%; }
+.institution-row-heading summary { padding-block: .45rem; }
+.institution-viewing a:hover, .institution-row-heading summary:hover { text-decoration: underline; }
+.institution-row-heading:has(.institution-viewing details[open]) { align-items: start; }
+.institution-evidence[open] { grid-column: 1 / -1; }
 .institution-evidence-content { max-width: 850px; padding: .25rem .75rem .65rem; border-left: 2px solid var(--faint); color: var(--muted); overflow-wrap: anywhere; }
 .institution-evidence-content p { margin: .4rem 0 .7rem; }
 .institution-service-scope { margin: .4rem 0 .7rem; }
@@ -47,7 +48,6 @@
   .institutions-links { gap: .1rem 1rem; }
   .institutions-links a { min-height: 40px; }
   .institutions-filters { grid-template-columns: 1fr; gap: .65rem; }
-  .institution-row-heading { display: block; padding-block: .5rem; }
-  .institution-status { display: block; margin-top: .16rem; font-size: .74rem; }
-  .institution-actions { gap: 0 .55rem; }
+  .institution-row-heading { display: flex; flex-wrap: wrap; padding-block: .5rem; }
+  .institution-row-heading > :first-child, .institution-evidence[open], .institution-viewing:has(details[open]) { flex-basis: 100%; }
 }

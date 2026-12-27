@@ -199,6 +199,43 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     return label && label !== row.country ? label : "";
   }
 
+  function viewingSources(row) {
+    const cell = element("div", "institution-viewing");
+    const ids = row.catalogue_ids;
+    if (!ids.length) {
+      cell.textContent = message("noService");
+      return cell;
+    }
+    const count = window.ParliamentStreamsMapI18n.sourceCount(state.locale, ids.length);
+    const sourceLink = (id, text) => {
+      const source = link(text, `./?lang=${encodeURIComponent(state.locale)}&source=${encodeURIComponent(id)}#catalogue`);
+      source.dataset.viewerSource = id;
+      return source;
+    };
+    if (ids.length === 1) {
+      const source = sourceLink(ids[0], count);
+      source.setAttribute("aria-label", `${count} — ${row.name}`);
+      cell.append(source);
+    } else {
+      const disclosure = element("details");
+      const summary = element("summary", "", count);
+      summary.setAttribute("aria-label", `${count} — ${row.name}`);
+      disclosure.append(summary);
+      const links = ids.map((id, index) => sourceLink(id, `${shared.message(state.locale, "sourceDetails")} ${index + 1}`));
+      disclosure.append(...links);
+      // Only fetch the catalogue for names when a reader opens a source list.
+      disclosure.addEventListener("toggle", async () => {
+        if (!disclosure.open) return;
+        const catalogue = await window.ParliamentStreamsData.optional("channels");
+        if (!catalogue || !disclosure.isConnected) return;
+        const names = new Map(catalogue.channels.map(channel => [channel.id, channel.name]));
+        for (const source of links) source.textContent = names.get(source.dataset.viewerSource) ?? source.textContent;
+      }, { once: true });
+      cell.append(disclosure);
+    }
+    return cell;
+  }
+
   function institutionRow(row, children) {
     const item = element("li", "institution-row");
     item.id = row.id;
@@ -211,21 +248,10 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     identity.append(name);
     const parent = parentOf(row);
     if (parent && !children.has(parent.id)) identity.append(element("span", "institution-jurisdiction", parent.name));
-    const status = element("span", "institution-status", message(statuses[row.status]));
-    status.dataset.status = row.status;
-    const viewing = element("div", "institution-viewing");
-    if (row.catalogue_ids.length) {
-      for (const [index, id] of row.catalogue_ids.entries()) {
-        const source = link(`${shared.message(state.locale, "sourceDetails")}${row.catalogue_ids.length > 1 ? ` ${index + 1}` : ""}`, `./?lang=${encodeURIComponent(state.locale)}&source=${encodeURIComponent(id)}#catalogue`);
-        source.dataset.viewerSource = id;
-        viewing.append(source);
-      }
-    } else {
-      viewing.textContent = message("noService");
+    if (row.status !== "eligible_legislature") {
+      identity.append(element("span", "institution-status", message(statuses[row.status])));
     }
-    const actions = element("div", "institution-actions");
-    actions.append(evidence(row), viewing);
-    heading.append(identity, status, actions);
+    heading.append(identity, viewingSources(row), evidence(row));
     item.append(heading);
     if (children.get(row.id)?.length) {
       const nested = element("ul", "institution-children");
@@ -263,7 +289,7 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     const collator = new Intl.Collator(state.locale);
     if (filtered.length) {
       const header = element("div", "institution-header");
-      for (const text of [shared.message(state.locale, "jurisdiction"), message("title"), message("status"),
+      for (const text of [shared.message(state.locale, "jurisdiction"), message("title"), message("viewingSources"),
         window.ParliamentStreamsScheduleI18n.message(state.locale, "actions")]) header.append(element("span", "", text));
       container.append(header);
     }

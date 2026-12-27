@@ -177,6 +177,10 @@ Sorting a column preserves the chosen order and repeats a jurisdiction label
 when its rows are separated. **Group by jurisdiction** restores the default
 order without clearing the search or filters.
 
-Legislatures shows each matching body with its research status and links.
+Legislatures shows a direct link for a single viewing source and a list of
+named links when the source count is expanded. “None linked” means the
+record has no direct catalogue match. Related chambers may share a service.
+Only unresolved, out-of-scope and historical entries show a status beside
+the name. The research status filter still covers every entry.
 A chamber uses its parent legislature’s jurisdiction even when only the
 chamber matches the search. The page renders evidence and notes when a reader opens them.

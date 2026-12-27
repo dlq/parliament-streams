@@ -1683,14 +1683,17 @@ try {
   assert.equal(await institutionsPage.locator("#locale-select option").count(), await institutionsPage.evaluate(() => window.ParliamentStreamsI18n.locales.length));
   await assertNoAxeViolations(institutionsPage, "Desktop legislature inventory");
   await institutionsPage.locator("#institution-country").selectOption("Argentina");
+  assert.equal(await institutionsPage.locator(".institution-header span").nth(2).innerText().then(text => text.toLowerCase()), "viewing sources");
+  assert.equal(await institutionsPage.locator(".institution-status").count(), 0);
   const province = institutionsPage.locator('.jurisdiction-group:has(#argentina--buenos-aires)');
   assert.equal(await province.locator(".place-cell").innerText(), "Buenos Aires Province\nArgentina");
   assert.equal(await province.locator(".institution-row:visible").count(), 3);
   const legislatureHeading = institutionsPage.locator("#argentina--buenos-aires > .institution-row-heading");
   const chamberHeading = institutionsPage.locator("#argentina--buenos-aires--organ--camara-de-diputados > .institution-row-heading");
+  assert.equal(await institutionsPage.locator("#argentina--buenos-aires--organ--camara-de-senadores .institution-viewing").innerText(), "None linked");
   for (const width of [1280, 801]) {
     await institutionsPage.setViewportSize({ width, height: 900 });
-    for (const column of [".institution-status", ".institution-viewing"]) {
+    for (const column of [".institution-viewing", ".institution-evidence"]) {
       const legislatureColumn = await legislatureHeading.locator(column).boundingBox();
       const chamberColumn = await chamberHeading.locator(column).boundingBox();
       assert(Math.abs(legislatureColumn.x - chamberColumn.x) < 1, `Nested chamber ${column} must align at ${width}px`);
@@ -1702,9 +1705,15 @@ try {
   await institutionsPage.locator("#canada--alberta").waitFor();
   assert.equal(await institutionsPage.locator(".institution-country").count(), 1);
   assert.match(await institutionsPage.locator(".jurisdiction-group:has(#canada--quebec) img").getAttribute("src"), /quebec/);
+  const ontario = institutionsPage.locator("#canada--ontario > .institution-row-heading .institution-viewing");
+  assert.equal(await ontario.locator("summary").innerText(), "5 sources");
+  await ontario.locator("summary").click();
+  await ontario.locator("a").filter({ hasText: /Ontario/i }).first().waitFor();
+  assert.equal(await ontario.locator("a:visible").count(), 5);
   await institutionsPage.locator("#institution-search").fill("Alberta");
   assert.match(await institutionsPage.locator("#canada--alberta .institution-name").innerText(), /Alberta/);
   const albertaSource = institutionsPage.locator("#canada--alberta .institution-viewing a").first();
+  assert.equal(await albertaSource.innerText(), "1 source");
   assert.match(await albertaSource.getAttribute("href"), /source=alberta/);
   await institutionsPage.locator("#canada--alberta .institution-evidence > summary").click();
   const correction = new URL(await institutionsPage.locator("#canada--alberta .institutions-links a").getAttribute("href"));
@@ -1742,6 +1751,7 @@ try {
   await institutionsPage.locator("#institution-clear").click();
   await institutionsPage.locator("#institution-status").selectOption("specific_authority_evidence_hold");
   assert.equal(await institutionsPage.locator(".institution-row").count(), 8);
+  assert.equal(await institutionsPage.locator(".institution-status:visible").count(), 8);
   assert.equal(await institutionsPage.locator('.institution-row[data-status="eligible_legislature"]').count(), 0);
   await institutionsPage.locator("#institution-status").selectOption("outside_default_scope");
   assert.match(await institutionsPage.locator("#institution-results").innerText(), /Entries: 462/);
