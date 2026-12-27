@@ -471,7 +471,13 @@ class CurrentInstitutionSnapshotTests(unittest.TestCase):
         self.assertEqual(
             rows["national--ch-lc01"]["catalogue_ids"], ["swiss-national-council-live"]
         )
-        self.assertEqual(rows["national--ch-uc01"]["catalogue_ids"], [])
+        self.assertEqual(
+            rows["national--ch-uc01"]["catalogue_ids"], ["switzerland-council-of-states-webcasts"]
+        )
+        self.assertEqual(
+            rows["national--uy-lc01"]["catalogue_ids"], ["uruguay-representatives-webcasts"]
+        )
+        self.assertEqual(rows["national--uy-uc01"]["catalogue_ids"], ["uruguay-senate-webcasts"])
         self.assertEqual(
             rows["switzerland--bern"]["catalogue_ids"], ["switzerland-bern-grand-council-archive"]
         )

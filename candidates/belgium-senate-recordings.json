@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The Senate points to its plenary YouTube channel for the meeting of 2 February 2024. Plenum – Belgian Senate links back to senate.be. That sitting and 3 April 2026 played. The archive is selective.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-alternate-chamber-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "belgium-senate-recordings",
+    "name": "Belgium Senate Plenary Archive",
+    "jurisdiction_level": "national",
+    "country_or_region": "Belgium",
+    "legislature": "Senate",
+    "external_ids": {
+      "wikidata_qid": "Q1355042",
+      "ipu_country_code": "BE",
+      "ipu_parliament_code": "BE",
+      "ipu_chamber_code": "BE-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1355042",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2553096668."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/BE/BE-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for BE-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Dutch / French",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/channel/UC7juQCo1UCZLOnagICOx1Rg/streams",
+    "provenance_note": "The Senate points to its plenary YouTube channel for the meeting of 2 February 2024. Plenum – Belgian Senate links back to senate.be. That sitting and 3 April 2026 played. The archive is selective.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/channel/UC7juQCo1UCZLOnagICOx1Rg/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://senate.be/event/20240202-plen3/20240202-plen3_nl.html"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T17:52:13.204103+00:00",
+        "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The Senate points to its plenary YouTube channel for the meeting of 2 February 2024. Plenum – Belgian Senate links back to senate.be. That sitting and 3 April 2026 played. The archive is selective."
+      }
+    ]
+  }
+}

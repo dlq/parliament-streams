@@ -19862,6 +19862,942 @@
           "note": "Choose a month under Архив пленарни заседания, then a sitting date and the Видео архив 1 tab. The 18 December 2026 recording showed the 52nd National Assembly in session at 30 minutes."
         }
       ]
+    },
+    {
+      "id": "belgium-senate-recordings",
+      "name": "Belgium Senate Plenary Archive",
+      "jurisdiction_level": "national",
+      "country_or_region": "Belgium",
+      "legislature": "Senate",
+      "external_ids": {
+        "wikidata_qid": "Q1355042",
+        "ipu_country_code": "BE",
+        "ipu_parliament_code": "BE",
+        "ipu_chamber_code": "BE-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1355042",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2553096668."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/BE/BE-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for BE-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Dutch / French",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UC7juQCo1UCZLOnagICOx1Rg/streams",
+      "provenance_note": "The Senate points to its plenary YouTube channel for the meeting of 2 February 2024. Plenum – Belgian Senate links back to senate.be. That sitting and 3 April 2026 played. The archive is selective.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UC7juQCo1UCZLOnagICOx1Rg/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://senate.be/event/20240202-plen3/20240202-plen3_nl.html"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate points to its plenary YouTube channel for the meeting of 2 February 2024. Plenum – Belgian Senate links back to senate.be. That sitting and 3 April 2026 played. The archive is selective."
+        }
+      ]
+    },
+    {
+      "id": "switzerland-council-of-states-webcasts",
+      "name": "Switzerland Council of States Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Switzerland",
+      "legislature": "Council of States",
+      "external_ids": {
+        "wikidata_qid": "Q609037",
+        "ipu_country_code": "CH",
+        "ipu_parliament_code": "CH",
+        "ipu_chamber_code": "CH-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q609037",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2547958935."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/CH/CH-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for CH-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "German / French / Italian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UC4qvr78QbgohCOKhc8wuulA/streams",
+      "provenance_note": "The parliamentary delegation report identifies @ParlCH. Look for Council of States in this shared Federal Assembly channel. The 17 December 2026 Council of States sitting played. The National Council has a separate catalogue entry.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UC4qvr78QbgohCOKhc8wuulA/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.parlament.ch/centers/documents/fr/ERD-Winterteilsession-FR-25.pdf"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The parliamentary delegation report identifies @ParlCH. Look for Council of States in this shared Federal Assembly channel. The 17 December 2026 Council of States sitting played. The National Council has a separate catalogue entry."
+        }
+      ]
+    },
+    {
+      "id": "chile-senate-webcasts",
+      "name": "Chile TV Senado",
+      "jurisdiction_level": "national",
+      "country_or_region": "Chile",
+      "legislature": "Senado de la República de Chile",
+      "external_ids": {
+        "wikidata_qid": "Q2119458",
+        "ipu_country_code": "CL",
+        "ipu_parliament_code": "CL",
+        "ipu_chamber_code": "CL-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2119458",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2548323939."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/CL/CL-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for CL-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Spanish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/@TVSENADOCHILE/streams",
+      "provenance_note": "The Senate directs viewers to @TVSENADOCHILE. Select Sesión de Sala for plenary proceedings. The 22 December 2026 ordinary session played.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/@TVSENADOCHILE/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.senado.cl/comunicaciones/noticias/todo-listo-para-el-mensaje-presidencial-2025"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate directs viewers to @TVSENADOCHILE. Select Sesión de Sala for plenary proceedings. The 22 December 2026 ordinary session played."
+        }
+      ]
+    },
+    {
+      "id": "spain-senate-webcasts",
+      "name": "Spain Senate Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Spain",
+      "legislature": "Senado de España",
+      "external_ids": {
+        "wikidata_qid": "Q855343",
+        "ipu_country_code": "ES",
+        "ipu_parliament_code": "ES",
+        "ipu_chamber_code": "ES-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q855343",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2589493738."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/ES/ES-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for ES-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Spanish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UCvux6CMNQuTBRZn3aaoTH7w/streams",
+      "provenance_note": "The official Senado de España profile links to senado.es and its channel ID matches the Senate Wikidata entry. The constituent sitting on 23 December 2026 played in the sonido sala listing.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UCvux6CMNQuTBRZn3aaoTH7w/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q855343"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The official Senado de España profile links to senado.es and its channel ID matches the Senate Wikidata entry. The constituent sitting on 23 December 2026 played in the sonido sala listing."
+        }
+      ]
+    },
+    {
+      "id": "france-senate-webcasts",
+      "name": "France Senate Questions and Hearings",
+      "jurisdiction_level": "national",
+      "country_or_region": "France",
+      "legislature": "Sénat",
+      "external_ids": {
+        "wikidata_qid": "Q215987",
+        "ipu_country_code": "FR",
+        "ipu_parliament_code": "FR",
+        "ipu_chamber_code": "FR-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q215987",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2589228927."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/FR/FR-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for FR-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "French",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/senat/streams",
+      "provenance_note": "The Senate’s public visitor guide identifies youtube.com/senat. Questions to the Government and a hearing on sports broadcasting rights played. This link opens the Senate’s YouTube channel. The separate Direct Sénat website remains under review.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/senat/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.youtube.com/senat"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate’s public visitor guide identifies youtube.com/senat. Questions to the Government and a hearing on sports broadcasting rights played. This link opens the Senate’s YouTube channel. The separate Direct Sénat website remains under review."
+        }
+      ]
+    },
+    {
+      "id": "netherlands-senate-archive",
+      "name": "Netherlands Senate Historical Debates and Hearings",
+      "jurisdiction_level": "national",
+      "country_or_region": "Netherlands",
+      "legislature": "Eerste Kamer der Staten-Generaal",
+      "external_ids": {
+        "wikidata_qid": "Q59486",
+        "ipu_country_code": "NL",
+        "ipu_parliament_code": "NL",
+        "ipu_chamber_code": "NL-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q59486",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2559702961."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/NL/NL-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for NL-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Dutch",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/@EersteKamer/playlists",
+      "provenance_note": "Historical selections only. The Eerste Kamer channel ID matches Wikidata. Under Algemene Beschouwingen the 2014 government reply played. The 21 December 2021 expert hearing also played in the channel’s expert meetings playlist. Current livestreams remain unverified.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/@EersteKamer/playlists",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q59486"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "Historical selections only. The Eerste Kamer channel ID matches Wikidata. Under Algemene Beschouwingen the 2014 government reply played. The 21 December 2021 expert hearing also played in the channel’s expert meetings playlist. Current livestreams remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "poland-senate-webcasts",
+      "name": "Poland Senate Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Poland",
+      "legislature": "Senat Rzeczypospolitej Polskiej",
+      "external_ids": {
+        "wikidata_qid": "Q98975",
+        "ipu_country_code": "PL",
+        "ipu_parliament_code": "PL",
+        "ipu_chamber_code": "PL-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q98975",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2563071312."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/PL/PL-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for PL-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Polish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UCQN_0-_3vSySNyF4uDa4Zbw/streams",
+      "provenance_note": "The Senate profile links to senat.gov.pl and matches its Wikidata channel ID. Day three of sitting 71 of the eleventh term played. The Sejm has a separate channel.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UCQN_0-_3vSySNyF4uDa4Zbw/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q98975"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate profile links to senat.gov.pl and matches its Wikidata channel ID. Day three of sitting 71 of the eleventh term played. The Sejm has a separate channel."
+        }
+      ]
+    },
+    {
+      "id": "uruguay-representatives-webcasts",
+      "name": "Uruguay Chamber of Representatives Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Uruguay",
+      "legislature": "Cámara de Representantes",
+      "external_ids": {
+        "wikidata_qid": "Q320303",
+        "ipu_country_code": "UY",
+        "ipu_parliament_code": "UY",
+        "ipu_chamber_code": "UY-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q320303",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2555622137."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/UY/UY-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for UY-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Spanish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UCUxioxgZ7obrP3wVJApAK1w/streams",
+      "provenance_note": "The Chamber’s channel ID matches Wikidata and @diputados_uy links to parlamento.gub.uy. Its extraordinary sitting of 15 December 2026 played. The index also includes joint events.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UCUxioxgZ7obrP3wVJApAK1w/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q320303"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Chamber’s channel ID matches Wikidata and @diputados_uy links to parlamento.gub.uy. Its extraordinary sitting of 15 December 2026 played. The index also includes joint events."
+        }
+      ]
+    },
+    {
+      "id": "uruguay-senate-webcasts",
+      "name": "Uruguay Senate Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Uruguay",
+      "legislature": "Cámara de Senadores",
+      "external_ids": {
+        "wikidata_qid": "Q1149788",
+        "ipu_country_code": "UY",
+        "ipu_parliament_code": "UY",
+        "ipu_chamber_code": "UY-UC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1149788",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2555622164."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/UY/UY-UC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for UY-UC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Spanish",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UCyM7oro5NhR5oPyMEFB_rUA/streams",
+      "provenance_note": "The Senate channel ID matches Wikidata and @SenadoUY links to parlamento.gub.uy. The 15 December 2026 Senate sitting played. Select Cámara de Senadores among joint and committee events.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UCyM7oro5NhR5oPyMEFB_rUA/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1149788"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "The Senate channel ID matches Wikidata and @SenadoUY links to parlamento.gub.uy. The 15 December 2026 Senate sitting played. Select Cámara de Senadores among joint and committee events."
+        }
+      ]
+    },
+    {
+      "id": "slovenia-assembly-regular-sittings",
+      "name": "Slovenia National Assembly Regular Sittings",
+      "jurisdiction_level": "national",
+      "country_or_region": "Slovenia",
+      "legislature": "Državni zbor",
+      "external_ids": {
+        "wikidata_qid": "Q1568676",
+        "ipu_country_code": "SI",
+        "ipu_parliament_code": "SI",
+        "ipu_chamber_code": "SI-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1568676",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2547950106."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/SI/SI-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for SI-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Slovenian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://365.rtvslo.si/oddaja/redne-seje-drzavnega-zbora/173250742",
+      "provenance_note": "RTV Slovenija publishes regular National Assembly sittings on RTV 365. Part two of sitting five on 17 December 2026 played.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://365.rtvslo.si/oddaja/redne-seje-drzavnega-zbora/173250742",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://365.rtvslo.si/oddaja/redne-seje-drzavnega-zbora/173250742"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "RTV Slovenija publishes regular National Assembly sittings on RTV 365. Part two of sitting five on 17 December 2026 played."
+        }
+      ]
+    },
+    {
+      "id": "slovenia-assembly-joint-committees",
+      "name": "Slovenia National Assembly Joint Committee Meetings",
+      "jurisdiction_level": "national",
+      "country_or_region": "Slovenia",
+      "legislature": "Državni zbor",
+      "external_ids": {
+        "wikidata_qid": "Q1568676",
+        "ipu_country_code": "SI",
+        "ipu_parliament_code": "SI",
+        "ipu_chamber_code": "SI-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1568676",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2547950106."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/SI/SI-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for SI-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Slovenian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://365.rtvslo.si/oddaja/skupne-seje-delovnih-teles-drzavnega-zbora/173250784",
+      "provenance_note": "RTV 365 lists joint meetings of National Assembly working bodies. The Defence and Foreign Policy committees meeting on 27 November 2026 played.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://365.rtvslo.si/oddaja/skupne-seje-delovnih-teles-drzavnega-zbora/173250784",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://365.rtvslo.si/oddaja/skupne-seje-delovnih-teles-drzavnega-zbora/173250784"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "RTV 365 lists joint meetings of National Assembly working bodies. The Defence and Foreign Policy committees meeting on 27 November 2026 played."
+        }
+      ]
+    },
+    {
+      "id": "slovenia-assembly-extraordinary-sittings",
+      "name": "Slovenia National Assembly Extraordinary Sittings",
+      "jurisdiction_level": "national",
+      "country_or_region": "Slovenia",
+      "legislature": "Državni zbor",
+      "external_ids": {
+        "wikidata_qid": "Q1568676",
+        "ipu_country_code": "SI",
+        "ipu_parliament_code": "SI",
+        "ipu_chamber_code": "SI-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1568676",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2547950106."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/SI/SI-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for SI-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Slovenian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://365.rtvslo.si/oddaja/izredne-seje-drzavnega-zbora/173250743",
+      "provenance_note": "RTV Slovenija publishes extraordinary National Assembly sittings on RTV 365. Part two of sitting 37 on 22 December 2026 played.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://365.rtvslo.si/oddaja/izredne-seje-drzavnega-zbora/173250743",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://365.rtvslo.si/oddaja/izredne-seje-drzavnega-zbora/173250743"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:52:13.204103+00:00",
+          "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "RTV Slovenija publishes extraordinary National Assembly sittings on RTV 365. Part two of sitting 37 on 22 December 2026 played."
+        }
+      ]
+    },
+    {
+      "id": "hungary-assembly-webcasts",
+      "name": "Hungary National Assembly Webcasts",
+      "jurisdiction_level": "national",
+      "country_or_region": "Hungary",
+      "legislature": "Országgyűlés",
+      "external_ids": {
+        "wikidata_qid": "Q648716",
+        "ipu_country_code": "HU",
+        "ipu_parliament_code": "HU",
+        "ipu_chamber_code": "HU-LC01"
+      },
+      "identity_sources": [
+        {
+          "source": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q648716",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Institution name and official website checked in Wikidata revision 2578816958."
+        },
+        {
+          "source": "ipu_parline",
+          "url": "https://data.ipu.org/parliament/HU/HU-LC01/",
+          "checked_on": "2026-12-27",
+          "confidence": "high",
+          "notes": "Parline directory checked for HU-LC01. Viewing evidence checked separately."
+        }
+      ],
+      "language": "Hungarian",
+      "source_type": "official_page",
+      "source_kind": "official_page",
+      "playback_url": null,
+      "playback_policy": "link_out",
+      "official_url": "https://www.youtube.com/channel/UCz4RJ6wkXoc3iG3cTxl5sOQ/streams",
+      "provenance_note": "Telex identifies OrszággyűlésÉLŐ as the parliamentary stream and PORT describes it as the official channel. The channel links to parlament.hu. The 21 December 2026 sitting played. The Assembly website presented a CAPTCHA.",
+      "technical_status": "link_only",
+      "stability_risk": "unknown",
+      "availability": "event_based",
+      "accessibility": {
+        "captions": "unknown",
+        "caption_languages": [],
+        "sign_language": "unknown",
+        "audio_description": "unknown",
+        "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+      },
+      "epg_sources": [
+        {
+          "scraper": "planned",
+          "scraper_status": "planned",
+          "url": "https://www.youtube.com/channel/UCz4RJ6wkXoc3iG3cTxl5sOQ/streams",
+          "method": "GET",
+          "kind": "official_event_or_recording_index"
+        }
+      ],
+      "permission": {
+        "status": "personal_use_pending_review",
+        "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+        "evidence": [
+          "https://telex.hu/belfold/2026/07/04/a-nyar-youtube-slagere-a-parlamenti-elo-kozvetites"
+        ],
+        "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+      },
+      "validation_history": [
+        {
+          "checked_at": "2026-12-27T17:53:43.853572+00:00",
+          "report_path": "reports/health/2026-12-27-hungary-assembly-deep-browser.json",
+          "method": "browser_player",
+          "status": "ok",
+          "note": "Telex identifies OrszággyűlésÉLŐ as the parliamentary stream and PORT describes it as the official channel. The channel links to parlament.hu. The 21 December 2026 sitting played. The Assembly website presented a CAPTCHA."
+        }
+      ]
     }
   ]
 }

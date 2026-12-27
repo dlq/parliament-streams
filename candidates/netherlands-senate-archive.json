@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "Historical selections only. The Eerste Kamer channel ID matches Wikidata. Under Algemene Beschouwingen the 2014 government reply played. The 21 December 2021 expert hearing also played in the channel’s expert meetings playlist. Current livestreams remain unverified.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-alternate-chamber-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "netherlands-senate-archive",
+    "name": "Netherlands Senate Historical Debates and Hearings",
+    "jurisdiction_level": "national",
+    "country_or_region": "Netherlands",
+    "legislature": "Eerste Kamer der Staten-Generaal",
+    "external_ids": {
+      "wikidata_qid": "Q59486",
+      "ipu_country_code": "NL",
+      "ipu_parliament_code": "NL",
+      "ipu_chamber_code": "NL-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q59486",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2559702961."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/NL/NL-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for NL-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Dutch",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/@EersteKamer/playlists",
+    "provenance_note": "Historical selections only. The Eerste Kamer channel ID matches Wikidata. Under Algemene Beschouwingen the 2014 government reply played. The 21 December 2021 expert hearing also played in the channel’s expert meetings playlist. Current livestreams remain unverified.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/@EersteKamer/playlists",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.wikidata.org/wiki/Q59486"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T17:52:13.204103+00:00",
+        "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "Historical selections only. The Eerste Kamer channel ID matches Wikidata. Under Algemene Beschouwingen the 2014 government reply played. The 21 December 2021 expert hearing also played in the channel’s expert meetings playlist. Current livestreams remain unverified."
+      }
+    ]
+  }
+}

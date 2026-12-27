@@ -123,7 +123,7 @@ for dated coverage counts and source decisions.
 ## Rights And Permission Work
 
 The [rights evidence queue](https://github.com/dlq/parliament-streams/issues/13)
-tracks source-specific follow-up. As of this review, **200 of 271 sources** retain
+tracks source-specific follow-up. As of this review, **213 of 284 sources** retain
 a permission status ending in `pending_review`. This is an evidence queue, not a statement that all uses are
 prohibited or permitted. Catalogue fields and dated source findings govern each
 source's presentation.

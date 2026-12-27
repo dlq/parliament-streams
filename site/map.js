@@ -18,6 +18,8 @@ const lienchiangGeometryUrl = mapAssetUrl("lienchiang-odbl.geojson");
 
 
 const fallbackCountryNames = {
+  HU: "Hungary",
+  UY: "Uruguay",
   BG: "Bulgaria",
   CY: "Cyprus", SG: "Singapore", LV: "Latvia", TT: "Trinidad and Tobago", ZA: "South Africa",
   RS: "Serbia",

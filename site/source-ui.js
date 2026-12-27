@@ -3,6 +3,8 @@
 const jurisdictionFlagAssets = window.ParliamentStreamsFlags;
 
 const jurisdictionCodes = {
+  "Hungary": "HU",
+  "Uruguay": "UY",
   "Bulgaria": "BG",
   "Cyprus": "CY",
   "Singapore": "SG",

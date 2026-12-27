@@ -1,0 +1,330 @@
+{
+  "checked_at": "2026-12-27T17:52:13.204103+00:00",
+  "scope": "Muted Chromium checks of public recordings. Playback advanced and decoded frames were visually inspected beyond title cards. No assurance of uninterrupted live coverage, language tracks or reuse permission.",
+  "results": [
+    {
+      "id": "belgium-senate-recordings",
+      "status": "ok",
+      "note": "The Senate points to its plenary YouTube channel for the meeting of 2 February 2024. Plenum – Belgian Senate links back to senate.be. That sitting and 3 April 2026 played. The archive is selective.",
+      "chambers": [
+        "BE-UC01"
+      ],
+      "official_reference": "https://senate.be/event/20240202-plen3/20240202-plen3_nl.html",
+      "viewing_page": "https://www.youtube.com/channel/UC7juQCo1UCZLOnagICOx1Rg/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=5h4wK_slgFg",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.502624,
+            1813.767667
+          ],
+          "total_frames": [
+            190,
+            437
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c51XO9UzSmo",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.697039,
+            1813.9539
+          ],
+          "total_frames": [
+            256,
+            502
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switzerland-council-of-states-webcasts",
+      "status": "ok",
+      "note": "The parliamentary delegation report identifies @ParlCH. Look for Council of States in this shared Federal Assembly channel. The 17 December 2026 Council of States sitting played. The National Council has a separate catalogue entry.",
+      "chambers": [
+        "CH-UC01"
+      ],
+      "official_reference": "https://www.parlament.ch/centers/documents/fr/ERD-Winterteilsession-FR-25.pdf",
+      "viewing_page": "https://www.youtube.com/channel/UC4qvr78QbgohCOKhc8wuulA/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=BwJooJRCh14",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.719322,
+            1813.979568
+          ],
+          "total_frames": [
+            309,
+            556
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chile-senate-webcasts",
+      "status": "ok",
+      "note": "The Senate directs viewers to @TVSENADOCHILE. Select Sesión de Sala for plenary proceedings. The 22 December 2026 ordinary session played.",
+      "chambers": [
+        "CL-UC01"
+      ],
+      "official_reference": "https://www.senado.cl/comunicaciones/noticias/todo-listo-para-el-mensaje-presidencial-2025",
+      "viewing_page": "https://www.youtube.com/@TVSENADOCHILE/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=cG2p30fXHZQ",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.924109,
+            1814.161831
+          ],
+          "total_frames": [
+            227,
+            473
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spain-senate-webcasts",
+      "status": "ok",
+      "note": "The official Senado de España profile links to senado.es and its channel ID matches the Senate Wikidata entry. The constituent sitting on 23 December 2026 played in the sonido sala listing.",
+      "chambers": [
+        "ES-UC01"
+      ],
+      "official_reference": "https://www.wikidata.org/wiki/Q855343",
+      "viewing_page": "https://www.youtube.com/channel/UCvux6CMNQuTBRZn3aaoTH7w/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=wu-BlqN4wYY",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1806.068141,
+            1814.30928
+          ],
+          "total_frames": [
+            204,
+            450
+          ]
+        }
+      ]
+    },
+    {
+      "id": "france-senate-webcasts",
+      "status": "ok",
+      "note": "The Senate’s public visitor guide identifies youtube.com/senat. Questions to the Government and a hearing on sports broadcasting rights played. This link opens the Senate’s YouTube channel. The separate Direct Sénat website remains under review.",
+      "chambers": [
+        "FR-UC01"
+      ],
+      "official_reference": "https://www.youtube.com/senat",
+      "viewing_page": "https://www.youtube.com/senat/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=CifRMpOfOmg",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1804.927837,
+            1813.179277
+          ],
+          "total_frames": [
+            152,
+            401
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xrRI1W7fw2A",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.780251,
+            1814.044441
+          ],
+          "total_frames": [
+            328,
+            577
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netherlands-senate-archive",
+      "status": "ok",
+      "note": "Historical selections only. The Eerste Kamer channel ID matches Wikidata. Under Algemene Beschouwingen the 2014 government reply played. The 21 December 2021 expert hearing also played in the channel’s expert meetings playlist. Current livestreams remain unverified.",
+      "chambers": [
+        "NL-UC01"
+      ],
+      "official_reference": "https://www.wikidata.org/wiki/Q59486",
+      "viewing_page": "https://www.youtube.com/@EersteKamer/playlists",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=uhqNswZ4bxE",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.565014,
+            1813.82352
+          ],
+          "total_frames": [
+            215,
+            422
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AUB2gJ7vBho",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.717448,
+            1813.971486
+          ],
+          "total_frames": [
+            203,
+            449
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poland-senate-webcasts",
+      "status": "ok",
+      "note": "The Senate profile links to senat.gov.pl and matches its Wikidata channel ID. Day three of sitting 71 of the eleventh term played. The Sejm has a separate channel.",
+      "chambers": [
+        "PL-UC01"
+      ],
+      "official_reference": "https://www.wikidata.org/wiki/Q98975",
+      "viewing_page": "https://www.youtube.com/channel/UCQN_0-_3vSySNyF4uDa4Zbw/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=K62BJO8d52A",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.794123,
+            1814.034032
+          ],
+          "total_frames": [
+            259,
+            505
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay-representatives-webcasts",
+      "status": "ok",
+      "note": "The Chamber’s channel ID matches Wikidata and @diputados_uy links to parlamento.gub.uy. Its extraordinary sitting of 15 December 2026 played. The index also includes joint events.",
+      "chambers": [
+        "UY-LC01"
+      ],
+      "official_reference": "https://www.wikidata.org/wiki/Q320303",
+      "viewing_page": "https://www.youtube.com/channel/UCUxioxgZ7obrP3wVJApAK1w/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=7IJh59mBJTA",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.56383,
+            1813.821304
+          ],
+          "total_frames": [
+            260,
+            510
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay-senate-webcasts",
+      "status": "ok",
+      "note": "The Senate channel ID matches Wikidata and @SenadoUY links to parlamento.gub.uy. The 15 December 2026 Senate sitting played. Select Cámara de Senadores among joint and committee events.",
+      "chambers": [
+        "UY-UC01"
+      ],
+      "official_reference": "https://www.wikidata.org/wiki/Q1149788",
+      "viewing_page": "https://www.youtube.com/channel/UCyM7oro5NhR5oPyMEFB_rUA/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=l9g0E6cbQtA",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1804.874618,
+            1813.113751
+          ],
+          "total_frames": [
+            231,
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slovenia-assembly-regular-sittings",
+      "status": "ok",
+      "note": "RTV Slovenija publishes regular National Assembly sittings on RTV 365. Part two of sitting five on 17 December 2026 played.",
+      "chambers": [
+        "SI-LC01"
+      ],
+      "official_reference": "https://365.rtvslo.si/oddaja/redne-seje-drzavnega-zbora/173250742",
+      "viewing_page": "https://365.rtvslo.si/oddaja/redne-seje-drzavnega-zbora/173250742",
+      "samples": [
+        {
+          "url": "https://365.rtvslo.si/arhiv/redne-seje-drzavnega-zbora/175273370",
+          "offset_seconds": 300,
+          "playback_seconds": [
+            303.320576,
+            309.535856
+          ],
+          "total_frames": [
+            264,
+            420
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slovenia-assembly-joint-committees",
+      "status": "ok",
+      "note": "RTV 365 lists joint meetings of National Assembly working bodies. The Defence and Foreign Policy committees meeting on 27 November 2026 played.",
+      "chambers": [
+        "SI-LC01"
+      ],
+      "official_reference": "https://365.rtvslo.si/oddaja/skupne-seje-delovnih-teles-drzavnega-zbora/173250784",
+      "viewing_page": "https://365.rtvslo.si/oddaja/skupne-seje-delovnih-teles-drzavnega-zbora/173250784",
+      "samples": [
+        {
+          "url": "https://365.rtvslo.si/arhiv/skupne-seje-delovnih-teles-drzavnega-zbora/175268111",
+          "offset_seconds": 300,
+          "playback_seconds": [
+            303.114859,
+            309.321289
+          ],
+          "total_frames": [
+            230,
+            385
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slovenia-assembly-extraordinary-sittings",
+      "status": "ok",
+      "note": "RTV Slovenija publishes extraordinary National Assembly sittings on RTV 365. Part two of sitting 37 on 22 December 2026 played.",
+      "chambers": [
+        "SI-LC01"
+      ],
+      "official_reference": "https://365.rtvslo.si/oddaja/izredne-seje-drzavnega-zbora/173250743",
+      "viewing_page": "https://365.rtvslo.si/oddaja/izredne-seje-drzavnega-zbora/173250743",
+      "samples": [
+        {
+          "url": "https://365.rtvslo.si/arhiv/izredne-seje-drzavnega-zbora/175274792",
+          "offset_seconds": 300,
+          "playback_seconds": [
+            300.661603,
+            306.864338
+          ],
+          "total_frames": [
+            285,
+            440
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-27T17:53:43.853572+00:00",
+  "scope": "Muted Chromium checks of public recordings. Playback advanced and decoded frames were visually inspected beyond title cards. No assurance of uninterrupted live coverage, language tracks or reuse permission.",
+  "results": [
+    {
+      "id": "hungary-assembly-webcasts",
+      "status": "ok",
+      "note": "Telex identifies OrszággyűlésÉLŐ as the parliamentary stream and PORT describes it as the official channel. The channel links to parlament.hu. The 21 December 2026 sitting played. The Assembly website presented a CAPTCHA.",
+      "chambers": [
+        "HU-LC01"
+      ],
+      "official_reference": "https://telex.hu/belfold/2026/07/04/a-nyar-youtube-slagere-a-parlamenti-elo-kozvetites",
+      "viewing_page": "https://www.youtube.com/channel/UCz4RJ6wkXoc3iG3cTxl5sOQ/streams",
+      "samples": [
+        {
+          "url": "https://www.youtube.com/watch?v=5ZqU7aJyBrc",
+          "offset_seconds": 1800,
+          "playback_seconds": [
+            1805.49251,
+            1813.736535
+          ],
+          "total_frames": [
+            239,
+            486
+          ]
+        }
+      ]
+    }
+  ]
+}

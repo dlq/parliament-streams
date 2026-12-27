@@ -71,9 +71,9 @@
     "default_displayed_records": 948,
     "eligible_records": 940,
     "legal_holds_excluded_from_service_queue": 8,
-    "eligible_records_with_exact_catalogue_matches": 246,
-    "eligible_records_without_exact_catalogue_matches": 694,
-    "distinct_catalogue_ids_linked": 257,
+    "eligible_records_with_exact_catalogue_matches": 257,
+    "eligible_records_without_exact_catalogue_matches": 683,
+    "distinct_catalogue_ids_linked": 270,
     "historical_service_cohort": 652,
     "outside_historical_service_cohort": 288,
     "records_with_new_source_followups": 308,
@@ -83,14 +83,14 @@
       "partial_source_followup": 308
     },
     "all_dimensions_validated": 0,
-    "catalogue_sources": 271,
+    "catalogue_sources": 284,
     "catalogue_sources_with_implemented_schedule_parser": 42,
     "catalogue_aggregate_permission_statuses": {
       "embed_only": 4,
       "explicit_reuse_with_conditions": 47,
       "no_third_party_reuse": 20,
       "noncommercial_pending_review": 11,
-      "personal_use_pending_review": 189
+      "personal_use_pending_review": 202
     },
     "aggregate_permission_status_is_not_per_use_clearance": true
   },
@@ -7045,7 +7045,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "belgium-senate-recordings"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7203,7 +7205,9 @@
       "name": "Council of States",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "switzerland-council-of-states-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7241,7 +7245,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "chile-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7535,7 +7541,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "spain-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7603,7 +7611,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "france-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -7741,7 +7751,9 @@
       "name": "National Assembly",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "hungary-assembly-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8419,7 +8431,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "netherlands-senate-archive"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8551,7 +8565,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "poland-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8649,7 +8665,11 @@
       "name": "National Assembly",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "slovenia-assembly-extraordinary-sittings",
+        "slovenia-assembly-joint-committees",
+        "slovenia-assembly-regular-sittings"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8885,7 +8905,9 @@
       "name": "House of Representatives",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "uruguay-representatives-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {
@@ -8903,7 +8925,9 @@
       "name": "Senate",
       "level": "national",
       "inventory_grain": "chamber",
-      "catalogue_ids": [],
+      "catalogue_ids": [
+        "uruguay-senate-webcasts"
+      ],
       "historical_service_review": null,
       "source_followups": [
         {

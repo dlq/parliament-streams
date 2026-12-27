@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The Senate channel ID matches Wikidata and @SenadoUY links to parlamento.gub.uy. The 15 December 2026 Senate sitting played. Select Cámara de Senadores among joint and committee events.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-alternate-chamber-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "uruguay-senate-webcasts",
+    "name": "Uruguay Senate Webcasts",
+    "jurisdiction_level": "national",
+    "country_or_region": "Uruguay",
+    "legislature": "Cámara de Senadores",
+    "external_ids": {
+      "wikidata_qid": "Q1149788",
+      "ipu_country_code": "UY",
+      "ipu_parliament_code": "UY",
+      "ipu_chamber_code": "UY-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1149788",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2555622164."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/UY/UY-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for UY-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Spanish",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/channel/UCyM7oro5NhR5oPyMEFB_rUA/streams",
+    "provenance_note": "The Senate channel ID matches Wikidata and @SenadoUY links to parlamento.gub.uy. The 15 December 2026 Senate sitting played. Select Cámara de Senadores among joint and committee events.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/channel/UCyM7oro5NhR5oPyMEFB_rUA/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.wikidata.org/wiki/Q1149788"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T17:52:13.204103+00:00",
+        "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The Senate channel ID matches Wikidata and @SenadoUY links to parlamento.gub.uy. The 15 December 2026 Senate sitting played. Select Cámara de Senadores among joint and committee events."
+      }
+    ]
+  }
+}

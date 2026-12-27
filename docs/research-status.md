@@ -10,12 +10,15 @@ The [muted browser samples](../reports/health/2026-12-27-parline-deep-browser.js
 cover Cyprus, Poland’s Sejm, Singapore, Argentina’s Senate, Latvia, Germany’s Bundesrat, South Africa
 and Trinidad and Tobago. The last two services cover both chambers. The [follow-up review](../reports/discovery/2026-12-27-webcast-followup.md)
 adds the Dominican Senate and Bulgarian National Assembly and confirms Ghana
-plenary coverage. Replaying the same export leaves 12 unmatched chambers and
+plenary coverage. That pass left 12 unmatched chambers and
 six reverse flags. Of 32 newly inaccessible URLs, 27 worked on local recheck.
 
-The catalogue has 271 sources, including 230 official viewing links. There are
-246 eligible identities with a documented match across 257 distinct catalogue
-IDs. No new IPTV or XMLTV admissions.
+The [alternate source review](../reports/discovery/2026-12-27-alternate-chamber-sources.md)
+then added 13 viewing links for 11 of those 12 chambers. Malta remains open.
+A local replay leaves the same six reverse flags. The catalogue has 284 sources,
+including 243 official viewing links. There are 257 eligible identities with
+a documented match across 270 distinct catalogue IDs. No new IPTV or XMLTV
+admissions.
 
 ## US Senate hearing schedules — 26 December 2026
 

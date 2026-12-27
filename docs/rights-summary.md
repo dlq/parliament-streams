@@ -79,8 +79,8 @@ As of 2026-10-28 (canonical viewing catalogue):
   `no_third_party_reuse`, while retaining its official viewing link. A legislature's
   provider designation is separate from the provider's audiovisual rights.
   [Current provider conditions](../reports/discovery/2026-10-24-service-review-us-chambers-c.json).
-- 200 of 271 catalogue entries remain permission-pending: 14 official-vendor
-  HLS, two first-party HLS and 184 official pages. Unpublished research candidates
+- 213 of 284 catalogue entries remain permission-pending: 14 official-vendor
+  HLS, two first-party HLS and 197 official pages. Unpublished research candidates
   are counted separately; no DASH record is in the viewing catalogue.
 - The previous 28-entry review queue remains classified in the dated report;
   it is a historical subset, not the current total.

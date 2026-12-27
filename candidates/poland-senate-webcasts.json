@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The Senate profile links to senat.gov.pl and matches its Wikidata channel ID. Day three of sitting 71 of the eleventh term played. The Sejm has a separate channel.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-alternate-chamber-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "poland-senate-webcasts",
+    "name": "Poland Senate Webcasts",
+    "jurisdiction_level": "national",
+    "country_or_region": "Poland",
+    "legislature": "Senat Rzeczypospolitej Polskiej",
+    "external_ids": {
+      "wikidata_qid": "Q98975",
+      "ipu_country_code": "PL",
+      "ipu_parliament_code": "PL",
+      "ipu_chamber_code": "PL-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q98975",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2563071312."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/PL/PL-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for PL-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "Polish",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/channel/UCQN_0-_3vSySNyF4uDa4Zbw/streams",
+    "provenance_note": "The Senate profile links to senat.gov.pl and matches its Wikidata channel ID. Day three of sitting 71 of the eleventh term played. The Sejm has a separate channel.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/channel/UCQN_0-_3vSySNyF4uDa4Zbw/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.wikidata.org/wiki/Q98975"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T17:52:13.204103+00:00",
+        "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The Senate profile links to senat.gov.pl and matches its Wikidata channel ID. Day three of sitting 71 of the eleventh term played. The Sejm has a separate channel."
+      }
+    ]
+  }
+}

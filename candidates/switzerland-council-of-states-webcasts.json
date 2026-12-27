@@ -1,0 +1,83 @@
+{
+  "candidate_version": 1,
+  "status": "promoted",
+  "created_on": "2026-12-27",
+  "updated_on": "2026-12-27",
+  "decision_notes": [
+    "The parliamentary delegation report identifies @ParlCH. Look for Council of States in this shared Federal Assembly channel. The 17 December 2026 Council of States sitting played. The National Council has a separate catalogue entry.",
+    "Muted browser checks and source attribution in reports/health/2026-12-27-alternate-chamber-deep-browser.json. Official link only.",
+    "2026-12-27 — Published as an official viewing link after reviewing recorded proceedings."
+  ],
+  "channel": {
+    "id": "switzerland-council-of-states-webcasts",
+    "name": "Switzerland Council of States Webcasts",
+    "jurisdiction_level": "national",
+    "country_or_region": "Switzerland",
+    "legislature": "Council of States",
+    "external_ids": {
+      "wikidata_qid": "Q609037",
+      "ipu_country_code": "CH",
+      "ipu_parliament_code": "CH",
+      "ipu_chamber_code": "CH-UC01"
+    },
+    "identity_sources": [
+      {
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q609037",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Institution name and official website checked in Wikidata revision 2547958935."
+      },
+      {
+        "source": "ipu_parline",
+        "url": "https://data.ipu.org/parliament/CH/CH-UC01/",
+        "checked_on": "2026-12-27",
+        "confidence": "high",
+        "notes": "Parline directory checked for CH-UC01. Viewing evidence checked separately."
+      }
+    ],
+    "language": "German / French / Italian",
+    "source_type": "official_page",
+    "source_kind": "official_page",
+    "playback_url": null,
+    "playback_policy": "link_out",
+    "official_url": "https://www.youtube.com/channel/UC4qvr78QbgohCOKhc8wuulA/streams",
+    "provenance_note": "The parliamentary delegation report identifies @ParlCH. Look for Council of States in this shared Federal Assembly channel. The 17 December 2026 Council of States sitting played. The National Council has a separate catalogue entry.",
+    "technical_status": "link_only",
+    "stability_risk": "unknown",
+    "availability": "event_based",
+    "accessibility": {
+      "captions": "unknown",
+      "caption_languages": [],
+      "sign_language": "unknown",
+      "audio_description": "unknown",
+      "notes": "Languages describe the service. Individual audio tracks, captions and interpretation were not assessed."
+    },
+    "epg_sources": [
+      {
+        "scraper": "planned",
+        "scraper_status": "planned",
+        "url": "https://www.youtube.com/channel/UC4qvr78QbgohCOKhc8wuulA/streams",
+        "method": "GET",
+        "kind": "official_event_or_recording_index"
+      }
+    ],
+    "permission": {
+      "status": "personal_use_pending_review",
+      "summary": "Public viewing page with recorded parliamentary proceedings. No independent grant for media reuse was verified.",
+      "evidence": [
+        "https://www.parlament.ch/centers/documents/fr/ERD-Winterteilsession-FR-25.pdf"
+      ],
+      "recommendation": "Open the official channel. Review permission separately before embedding or redistribution."
+    },
+    "validation_history": [
+      {
+        "checked_at": "2026-12-27T17:52:13.204103+00:00",
+        "report_path": "reports/health/2026-12-27-alternate-chamber-deep-browser.json",
+        "method": "browser_player",
+        "status": "ok",
+        "note": "The parliamentary delegation report identifies @ParlCH. Look for Council of States in this shared Federal Assembly channel. The 17 December 2026 Council of States sitting played. The National Council has a separate catalogue entry."
+      }
+    ]
+  }
+}
