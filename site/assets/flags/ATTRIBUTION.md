@@ -1,5 +1,8 @@
 # Flag Asset Attribution
 
+See the [27 December source register](SOURCES.md) for new thumbnails.
+The dated reviews below describe coverage at the time of each review.
+
 - `bern.svg` is the [canton of Bern flag](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Bern.svg),
   Paul Boesch's official design, marked public domain as a Swiss public-law
   body's coat of arms. The original SVG is unchanged; copyright status does
@@ -246,9 +249,7 @@ make official symbols project branding or imply endorsement.
 
 The French Community uses the existing `wallonia.svg` (CC0). Its own Parliament
 confirms that the Community adopted the red-rooster-on-yellow flag in 1975; this
-is independently verified Community flag use. Chakma and Lai
-retain a neutral legislature mark until a complete adopted flag and usable
-artwork are verified. Details and primary sources are in the flag review.
+is independently verified Community flag use. Chakma and Lai originally used neutral marks. Lai now uses its council emblem. Details and primary sources are in the flag review.
 
 
 ### 13 November 2026 flag review
@@ -261,19 +262,18 @@ artwork are verified. Details and primary sources are in the flag review.
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Riau_Islands.svg).
 - [Montevideo's flag project](https://www.gub.uy/ministerio-educacion-cultura/comunicacion/calendario-actividades/proyecto-bandera-bandera-para-montevideo)
   describes a proposal and says the department has no official flag. No
-  subsequent adoption was found in the department's publications.
+  subsequent adoption was found in the department's publications. We use its arms.
 - [Aceh's provincial government](https://humas.acehprov.go.id/mualem-dek-fadh-dorong-pusat-tuntaskan-tiga-persoalan-strategis-aceh-dana-otsus-bendera-aceh-dan-lapangan-blang-padang/)
   reported on 2 November that discussions with the national government
-  continued. The existing flag dispute remains unresolved.
-- Central Kalimantan, Central Java and Yogyakarta retain the neutral mark.
+  continued. We use the provincial arms while the flag dispute remains unresolved.
+- Central Kalimantan, Central Java and Yogyakarta now use provincial arms.
   Available government records show an emblem, an event or official-use
   banner, or emblem-use rules. An adopted general territorial flag and
   matching artwork were not confirmed.
-- Eastern Cape, Free State, Northern Cape and Western Cape retain the neutral
-  mark. The [national archives](https://www.nationalarchives.gov.za/provincial-coats-arms)
+- Eastern Cape, Free State, Northern Cape and Western Cape now use provincial arms. The [national archives](https://www.nationalarchives.gov.za/provincial-coats-arms)
   identify their coats of arms. A current adopted flag was not confirmed for
   any of the four provinces.
-- Chakma and Lai Autonomous Districts retain the neutral mark. The
+- Chakma remains unillustrated. Lai now uses a council emblem. The
   [Chakma council's anniversary record](https://www.cadc.gov.in/2024/04/)
   identifies the flag flown there as India's national flag. The
   [Lai council site](https://ladc.mizoram.gov.in/page/brief-history-of-ladc)

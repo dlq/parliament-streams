@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -46,4 +46,24 @@ test("lazy player code and locale changes invalidate their publication URLs", as
   const second = await readFile(join(directory, "index.html"), "utf8");
   assert.notEqual(version(first), version(second));
   assert.notEqual(player(first), player(second));
+});
+
+test("jurisdiction symbols have local artwork, sources and country-specific matches", async () => {
+  const root = new URL("../site/assets/flags/", import.meta.url);
+  const { labels, symbols } = JSON.parse(await readFile(new URL("inventory.json", root), "utf8"));
+  const inventory = JSON.parse(await readFile(new URL("../data/institutions.json", import.meta.url), "utf8"));
+  const ids = new Set(inventory.records.map(row => row.id));
+  for (const id of Object.keys(labels)) assert.ok(ids.has(id), id);
+  assert.equal(symbols.CO["Córdoba"], "co-cor.webp");
+  assert.equal(symbols.UY.Florida, "uy-fd.webp");
+  assert.equal(symbols.UY["Río Negro"], "uy-rn.webp");
+  const registry = await readFile(new URL("../../flags.js", root), "utf8");
+  const files = new Set(Object.values(symbols).flatMap(group => Object.values(group)));
+  for (const [, name] of registry.matchAll(/assets\/flags\/symbols\/([^"]+)/g)) files.add(name);
+  const credits = await readFile(new URL("SOURCES.md", root), "utf8");
+  assert.deepEqual(new Set(await readdir(new URL("symbols/", root))), files);
+  for (const file of files) {
+    assert.match(file, /^[a-z0-9-]+\.webp$/);
+    assert.ok(credits.includes(`[${file}](<https://`), file);
+  }
 });

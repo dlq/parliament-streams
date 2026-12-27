@@ -3,7 +3,7 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
 
   const shared = window.ParliamentStreamsI18n;
   const translations = window.ParliamentStreamsInstitutionsI18n;
-  let data;
+  let data, grouping, inventory;
   const query = new URLSearchParams(window.location.search);
   const byId = (id) => document.getElementById(id);
   const statuses = {
@@ -40,7 +40,7 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
   const pageUrl = (id) => `https://dlq.ca/parliament-streams/institutions.html${id ? `?q=${encodeURIComponent(id)}&status=all` : ""}`;
   let countries = [];
   let records = new Map();
-  let openCountries = new Set();
+  const { jurisdictionName, jurisdictionCell } = window.ParliamentStreamsSourceUI.create(() => state.locale);
   const countryLabels = new Map();
   const countryName = (country) => {
     if (countryLabels.has(country)) return countryLabels.get(country);
@@ -182,6 +182,23 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     return disclosure;
   }
 
+  function parentOf(row) {
+    const parent = row.relationships.find((relation) => relation.type === "chamber_of_existing_umbrella_legislature");
+    return records.get(parent?.institution_id);
+  }
+
+  function placeOf(row) {
+    if (row.level === "national") return row.country;
+    const id = grouping?.institutions?.[row.id]?.jurisdiction_id;
+    const reviewed = grouping?.jurisdictions?.[id]?.label;
+    if (reviewed) return reviewed;
+    if (inventory?.labels?.[row.id]) return inventory.labels[row.id];
+    const sibling = row.relationships.find((relation) =>
+      relation.type === "sibling_upper_chamber_same_state_as_existing_assembly_anchor");
+    const label = records.get(sibling?.institution_id)?.jurisdiction_label ?? row.jurisdiction_label;
+    return label && label !== row.country ? label : "";
+  }
+
   function institutionRow(row, children) {
     const item = element("li", "institution-row");
     item.id = row.id;
@@ -192,9 +209,8 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     const isolatedName = element("bdi", "", row.name);
     name.append(isolatedName);
     identity.append(name);
-    const parent = row.relationships.find((relation) => relation.type === "chamber_of_existing_umbrella_legislature");
-    const parentName = parent && !children.has(parent.institution_id) ? records.get(parent.institution_id)?.name : "";
-    identity.append(element("span", "institution-jurisdiction", [row.jurisdiction_label, parentName].filter(Boolean).join(" · ")));
+    const parent = parentOf(row);
+    if (parent && !children.has(parent.id)) identity.append(element("span", "institution-jurisdiction", parent.name));
     const status = element("span", "institution-status", message(statuses[row.status]));
     status.dataset.status = row.status;
     const viewing = element("div", "institution-viewing");
@@ -207,8 +223,10 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     } else {
       viewing.textContent = message("noService");
     }
-    heading.append(identity, status, viewing);
-    item.append(heading, evidence(row));
+    const actions = element("div", "institution-actions");
+    actions.append(evidence(row), viewing);
+    heading.append(identity, status, actions);
+    item.append(heading);
     if (children.get(row.id)?.length) {
       const nested = element("ul", "institution-children");
       nested.setAttribute("aria-label", message("chambers"));
@@ -229,7 +247,7 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
       if (state.status === "default" && !data.scope.default_statuses.includes(row.status)) return false;
       if (!["all", "default"].includes(state.status) && row.status !== state.status) return false;
       const parentNames = row.relationships.map((relation) => records.get(relation.institution_id)?.name ?? "");
-      const text = [row.id, row.name, ...row.aliases, row.country, countryName(row.country), row.jurisdiction_label, ...parentNames].join(" ");
+      const text = [row.id, row.name, ...row.aliases, row.country, countryName(row.country), row.jurisdiction_label, placeOf(parentOf(row) ?? row), ...parentNames].join(" ");
       return !search || normalize(text).includes(search);
     });
     const grouped = new Map();
@@ -243,41 +261,68 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     container.replaceChildren();
     if (!filtered.length) container.append(element("p", "institution-empty", message("empty")));
     const collator = new Intl.Collator(state.locale);
+    if (filtered.length) {
+      const header = element("div", "institution-header");
+      for (const text of [shared.message(state.locale, "jurisdiction"), message("title"), message("status"),
+        window.ParliamentStreamsScheduleI18n.message(state.locale, "actions")]) header.append(element("span", "", text));
+      container.append(header);
+    }
+    const fragment = document.createDocumentFragment();
     for (const [country, rows] of [...grouped].sort(([a], [b]) => collator.compare(countryName(a), countryName(b)))) {
-      const group = element("details", "institution-country");
-      const summary = element("summary");
-      const countryHeading = element("span", "institution-country-name", countryName(country));
-      countryHeading.setAttribute("role", "heading");
-      countryHeading.setAttribute("aria-level", "2");
-      summary.append(countryHeading, element("span", "institution-country-count", new Intl.NumberFormat(state.locale).format(rows.length)));
-      group.append(summary);
-      const populate = () => {
-        if (group.children.length > 1) return;
-        const children = new Map();
-        const rowIds = new Set(rows.map((row) => row.id));
-        const nestedIds = new Set();
-        for (const row of rows) {
-          const parent = row.relationships.find((relation) => relation.type === "chamber_of_existing_umbrella_legislature" && rowIds.has(relation.institution_id));
-          if (!parent) continue;
-          if (!children.has(parent.institution_id)) children.set(parent.institution_id, []);
-          children.get(parent.institution_id).push(row);
-          nestedIds.add(row.id);
+      const group = element("div", "institution-country");
+      const children = new Map();
+      const rowIds = new Set(rows.map((row) => row.id));
+      const code = countries.find((item) => item.name === country)?.code;
+      const symbols = inventory?.symbols?.[code];
+      const places = new Map();
+      for (const row of rows) {
+        const parent = parentOf(row);
+        if (parent && rowIds.has(parent.id)) {
+          if (!children.has(parent.id)) children.set(parent.id, []);
+          children.get(parent.id).push(row);
+          continue;
         }
+        const place = placeOf(parent ?? row);
+        if (!places.has(place)) places.set(place, []);
+        places.get(place).push(row);
+      }
+      const label = (place) => place === country ? countryName(country) : place ? jurisdictionName(place) : message("regional");
+      const ordered = [...places].sort(([a], [b]) => Number(b === country) - Number(a === country)
+        || collator.compare(label(a), label(b)));
+      for (const [place, bodies] of ordered) {
+        const section = element("div", "jurisdiction-group");
+        const title = element("h2", "place-cell");
+        title.innerHTML = jurisdictionCell(place, label(place), place === country ? "" : countryName(country), symbols?.[place]);
         const list = element("ul", "institution-rows");
-        for (const row of rows.filter((row) => !nestedIds.has(row.id)).sort((a, b) => collator.compare(a.name, b.name))) list.append(institutionRow(row, children));
-        group.append(list);
-      };
-      group.addEventListener("toggle", () => {
-        if (group.open) { openCountries.add(country); populate(); } else openCountries.delete(country);
-      });
-      group.open = Boolean(search || state.country || filtered.length < 20 || openCountries.has(country));
-      if (group.open) populate();
-      container.append(group);
+        for (const row of bodies.sort((a, b) => collator.compare(a.name, b.name))) list.append(institutionRow(row, children));
+        section.append(title, list);
+        group.append(section);
+      }
+      fragment.append(group);
+    }
+    container.append(fragment);
+  }
+
+  // This page asset must also work with the shared loader from an older open tab.
+  async function loadSymbols() {
+    const base = location.protocol === "file:" ? "https://dlq.ca/parliament-streams/" : document.baseURI;
+    try {
+      const response = await fetch(new URL("assets/flags/inventory.json", base), { signal: pageSignal, cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      if (!pageSignal?.aborted) console.warn("Legislature symbols unavailable", error);
+      return null;
     }
   }
 
   async function init() {
-    data = await window.ParliamentStreamsData.load("institutions");
+    const products = window.ParliamentStreamsData;
+    [data, grouping, inventory] = await Promise.all([
+      products.load("institutions"),
+      products.optional("catalogue-grouping"),
+      loadSymbols(),
+    ]);
     if (pageSignal?.aborted) return;
     if (data) {
       countries = data.countries;
@@ -286,8 +331,8 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     }
     byId("institution-search").value = state.search;
     byId("institution-search").addEventListener("input", (event) => { state.search = event.target.value; updateUrl(); render(); });
-    byId("institution-country").addEventListener("change", (event) => { state.country = event.target.value; openCountries = new Set(); updateUrl(); render(); });
-    byId("institution-status").addEventListener("change", (event) => { state.status = event.target.value; openCountries = new Set(); updateUrl(); render(); });
+    byId("institution-country").addEventListener("change", (event) => { state.country = event.target.value; updateUrl(); render(); });
+    byId("institution-status").addEventListener("change", (event) => { state.status = event.target.value; updateUrl(); render(); });
     window.ParliamentStreamsPageLocale.bind((locale) => {
       state.locale = locale;
       localize(); render();
@@ -295,7 +340,6 @@ window.ParliamentStreamsPageReady = window.ParliamentStreamsI18n.startPage((page
     byId("institution-clear").addEventListener("click", () => {
       Object.assign(state, { search: "", country: "", status: "default" });
       byId("institution-search").value = "";
-      openCountries = new Set();
       updateUrl(); localize(); render();
       byId("institution-search").focus();
     });

@@ -88,19 +88,16 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
             <input id="search" type="search" autocomplete="off" placeholder="Search country, legislature, or channel">
           </label>
-          <details class="filter-disclosure" open>
-            <summary><span id="filters-label">Filters</span><span class="filter-summary-icon" aria-hidden="true">⌄</span></summary>
-            <div class="filter-controls">
-              <label>
-                <span class="visually-hidden" id="jurisdiction-label">Jurisdiction</span>
-                <select id="level-filter"><option value="">All jurisdictions</option></select>
-              </label>
-              <label>
-                <span class="visually-hidden" id="source-type-label">Source type</span>
-                <select id="format-filter"><option value="">All source types</option></select>
-              </label>
-            </div>
-          </details>
+          <div class="filter-controls">
+            <label>
+              <span class="visually-hidden" id="jurisdiction-label">Jurisdiction</span>
+              <select id="level-filter"><option value="">All jurisdictions</option></select>
+            </label>
+            <label>
+              <span class="visually-hidden" id="source-type-label">Source type</span>
+              <select id="format-filter"><option value="">All source types</option></select>
+            </label>
+          </div>
         </div>
 
         <div data-iptv></div>
@@ -113,8 +110,8 @@
           <section class="table-wrap" id="catalogue-results" aria-label="Catalogue results" tabindex="0">
             <div class="channel-table" id="channel-table">
               <div class="channel-header">
-                <span data-sort-header="source"><button class="sort-button" id="sort-source" type="button" data-sort="source">Source</button></span>
                 <span data-sort-header="jurisdiction"><button class="sort-button" id="sort-jurisdiction" type="button" data-sort="jurisdiction">Jurisdiction</button></span>
+                <span data-sort-header="source"><button class="sort-button" id="sort-source" type="button" data-sort="source">Source</button></span>
                 <span data-sort-header="language"><button class="sort-button" id="sort-language" type="button" data-sort="language">Language</button></span>
                 <span data-sort-header="mode"><button class="sort-button" id="sort-mode" type="button" data-sort="mode">Playback</button></span>
               </div>

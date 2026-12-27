@@ -43,12 +43,10 @@ const heroImages = [
 
 const state = { channels: [], grouping: null, sortExplicit: false, generatedOn: "", locale: window.ParliamentStreamsPageLocale.current(), sort: { key: "source", direction: "ascending" } };
 const elements = {};
-const groupOpenState = new Map();
-const { t, label, slug, jurisdictionName, jurisdictionMark, isPlaybackEnabled, playbackMode, playbackModeLabel, playbackModeDescription, formatDate, sourceNameMarkup, languageMarkup, contentLanguageTag, languageAttribute, escapeHtml } = window.ParliamentStreamsSourceUI.create(() => state.locale, () => state.channels);
+const { t, label, slug, jurisdictionName, jurisdictionCell, isPlaybackEnabled, playbackMode, playbackModeLabel, playbackModeDescription, formatDate, languageMarkup, contentLanguageTag, languageAttribute, escapeHtml } = window.ParliamentStreamsSourceUI.create(() => state.locale, () => state.channels);
 function bindElements() { Object.assign(elements, {
   stats: document.querySelector("#catalogue-stats"),
   list: document.querySelector("#channel-list"),
-  filterDisclosure: document.querySelector(".filter-disclosure"),
   groupReset: document.querySelector("#group-catalogue"),
   count: document.querySelector("#results-count"),
   search: document.querySelector("#search"),
@@ -96,7 +94,6 @@ function applyStaticTranslations() {
   elements.search.placeholder = t("search");
   setText("jurisdiction-label", t("jurisdiction"));
   setText("source-type-label", t("sourceType"));
-  setText("filters-label", t("filters"));
   setText("metric-sources-label", t("metricSources"));
   setText("metric-playable-label", t("metricPlayable"));
   setText("metric-schedules-label", t("metricSchedules"));
@@ -184,22 +181,6 @@ function placementPath(records, id, parentField) {
   }
   return path;
 }
-function groupPath(channel) {
-  const grouping = state.grouping;
-  const placement = grouping?.sources[channel.id]?.placement;
-  if (!placement) return [];
-  return [
-    ...placementPath(grouping.jurisdictions, placement.jurisdiction_id, "parent_id")
-      .map((id) => ({
-        key: `jurisdiction:${id}`,
-        label: jurisdictionName(grouping.jurisdictions[id].label),
-        collapsedByDefault: grouping.jurisdictions[id].kind === "subnational",
-      })),
-    ...placementPath(grouping.institutions, placement.institution_id, "umbrella_id")
-      .map((id) => ({ key: `institution:${id}`, label: grouping.institutions[id].label })),
-    ...(placement.room_id ? [{ key: `room:${placement.room_id}`, label: grouping.rooms[placement.room_id].label }] : []),
-  ];
-}
 function groupingSearchTerms(channel) {
   const grouping = state.grouping;
   const entry = grouping?.sources[channel.id];
@@ -233,42 +214,41 @@ function groupingSearchTerms(channel) {
     entry.placement?.room_id ? grouping.rooms[entry.placement.room_id].label : "",
   ].join(" ");
 }
-function renderGroups(channels, revealMatches) {
-  const root = { rows: [], groups: new Map(), count: 0 };
+function renderGroups(channels, grouped) {
+  const places = state.grouping?.jurisdictions;
+  const groups = [];
+  const byId = new Map();
   for (const channel of channels) {
-    let group = root;
-    for (const node of groupPath(channel)) {
-      const { key } = node;
-      if (!group.groups.has(key)) group.groups.set(key, { ...node, rows: [], groups: new Map(), count: 0 });
-      group = group.groups.get(key);
-      group.count += 1;
+    const id = state.grouping?.sources[channel.id]?.placement?.jurisdiction_id;
+    const place = channel.country_or_region;
+    const key = id ?? place;
+    // Explicit sorts retain their order, merging only adjacent matches.
+    let group = grouped ? byId.get(key) : groups.at(-1);
+    if (!group || group.key !== key) {
+      const ids = id ? placementPath(places, id, "parent_id") : [];
+      const path = ids.map((part) => jurisdictionName(places[part].label));
+      const label = jurisdictionName(place);
+      group = { key, root: ids[0] ?? key, place, label, path: path.length ? path : [label], rows: [] };
+      groups.push(group);
+      byId.set(key, group);
     }
     group.rows.push(channel);
   }
-  const collator = new Intl.Collator(state.locale, { numeric: true, sensitivity: "base" });
-  function renderChildren(group, depth) {
-    return [...group.groups.values()].sort((left, right) =>
-      Number(left.key.startsWith("jurisdiction:")) - Number(right.key.startsWith("jurisdiction:"))
-      || collator.compare(left.label, right.label)
-    ).map((child) => {
-      // The row already names its legislature when there is only one source.
-      if (child.key.startsWith("institution:") && child.count === 1 && !child.groups.size) {
-        return renderSource(child.rows[0]);
+  if (grouped) {
+    const collator = new Intl.Collator(state.locale, { numeric: true, sensitivity: "base" });
+    groups.sort((a, b) => {
+      for (let i = 0; i < Math.min(a.path.length, b.path.length); i++) {
+        const diff = collator.compare(a.path[i], b.path[i]);
+        if (diff) return diff;
       }
-      const headingLevel = Math.min(3 + depth, 6);
-      const key = escapeHtml(child.key);
-      const open = revealMatches || (groupOpenState.get(child.key) ?? !child.collapsedByDefault);
-      return `<li class="catalogue-group" data-group="${key}">
-        <details${open ? " open" : ""}>
-          <summary class="catalogue-group-summary">
-            <h${headingLevel} class="catalogue-group-heading">${escapeHtml(child.label)}</h${headingLevel}>
-          </summary>
-          <ul class="channel-list">${child.rows.map(renderSource).join("")}${renderChildren(child, depth + 1)}</ul>
-        </details>
-      </li>`;
-    }).join("");
+      return a.path.length - b.path.length;
+    });
   }
-  return renderChildren(root, 0) + root.rows.map(renderSource).join("");
+  return groups.map(({ key, root, place, label, path, rows }, index) => `
+    <li class="jurisdiction-group${grouped && groups[index - 1]?.root !== root ? " country-start" : ""}" data-group="jurisdiction:${escapeHtml(key)}">
+      <h3 class="place-cell">${jurisdictionCell(place, label, path.slice(0, -1).join(" · "))}</h3>
+      <ul class="channel-list">${rows.map(renderSource).join("")}</ul>
+    </li>`).join("");
 }
 function filteredSources() {
   const search = normalizeSearchText(elements.search.value.trim());
@@ -294,8 +274,8 @@ function renderSource(channel) {
     return `
     <li class="channel-row">
       <button class="channel-button" type="button" data-channel-id="${channel.id}" aria-pressed="${channel.id === window.ParliamentStreamsViewer.selectedId}" aria-describedby="${descriptionId}">
-        <span><span class="channel-name">${jurisdictionMark(channel.country_or_region)}${sourceNameMarkup(channel.name)}</span><span class="legislature"${languageAttribute(contentLanguageTag(channel))}>${channel.legislature}</span></span>
-        <span>${jurisdictionName(channel.country_or_region)}</span>
+        <span><span class="channel-name">${escapeHtml(channel.name)}</span><span class="visually-hidden"${languageAttribute(contentLanguageTag(channel))}>${escapeHtml(channel.legislature)}</span></span>
+        <span class="visually-hidden">${escapeHtml(jurisdictionName(channel.country_or_region))}</span>
         <span class="language-list">${languageMarkup(channel.language)}</span>
         <span class="watch-action source-posture source-posture-${slug(status)}${external ? " row-link-placeholder" : ""}"${external ? ' aria-hidden="true"' : ""} lang="${state.locale}" title="${playbackModeDescription(status)}">${actionLabel} <span aria-hidden="true">${playable ? "→" : external ? "↗" : ""}</span></span>
       </button>
@@ -309,30 +289,17 @@ function renderList() {
   elements.count.textContent = t("results", { shown: channels.length.toLocaleString(state.locale), total: state.channels.length.toLocaleString(state.locale) });
   const grouped = state.grouping && !state.sortExplicit;
   elements.groupReset.hidden = !state.grouping || grouped;
-  // Read the previous disclosure state before replacing the list. Search
-  // temporarily opens matches and leaves the browse state intact.
-  if (elements.list.dataset.searching === "false") {
-    for (const details of elements.list.querySelectorAll(".catalogue-group > details")) {
-      groupOpenState.set(details.parentElement.dataset.group, details.open);
-    }
-  }
-  const searching = Boolean(elements.search.value.trim());
-  elements.list.dataset.searching = String(searching);
   elements.list.innerHTML = channels.length
-    ? grouped ? renderGroups(channels, searching) : channels.map(renderSource).join("")
+    ? renderGroups(channels, grouped)
     : `<li><p class="detail-empty">${t("noResults")}</p></li>`;
   elements.list.querySelectorAll("[data-channel-id]").forEach((button) => button.addEventListener("click", () => {
     window.ParliamentStreamsViewer.open(button.dataset.channelId, { play: true, trigger: button });
   }));
 }
-function syncFilterDisclosure(mediaQuery) {
-  if (elements.filterDisclosure?.isConnected) elements.filterDisclosure.open = !mediaQuery.matches;
-}
 function mountPage() {
   bindElements();
   state.locale = window.ParliamentStreamsPageLocale.current();
   renderDailyHero();
-  syncFilterDisclosure(matchMedia("(max-width: 680px)"));
   window.ParliamentStreamsPageLocale.bind(setLocale);
   applyStaticTranslations();
   elements.stats.textContent = t("documented", { count: state.channels.length.toLocaleString(state.locale), date: state.generatedOn });
@@ -356,10 +323,6 @@ function mountPage() {
   }));
   const parameters = new URLSearchParams(location.search);
   const requested = parameters.get("source");
-  const linkedSource = state.channels.find((channel) => channel.id === requested);
-  if (linkedSource) {
-    for (const { key } of groupPath(linkedSource)) groupOpenState.set(key, true);
-  }
   renderList();
   if (requested && requested !== window.ParliamentStreamsViewer.selectedId) window.ParliamentStreamsViewer.open(requested, { play: parameters.get("play") === "1" });
 }
@@ -378,6 +341,5 @@ return (async () => {
   document.addEventListener("parliament:sourcechange", () => {
     elements.list.querySelectorAll("[data-channel-id]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.channelId === window.ParliamentStreamsViewer.selectedId)));
   }, pageSignal ? { signal: pageSignal } : {});
-  matchMedia("(max-width: 680px)").addEventListener("change", syncFilterDisclosure, pageSignal ? { signal: pageSignal } : {});
 })().catch(() => { if (!pageSignal?.aborted) elements.stats.textContent = t("sourceError"); });
 });

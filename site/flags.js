@@ -1,6 +1,16 @@
-// Shared jurisdiction flags for catalogue and schedule.
-// Provenance: assets/flags/ATTRIBUTION.md; uncertain flags remain neutral.
+// Shared jurisdiction flags and emblems for catalogue and schedule.
+// Provenance: assets/flags/ATTRIBUTION.md; see inventory.json for additional legislature symbols.
 window.ParliamentStreamsFlags = Object.freeze({
+  "Aceh": "assets/flags/symbols/emblem-id-ac.webp",
+  "Central Java": "assets/flags/symbols/emblem-id-jt.webp",
+  "Central Kalimantan": "assets/flags/symbols/emblem-id-kt.webp",
+  "Eastern Cape": "assets/flags/symbols/emblem-za-ec.webp",
+  "Free State": "assets/flags/symbols/emblem-za-fs.webp",
+  "Lai Autonomous District": "assets/flags/symbols/emblem-in-lai.webp",
+  "Montevideo": "assets/flags/symbols/emblem-uy-mo.webp",
+  "Northern Cape": "assets/flags/symbols/emblem-za-nc.webp",
+  "Western Cape": "assets/flags/symbols/emblem-za-wc.webp",
+  "Yogyakarta": "assets/flags/symbols/emblem-id-yo.webp",
   "Malta": "assets/flags/mt.svg",
   "Hungary": "assets/flags/hu.svg",
   "Uruguay": "assets/flags/uy.svg",

@@ -70,18 +70,23 @@
     };
   }
 
-  function scrollToTarget(url, back) {
+  function scrollToTarget(url, back, pointer = false) {
     const saved = positions.get(url.href);
     const target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (back && saved) window.scrollTo(...saved);
     else if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
     const heading = target || document.querySelector("main h1");
+    // WebKit can match :focus-visible after a pointer-initiated page change.
+    if (pointer && !target && heading) {
+      heading.classList.add("pointer-navigation");
+      heading.addEventListener("blur", () => heading.classList.remove("pointer-navigation"), { once: true });
+    }
     heading?.setAttribute("tabindex", "-1");
     heading?.focus({ preventScroll: true });
   }
 
-  async function navigate(href, { back = false } = {}) {
+  async function navigate(href, { back = false, pointer = false } = {}) {
     const url = new URL(href, location.href);
     if (!isPage(url)) return;
     const ticket = ++revision;
@@ -128,7 +133,7 @@
       await window.ParliamentStreamsPageReady;
       if (ticket !== revision) return;
       await window.ParliamentStreamsViewer?.mount();
-      scrollToTarget(url, back);
+      scrollToTarget(url, back, pointer);
       status.textContent = document.title;
       document.dispatchEvent(new CustomEvent("parliament:pagechange"));
     } catch (error) {
@@ -168,7 +173,7 @@
       return;
     }
     event.preventDefault();
-    navigate(url.href);
+    navigate(url.href, { pointer: event.detail > 0 });
   });
   window.addEventListener("popstate", () => {
     const next = new URL(location.href);

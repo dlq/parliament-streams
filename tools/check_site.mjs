@@ -129,6 +129,26 @@ async function assertNoAxeViolations(page, context) {
   );
 }
 
+async function checkCountryLayout(page, directory, width) {
+  for (const country of ["Argentina", "Australia", "Canada"]) {
+    const heading = page.locator(directory).getByRole("heading", { name: country, exact: true });
+    const first = heading.locator("..");
+    const regional = first.locator("xpath=following-sibling::*[1]");
+    assert.equal(await regional.locator(".place-cell small").innerText(), country);
+    const measures = (row) => row.evaluate((node) => ({
+      rule: parseFloat(getComputedStyle(node).borderTopWidth),
+      inset: node.querySelector(".place-label").getBoundingClientRect().x,
+    }));
+    const top = await measures(first);
+    const child = await measures(regional);
+    assert(top.rule > child.rule && child.inset > top.inset, `${country}: distinguish regional rows at ${width}px`);
+    if (process.env.PARLIAMENT_GROUPING_SCREENSHOTS === "1") {
+      await first.evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
+      await page.screenshot({ path: join(tmpdir(), `parliament-${directory.slice(1)}-${country}-${width}.png`) });
+    }
+  }
+}
+
 async function assertPlaybackColumnAlignment(page) {
   const offsets = await page.locator('.channel-row').evaluateAll((rows) => {
     const headerX = document.querySelector('#sort-mode').getBoundingClientRect().x;
@@ -552,7 +572,7 @@ async function assertDataLoadingAndLanguageWidth(browser, baseUrl) {
     await page.route("**/data/catalogue-grouping.json", (route) => route.fulfill({ status: 404 }));
     await page.reload();
     await page.locator('[data-channel-id="alberta-assembly-online"]').waitFor();
-    assert.equal(await page.locator(".catalogue-group").count(), 0);
+    assert.equal(await page.locator(".channel-row:visible").count(), canonicalCatalogue.channels.length);
     await page.locator("#search").fill("Canada");
     assert.equal(await page.locator('[data-channel-id="alberta-assembly-online"]').count(), 1);
     await page.unroute("**/data/catalogue-grouping.json");
@@ -782,7 +802,7 @@ try {
   assert.deepEqual(await page.evaluate(() => ['zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant-TW', 'zh-Hans-TW', 'cs-CZ', 'fi-FI', 'sv-FI'].map(window.ParliamentStreamsI18n.supportedLocale)), ['zh-Hant', 'zh-Hant', 'zh-Hant', 'zh-Hant', 'zh-Hans', 'cs', 'fi', 'sv']);
   assert.deepEqual(await page.evaluate(() => [1, 2, 5].map((count) => window.ParliamentStreamsMapI18n.sourceCount('cs', count))), ['1 zdroj', '2 zdroje', '5 zdrojů']);
 
-  assert.equal(await page.locator('[data-channel-id="alberta-assembly-online"]').isVisible(), false);
+  assert.equal(await page.locator('[data-channel-id="alberta-assembly-online"]').isVisible(), true);
   assert.equal(await page.locator('[data-channel-id="canada-senate-senvu"]').isVisible(), true);
   const directCatalogue = await context.newPage();
   await directCatalogue.goto(`${baseUrl}index.html?lang=en&source=alberta-assembly-online`);
@@ -791,29 +811,25 @@ try {
 
   const catalogueErrors = [];
   page.on("pageerror", (error) => catalogueErrors.push(error.message));
-  for (const width of [1280, 320]) {
+  for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const search of ["Neuquen", "Neuquén", "Neuque\u0301n"]) {
       await page.locator("#search").fill(search);
       assert.equal(await page.locator('[data-channel-id="argentina-neuquen-legislature-webcasts"]').count(), 1);
     }
     await page.locator("#search").fill("");
+    await checkCountryLayout(page, "#channel-list", width);
     const canadaGroup = page.locator('[data-group="jurisdiction:ca"]');
-    const albertaGroup = canadaGroup.locator('[data-group="jurisdiction:ca-ab"]');
-    const canadaSummary = canadaGroup.locator(":scope > details > summary");
-    const albertaSummary = albertaGroup.locator(":scope > details > summary");
+    const albertaGroup = page.locator('[data-group="jurisdiction:ca-ab"]');
     const albertaSource = albertaGroup.locator('[data-channel-id="alberta-assembly-online"]');
-    await albertaSummary.press("Space");
+    assert.equal(await canadaGroup.locator(".place-cell").count(), 1);
+    assert.equal(await canadaGroup.locator(".channel-row:visible").count(), 3);
     assert.equal(await albertaSource.isVisible(), true);
-    await albertaSummary.press("Space");
-    assert.equal(await albertaSource.isVisible(), false);
-    await canadaSummary.click();
-    assert.equal(await albertaSummary.isVisible(), false);
-
+    assert.equal(await page.locator(".channel-row:visible").count(), canonicalCatalogue.channels.length);
     await page.locator("#search").fill("Canada");
     assert.equal(await albertaSource.count(), 1);
     assert.equal(await albertaSource.isVisible(), true);
-    assert.equal(await albertaSummary.innerText(), "Alberta");
+    assert.match(await albertaGroup.locator(".place-cell").innerText(), /Alberta\s*Canada/);
     assert.equal(await albertaGroup.evaluate((group) => {
       const national = group.parentElement.querySelector('[data-channel-id="canada-senate-senvu"]');
       return Boolean(national?.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -833,10 +849,7 @@ try {
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
     await page.locator("#search").fill("");
-    assert.equal(await albertaSummary.isVisible(), false);
-    await canadaSummary.press("Enter");
-    assert.equal(await albertaSummary.isVisible(), true);
-    assert.equal(await albertaSource.isVisible(), false);
+    assert.equal(await albertaSource.isVisible(), true);
   }
   assert.deepEqual(catalogueErrors, []);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -851,23 +864,23 @@ try {
   const rows = page.locator(".channel-button");
   assert.equal(await rows.count(), canonicalCatalogue.channels.length);
   assert.equal(await page.locator('[data-group="jurisdiction:ar-w"] [data-channel-id="argentina-corrientes-deputies-webcasts"]').count(), 1);
-  for (const [query, parent, territories] of [
-    ["United Kingdom", "gb", ["im", "je", "gg", "bm", "gi", "ky", "ms", "tc", "vg"]],
-    ["France", "fr", ["nc", "pf"]],
-    ["United States", "us", ["gu", "pr", "vi"]],
-    ["Netherlands", "nl", ["sx"]],
+  for (const [query, territories] of [
+    ["United Kingdom", ["im", "je", "gg", "bm", "gi", "ky", "ms", "tc", "vg"]],
+    ["France", ["nc", "pf"]],
+    ["United States", ["gu", "pr", "vi"]],
+    ["Netherlands", ["sx"]],
   ]) {
     await page.locator("#search").fill(query);
     for (const territory of territories) {
-      const group = page.locator(`[data-group="jurisdiction:${parent}"] [data-group="jurisdiction:${territory}"]`);
-      assert.equal(await group.locator(":scope > details[open]").count(), 1, `${query} must reveal ${territory}`);
+      const group = page.locator(`[data-group="jurisdiction:${territory}"]`);
+      assert.equal(await group.locator(".place-cell small").innerText(), query);
       assert(await group.locator(".channel-button").first().isVisible());
     }
   }
   await page.locator("#search").fill("");
   assert.deepEqual(await page.locator(".channel-header .sort-button").allInnerTexts(), [
-    "SOURCE",
     "JURISDICTION",
+    "SOURCE",
     "LANGUAGE",
     "VIEWING METHOD",
   ]);
@@ -877,7 +890,7 @@ try {
   assert.match(await page.locator(".channel-button").first().locator(".source-posture").innerText(), /Watch here/);
   await page.locator("#sort-mode").click();
   assert.match(await page.locator("#sort-status").innerText(), /Viewing method: descending/);
-  assert.equal(await page.locator(".catalogue-group").count(), 0);
+  assert.equal(await page.locator(".channel-row:visible").count(), canonicalCatalogue.channels.length);
   assert.match(await page.locator(".channel-button").first().locator(".source-posture").innerText(), /Watch on official site/);
   assert.equal(canonicalCatalogue.channels.some((channel) => channel.playback_policy === "research_only"), false);
   assert.equal(await page.locator(".source-posture-research").count(), 0);
@@ -888,7 +901,7 @@ try {
   await page.locator("#group-catalogue").click();
   assert.equal(await page.locator('[data-group="jurisdiction:ca"]').count(), 1);
   assert.equal(await rows.count(), canonicalCatalogue.channels.length);
-  const riauFlag = page.locator('[data-channel-id="indonesia-kepulauan-riau-recordings"] .jurisdiction-flag');
+  const riauFlag = page.locator('.jurisdiction-group:has([data-channel-id="indonesia-kepulauan-riau-recordings"]) .jurisdiction-flag');
   assert.match(await riauFlag.getAttribute("src"), /assets\/flags\/kepulauan-riau\.svg$/);
   assert(await riauFlag.evaluate(async (img) => {
     const flag = new Image();
@@ -896,7 +909,7 @@ try {
     await flag.decode();
     return flag.naturalWidth > 0;
   }));
-  const navarreFlag = page.locator('[data-channel-id="navarre-parliament-live"] .jurisdiction-flag');
+  const navarreFlag = page.locator('.jurisdiction-group:has([data-channel-id="navarre-parliament-live"]) .jurisdiction-flag');
   assert.equal(await navarreFlag.count(), 1);
   assert.match(await navarreFlag.getAttribute("src"), /assets\/flags\/navarre\.svg$/);
   const youtubeRow = page.locator('[data-channel-id="australia-parliament-youtube"]');
@@ -993,7 +1006,6 @@ try {
   assert.match(await page.locator(".detail-note").last().innerText(), /Ce point d’accès public peut être lu/);
   assert.equal(await page.locator(".research-note-disclosure").getAttribute("open"), null);
 
-  await page.locator('[data-group="jurisdiction:ca-quebec"] > details:not([open]) > summary').click();
   await page.locator('[data-channel-id="quebec-canal01"]').click();
   await page.locator(".source-documentation > summary").first().click();
   await page.locator(".source-documentation > summary").nth(1).click();
@@ -1007,7 +1019,6 @@ try {
   await page.locator(".research-note-disclosure summary").click();
   assert.equal(await quebecSummary.isVisible(), true);
 
-  await page.locator('[data-group="jurisdiction:gb-scotland"] > details:not([open]) > summary').click();
   await page.locator('[data-channel-id="scottish-parliament-tv"]').click();
   await page.locator(".source-documentation > summary").first().click();
   await page.locator(".source-documentation > summary").nth(1).click();
@@ -1649,11 +1660,32 @@ try {
   await institutionsPage.waitForSelector(".institution-country");
   await assertPageMetadata(institutionsPage, "institutions.html");
   assert.equal(await institutionsPage.locator(".institution-country").count(), 71);
-  assert.equal(await institutionsPage.locator(".institution-country[open]").count(), 0);
+  assert.equal(await institutionsPage.locator(".institution-row:visible").count(), 948);
+  for (const [id, file] of [
+    ["brazil--assembleia-legislativa-da-bahia", "br-ba"],
+    ["australia--australian-capital-territory", "au-act"],
+    ["australia--northern-territory", "au-nt"],
+    ["australia--south-australia", "au-sa"],
+    ["australia--tasmania", "au-tas"],
+    ["argentina--santa-fe", "ar-s"],
+  ]) {
+    const group = institutionsPage.locator(`.jurisdiction-group:has(#${id})`);
+    const image = group.locator(".place-cell img");
+    assert.equal(await image.getAttribute("src"), `assets/flags/symbols/${file}.webp`);
+    await image.evaluate((img) => { img.loading = "eager"; return img.decode(); });
+    if (file === "br-ba") assert.equal(await group.locator(".place-cell").innerText(), "Bahia\nBrazil");
+  }
+  for (const width of [390, 1280]) {
+    await institutionsPage.setViewportSize({ width, height: 900 });
+    await checkCountryLayout(institutionsPage, "#institution-list", width);
+  }
   assert.match(await institutionsPage.locator("#institution-results").innerText(), /Entries: 948 · Country groups: 71/);
   assert.equal(await institutionsPage.locator("#locale-select option").count(), await institutionsPage.evaluate(() => window.ParliamentStreamsI18n.locales.length));
   await assertNoAxeViolations(institutionsPage, "Desktop legislature inventory");
   await institutionsPage.locator("#institution-country").selectOption("Argentina");
+  const province = institutionsPage.locator('.jurisdiction-group:has(#argentina--buenos-aires)');
+  assert.equal(await province.locator(".place-cell").innerText(), "Buenos Aires Province\nArgentina");
+  assert.equal(await province.locator(".institution-row:visible").count(), 3);
   const legislatureHeading = institutionsPage.locator("#argentina--buenos-aires > .institution-row-heading");
   const chamberHeading = institutionsPage.locator("#argentina--buenos-aires--organ--camara-de-diputados > .institution-row-heading");
   for (const width of [1280, 801]) {
@@ -1669,6 +1701,7 @@ try {
   await institutionsPage.locator("#institution-search").fill("Canada");
   await institutionsPage.locator("#canada--alberta").waitFor();
   assert.equal(await institutionsPage.locator(".institution-country").count(), 1);
+  assert.match(await institutionsPage.locator(".jurisdiction-group:has(#canada--quebec) img").getAttribute("src"), /quebec/);
   await institutionsPage.locator("#institution-search").fill("Alberta");
   assert.match(await institutionsPage.locator("#canada--alberta .institution-name").innerText(), /Alberta/);
   const albertaSource = institutionsPage.locator("#canada--alberta .institution-viewing a").first();

@@ -151,7 +151,7 @@ export async function assertNavigationStyles(page, baseUrl) {
   await page.locator('#locale-select').selectOption('en');
   await page.evaluate(() => window.ParliamentStreamsLocaleReady);
   const pages = [
-    ["institutions.html", "#institutions-title", [".institutions-filters", "#institution-search", ".institution-country > summary"]],
+    ["institutions.html", "#institutions-title", [".institutions-filters", "#institution-search", ".institution-country .place-cell"]],
     ["map.html", "#map-title", [".map-summary", ".map-toolbar", "#world-map"]],
     ["schedule.html", "#schedule-title", [".schedule-intro", ".schedule-filters", ".schedule-table"]],
     ["data.html", "#data-title", [".page-intro", "#data-title"]],
@@ -201,6 +201,9 @@ export async function assertNavigationStyles(page, baseUrl) {
       await page.locator(link).click();
       await page.locator(heading).waitFor();
       await page.waitForFunction(() => !document.documentElement.classList.contains("page-loading"));
+      assert.equal(await page.locator(heading).evaluate((node) =>
+        node === document.activeElement && getComputedStyle(node).outlineStyle === "none"
+      ), true, `${file}: clicking the navigation focuses the title without a ring`);
       assert.deepEqual(await layout(selectors), expected.get(file), `${file} at ${width}px must match a fresh load without refreshing`);
     }
   }

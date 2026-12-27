@@ -82,8 +82,15 @@ stylesheet keeps the current page and player available for a retry.
 `site/catalogue.js` owns catalogue filters, sorting and rows. `site/viewer.js`
 is a small shared entry point; it loads `site/viewer-player.js` and
 `site/viewer-controls.js` only when a source is opened. The player then requests
-fallback and schedule JSON through the shared cache. Browsing the catalogue
-alone fetches only catalogue JSON. Shared source display helpers live in
+fallback and schedule JSON through the shared cache. Catalogue and Legislatures each load their own JSON and
+share the optional [grouping data](catalogue-grouping.md) for jurisdiction
+labels. Both lists display matching rows immediately, with flags or emblems where
+available. Legislatures loads [country-scoped symbols and place labels](../site/assets/flags/inventory.json)
+alongside the inventory. Reviewed catalogue labels take precedence. Match a
+symbol by country code and displayed place before translation, then fall back
+to the shared registry in `site/flags.js`. Images load lazily from the site.
+See the [sources](../site/assets/flags/SOURCES.md) and
+[unresolved matches](../reports/discovery/2026-12-27-jurisdiction-symbols.md). The grouping file is cached across page changes. Shared source display helpers live in
 `site/source-ui.js`. Each page remains directly addressable with ordinary HTML.
 The map bundles only its eight required D3 exports, retaining upstream notices.
 No framework, server, viewing-history storage or browser popup is introduced.

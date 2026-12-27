@@ -120,6 +120,13 @@ function jurisdictionMark(countryOrRegion) {
   }
   return `<span class="jurisdiction-mark" role="img" aria-label="${displayName}" title="${displayName}" lang="${state.locale}">🏛️</span>`;
 }
+function jurisdictionCell(name, label, parent = "", symbol = "") {
+  const flag = /^[a-z0-9-]+\.webp$/.test(symbol)
+    ? `assets/flags/symbols/${symbol}`
+    : Object.hasOwn(jurisdictionFlagAssets, name) ? jurisdictionFlagAssets[name] : "";
+  return `<span class="place-label">${flag ? `<img class="jurisdiction-flag" src="${flag}" alt="" loading="lazy">` : ""}
+    <span>${escapeHtml(label)}${parent ? `<small>${escapeHtml(parent)}</small>` : ""}</span></span>`;
+}
 function isPlaybackEnabled(channel) {
   const mixedContentBlocked = window.location.protocol === "https:"
     && channel.playback_url?.startsWith("http:");
@@ -155,7 +162,6 @@ function formatDate(value) {
   const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
   return new Intl.DateTimeFormat(state.locale, { dateStyle: "medium" }).format(date);
 }
-function sourceNameMarkup(name) { return name.replaceAll(" - ", "<br>"); }
 function languageMarkup(language) {
   const displayNames = new Intl.DisplayNames([state.locale], { type: "language", fallback: "code" });
   return language.split(" / ").map((name) => {
@@ -164,7 +170,7 @@ function languageMarkup(language) {
     if (!code) return name;
     const displayName = names("languageNames")[code] ?? displayNames.of(code);
     return displayName && displayName !== code ? displayName : name;
-  }).join("<br>");
+  }).map(escapeHtml).join(" / ");
 }
 function languageDisplayName(language) {
   if (!language) return "";
@@ -195,7 +201,7 @@ function localEventTime(start, fallback) {
   if (!sameDay) Object.assign(options, { weekday: "short", month: "short", day: "numeric" });
   return new Intl.DateTimeFormat(state.locale, options).format(date);
 }
-return { t, label, slug, jurisdictionName, jurisdictionMark, isPlaybackEnabled, playbackMode, playbackModeLabel, playbackModeDescription, formatDate, sourceNameMarkup, languageMarkup, languageDisplayName, contentLanguageTag, languageAttribute, sentenceCase, escapeHtml, localEventTime };
+return { t, label, slug, jurisdictionName, jurisdictionMark, jurisdictionCell, isPlaybackEnabled, playbackMode, playbackModeLabel, playbackModeDescription, formatDate, languageMarkup, languageDisplayName, contentLanguageTag, languageAttribute, sentenceCase, escapeHtml, localEventTime };
 }
 // Project normalized events without changing the cached snapshot or its collection time.
 const day = 86400000;

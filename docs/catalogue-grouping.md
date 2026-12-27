@@ -63,14 +63,13 @@ verified jurisdiction remains visible under a flat fallback. A provisional
 placement can use the current catalogue display label and reviewed geographic
 mapping while its institution link is pending. An unresolved link stays empty.
 
-Render country → jurisdiction → legislature → chamber or room as applicable.
-Each source has one row. Group counts use distinct source IDs, including after
+Both lists display the jurisdiction beside its records. Each catalogue
+source has one row. Counts use distinct source IDs, including after
 filtering. Search includes source text, localized jurisdiction labels, verified
 institution aliases, territorial ancestors and explicit search associations.
 A search for Canada can reveal Alberta. A search for the United Kingdom can
 reveal the Isle of Man group under the United Kingdom. Search associations do not change
-placement. Keep existing source URLs and reveal the selected source's group
-when following a direct link.
+placement. Direct links keep the existing source URLs.
 
 ## Examples from the current data
 
@@ -169,10 +168,15 @@ chamber can inherit that mapping through its reviewed umbrella relationship. A n
 unmatched source can appear provisionally in a known jurisdiction or in the
 flat fallback until its placement is reviewed.
 
-The catalogue opens country groups and starts subnational groups collapsed.
-Each group can be toggled on desktop and mobile. A direct source link opens
-its group path. Search expands matching groups and clearing the query
-restores the previous expansion state. Selecting a column sorts the flat
-list. **Group by jurisdiction** restores the grouped view with the current search
-and filters. A single source can carry its institution label in the row itself
-to keep groups compact.
+The catalogue shows national sources followed by regional and associated
+jurisdictions. A single label spans adjacent rows in the same jurisdiction.
+Both directories mark each country boundary with a green rule and indent
+regional labels. The catalogue uses the root of the reviewed jurisdiction
+path to identify a country group even when filters hide the national sources.
+Sorting a column preserves the chosen order and repeats a jurisdiction label
+when its rows are separated. **Group by jurisdiction** restores the default
+order without clearing the search or filters.
+
+Legislatures shows each matching body with its research status and links.
+A chamber uses its parent legislature’s jurisdiction even when only the
+chamber matches the search. The page renders evidence and notes when a reader opens them.
