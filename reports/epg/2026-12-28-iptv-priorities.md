@@ -112,21 +112,52 @@ A local preview combined those events with the 18:25 UTC snapshot above.
 XMLTV grew from 377 to 432 programmes, covering 1/4 continuous and 2/38
 supported channels. Verify a hosted refresh separately after deployment.
 
-### 2. Ontario — recheck during committee meetings
+### 2. Ontario — room identities verified, intervals pending
 
-The [committee livestream page](https://www.ola.org/en/legislative-business/video/committees)
-has distinct mobile and desktop views of the schedule. Both were empty.
-Check a populated week for machine-readable intervals and an explicit feed
-assignment. Avoid counting both layouts or assuming a travelling committee
-maps to a fixed room.
+On 28 December the [Assembly livestream schedule](https://www.ola.org/en/legislative-business/video/committees)
+paired each room with an embedded player. The players' stream names matched
+the three catalogue paths. Each schedule had empty mobile and desktop views.
 
-### 3. Jalisco — structured starts only
+| Room | Official player | Catalogue channel |
+| --- | --- | --- |
+| 151 | [rm151-en](https://video.isilive.ca/ontla/rm151-en-new.html) | `ontario-rm151-en` |
+| 1 | [committee_1-en](https://video.isilive.ca/ontla/committee-1-en.html) | `ontario-committee-1-en` |
+| 2 | [committee_2-en](https://video.isilive.ca/ontla/committee-2-en.html) | `ontario-committee-2-en` |
 
-The [December calendar](https://www.congresojal.gob.mx/agenda-parlamentaria/mes)
-contained 53 RDFa `dc:date` entries with explicit offsets. The sample did
-not establish broadcast stops or identify events carried by the
-[linear service](https://www.congresojal.gob.mx/trabajo/transmisiones_en_vivo).
-Keep it as an institutional schedule lead.
+The [weekly notice](https://www.ola.org/en/legislative-business/committees/committee-meetings-weekly-notice)
+listed six travelling hearings for 5–7 January 2027 in Parry Sound, Capreol
+and Espanola. The hidden numeric date for the first hearing, `1799143200`,
+decodes to 10:00 UTC (05:00 Toronto). The visible time is 10:00. No stop
+times appeared. Do not assign these hearings to a fixed room.
+
+The [House page](https://www.ola.org/en/legislative-business/video/house)
+shows a recurring order of business. Retain dated House starts only. Requests
+for past calendar days and the media studio page returned 403 locally.
+Recheck an occupied fixed room for dated start and end fields, using one layout
+and excluding travelling meetings.
+
+### 3. Jalisco — some explicit channel references, no verified stops
+
+The [Congress calendar](https://www.congresojal.gob.mx/agenda-parlamentaria/mes)
+provided 75 November and 53 December RDFa starts. The January view was empty.
+A title alone cannot identify a broadcast. The [30 November ordinary session](https://www.congresojal.gob.mx/agenda/sesi-n-ordinaria-265)
+listed only a venue, while the [3 December](https://www.congresojal.gob.mx/agenda/sesi-n-solemne-25)
+and [10 December](https://www.congresojal.gob.mx/agenda/sesi-n-ordinaria-266)
+notices explicitly mentioned terrestrial Canal Parlamento 17.3 in the location
+text. None gave broadcast stops. The [29 October notice](https://www.congresojal.gob.mx/agenda/sesi-n-ordinaria-264)
+encoded 13:00 at UTC−05:00, conflicting with UTC−06:00 in America/Mexico_City.
+The November and December offsets agreed with the zone.
+
+The [Congress live page](https://www.congresojal.gob.mx/trabajo/transmisiones_en_vivo)
+embedded a [player](https://conceptoweb-studio.com/radio/video/srtc/) using
+`/srtc/videosrtc/` while the catalogue uses `/srtc/smil:srtc.smil/`.
+Both returned HLS playlists. Confirm the online service carries 17.3 and find
+publisher-supplied stops before exporting. Keep the playback URL unchanged
+pending that comparison.
+
+A text-only check of variant manifests for all five Ontario feeds and both
+Jalisco URLs found no programme date ranges. Segment durations cannot establish
+programme boundaries.
 
 ### Remaining holds
 

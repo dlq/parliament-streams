@@ -3407,10 +3407,11 @@
       "epg_sources": [
         {
           "scraper": "planned",
-          "url": "https://www.ola.org/en/legislative-business/calendar/",
+          "url": "https://www.ola.org/en/legislative-business/video/committees",
           "method": "GET",
-          "kind": "calendar_page",
-          "scraper_status": "planned"
+          "kind": "committee_livestream_schedule",
+          "scraper_status": "planned",
+          "notes": "Use the room 151 livestream schedule only. Travelling committee listings and the general meeting notice do not establish broadcast times on this feed."
         }
       ],
       "permission": {
@@ -3492,10 +3493,11 @@
       "epg_sources": [
         {
           "scraper": "planned",
-          "url": "https://www.ola.org/en/legislative-business/calendar/",
+          "url": "https://www.ola.org/en/legislative-business/video/committees",
           "method": "GET",
-          "kind": "calendar_page",
-          "scraper_status": "planned"
+          "kind": "committee_livestream_schedule",
+          "scraper_status": "planned",
+          "notes": "Use the room 1 livestream schedule only. Travelling committee listings and the general meeting notice do not establish broadcast times on this feed."
         }
       ],
       "permission": {
@@ -3577,10 +3579,11 @@
       "epg_sources": [
         {
           "scraper": "planned",
-          "url": "https://www.ola.org/en/legislative-business/calendar/",
+          "url": "https://www.ola.org/en/legislative-business/video/committees",
           "method": "GET",
-          "kind": "calendar_page",
-          "scraper_status": "planned"
+          "kind": "committee_livestream_schedule",
+          "scraper_status": "planned",
+          "notes": "Use the room 2 livestream schedule only. Travelling committee listings and the general meeting notice do not establish broadcast times on this feed."
         }
       ],
       "permission": {
@@ -6364,7 +6367,7 @@
       "source_kind": "official_vendor_hls",
       "playback_url": "https://60417ddeaf0d9.streamlock.net/srtc/smil:srtc.smil/playlist.m3u8",
       "official_url": "https://www.congresojal.gob.mx/trabajo/transmisiones_en_vivo",
-      "provenance_note": "Official Congress of Jalisco live-transmissions page embeds the vendor player serving this HLS endpoint.",
+      "provenance_note": "The Congress of Jalisco links to the Canal Parlamento vendor player. On 2026-12-28 the player referenced a different HLS manifest. Both returned playlists, but identical programming has not been verified.",
       "technical_status": "validated",
       "stability_risk": "medium",
       "availability": "event_based",
@@ -6381,7 +6384,8 @@
           "url": "https://www.congresojal.gob.mx/agenda-parlamentaria/mes",
           "method": "GET",
           "kind": "parliamentary_agenda",
-          "scraper_status": "planned"
+          "scraper_status": "planned",
+          "notes": "The agenda provides RDFa start times. Some individual notices explicitly mention Canal Parlamento 17.3, but broadcast stops and the match to the online feed remain unverified."
         }
       ],
       "permission": {
