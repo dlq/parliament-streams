@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import ssl
 import sys
 import time
@@ -24,6 +25,7 @@ USER_AGENT = "parliament-streams-healthcheck/0.1 (+https://github.com/dlq/parlia
 DEFAULT_TIMEOUT_SECONDS = 12
 DEFAULT_RETRIES = 1
 MAX_RESPONSE_BYTES = 256 * 1024
+MAX_HLS_VARIANTS = 16
 
 
 def _response_headers(response: HTTPResponse | HTTPError) -> dict[str, str]:
@@ -132,8 +134,30 @@ def _looks_like_hls(body: bytes) -> bool:
     return body.lstrip().startswith(b"#EXTM3U")
 
 
-def _hls_variant_count(body: bytes) -> int:
-    return body.count(b"#EXT-X-STREAM-INF")
+def _hls_variants(body: bytes, base_url: str) -> list[tuple[str, str | None]]:
+    """Return each advertised stream and its resolution, never media segments."""
+    lines = [line.strip() for line in body.decode("utf-8", errors="replace").splitlines()]
+    variants = []
+    for index, line in enumerate(lines):
+        if not line.startswith("#EXT-X-STREAM-INF:"):
+            continue
+        resolution = re.search(r"(?:[:,])RESOLUTION=(\d+x\d+)(?:,|$)", line)
+        uri = lines[index + 1] if index + 1 < len(lines) else ""
+        url = ""
+        if uri and not uri.startswith("#"):
+            try:
+                candidate = urljoin(base_url, uri)
+                parsed = urlsplit(candidate)
+                if (
+                    parsed.scheme in {"http", "https"}
+                    and parsed.hostname
+                    and parsed.username is None
+                ):
+                    url = candidate
+            except ValueError:
+                pass  # A malformed URI is a failed variant, not a failed audit.
+        variants.append((url, resolution[1] if resolution else None))
+    return variants
 
 
 def _hls_media_playlist_count(body: bytes) -> int:
@@ -153,37 +177,53 @@ def _check_hls(body: bytes, final_url: str | None, timeout: int, retries: int) -
     if not _looks_like_hls(body):
         return {"status": "warning", "note": "Response did not start with #EXTM3U."}
 
-    variant_count = _hls_variant_count(body)
-    media_count = _hls_media_playlist_count(body)
+    variants = _hls_variants(body, final_url or "")
     result: dict[str, Any] = {
         "status": "ok",
         "note": "HLS manifest detected.",
-        "hls_variant_count": variant_count,
-        "hls_media_playlist_count": media_count,
+        "hls_variant_count": len(variants),
+        "hls_media_playlist_count": _hls_media_playlist_count(body),
     }
+    if not variants:
+        return result
 
-    if variant_count and final_url:
-        variant_url = None
-        lines = body.decode("utf-8", errors="replace").splitlines()
-        for index, line in enumerate(lines):
-            if line.startswith("#EXT-X-STREAM-INF") and index + 1 < len(lines):
-                variant_url = urljoin(final_url, lines[index + 1].strip())
-                break
-        if variant_url:
-            status_code, headers, variant_body, resolved_url, attempts = fetch_url(
-                variant_url, timeout, retries
-            )
-            result["sample_variant"] = {
-                "url": variant_url,
-                "http_status": status_code,
+    # Some renditions share a URI. Never persist signed child URLs in the report.
+    unique = dict(variants)
+    checks: list[dict[str, Any]] = []
+    for url, resolution in unique.items():
+        if len(checks) >= MAX_HLS_VARIANTS:
+            break
+        if not url:
+            checks.append({"resolution": resolution, "status": "invalid_uri"})
+            continue
+        code, headers, payload, _, attempts = fetch_url(url, timeout, retries)
+        hls = _looks_like_hls(payload)
+        checks.append(
+            {
+                "resolution": resolution,
+                "http_status": code,
                 "content_type": headers.get("content-type"),
-                "final_url": resolved_url,
                 "attempts": attempts,
-                "looks_like_hls": _looks_like_hls(variant_body),
+                "looks_like_hls": hls,
+                "status": "ok" if code is not None and 200 <= code < 300 and hls else "failed",
             }
-            if status_code is None or status_code >= 400 or not _looks_like_hls(variant_body):
-                result["status"] = "warning"
-                result["note"] = "HLS master detected, but sample variant check failed."
+        )
+
+    failed = sum(check["status"] != "ok" for check in checks)
+    unchecked = len(unique) - len(checks)
+    result.update(
+        sample_variant=checks[0],
+        hls_variants=checks,
+        hls_variants_failed=failed,
+        hls_variants_unchecked=unchecked,
+    )
+    if failed or unchecked:
+        result["status"] = "warning"
+        result["note"] = (
+            f"HLS variants: {failed} of {len(checks)} checks failed, {unchecked} unchecked."
+        )
+    else:
+        result["note"] = f"HLS manifest detected. Variant playlists checked: {len(checks)}."
 
     return result
 

@@ -262,6 +262,12 @@ jobs:
             echo "## Catalogue audit"
             echo
             write_counts reports/automated/catalogue-health.json "Primary sources"
+            if [[ -f reports/automated/catalogue-health.json ]]; then
+              jq -r '.results[] | select(.hls_variants_failed > 0 or .hls_variants_unchecked > 0)
+                | "- \(.id): \(.note) " + ([.hls_variants[] | select(.status != "ok")
+                  | "\(.resolution // "unknown resolution") (\(.http_status // .status))"]
+                  | join(", "))' reports/automated/catalogue-health.json
+            fi
             write_counts reports/automated/epg-audit.json "Schedule endpoints"
             write_counts reports/automated/links-audit.json "Supporting links"
             if [[ -f reports/automated/links-audit.json ]]; then

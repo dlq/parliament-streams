@@ -6365,9 +6365,9 @@
       "language": "Spanish",
       "source_type": "direct_hls",
       "source_kind": "official_vendor_hls",
-      "playback_url": "https://60417ddeaf0d9.streamlock.net/srtc/smil:srtc.smil/playlist.m3u8",
+      "playback_url": "https://5ca3e84a76d30.streamlock.net:443/srtc/videosrtc/playlist.m3u8",
       "official_url": "https://www.congresojal.gob.mx/trabajo/transmisiones_en_vivo",
-      "provenance_note": "The Congress of Jalisco links to the Canal Parlamento vendor player. On 2026-12-28 the player referenced a different HLS manifest. Both returned playlists, but identical programming has not been verified.",
+      "provenance_note": "The Congress of Jalisco embeds https://conceptoweb-studio.com/radio/video/srtc/ for Canal Parlamento. On 2026-12-28 its 720p stream matched the previous feed in muted playback. The previous master also advertised three lower resolutions that returned HTTP 404.",
       "technical_status": "validated",
       "stability_risk": "medium",
       "availability": "event_based",
@@ -6397,6 +6397,13 @@
         "recommendation": "Allow client-side playback under the catalogue's opt-out policy with visible Congress attribution; remove or link out if the source requests it."
       },
       "validation_history": [
+        {
+          "checked_at": "2026-12-28T19:27:19Z",
+          "report_path": "reports/health/2026-12-28-jalisco-hls.json",
+          "method": "static_http",
+          "status": "ok",
+          "note": "HLS manifest detected. Variant playlists checked: 1."
+        },
         {
           "checked_at": "2026-10-22T13:49:43Z",
           "report_path": "reports/health/2026-10-22-catalogue-health.json",

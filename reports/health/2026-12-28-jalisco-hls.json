@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-28T19:27:23Z",
+  "catalogue": "data/channels.json",
+  "timeout_seconds": 12,
+  "retries": 1,
+  "total": 1,
+  "counts": {
+    "ok": 1
+  },
+  "results": [
+    {
+      "id": "jalisco-canal-parlamento",
+      "source_type": "direct_hls",
+      "source_kind": "official_vendor_hls",
+      "technical_status": "validated",
+      "availability": "event_based",
+      "stability_risk": "medium",
+      "url": "https://5ca3e84a76d30.streamlock.net:443/srtc/videosrtc/playlist.m3u8",
+      "checked_at": "2026-12-28T19:27:19Z",
+      "http_status": 200,
+      "content_type": "application/vnd.apple.mpegurl",
+      "final_url": "https://5ca3e84a76d30.streamlock.net:443/srtc/videosrtc/playlist.m3u8",
+      "attempts": 1,
+      "status": "ok",
+      "note": "HLS manifest detected. Variant playlists checked: 1.",
+      "hls_variant_count": 1,
+      "hls_media_playlist_count": 0,
+      "sample_variant": {
+        "resolution": "1280x720",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl",
+        "attempts": 1,
+        "looks_like_hls": true,
+        "status": "ok"
+      },
+      "hls_variants": [
+        {
+          "resolution": "1280x720",
+          "http_status": 200,
+          "content_type": "application/vnd.apple.mpegurl",
+          "attempts": 1,
+          "looks_like_hls": true,
+          "status": "ok"
+        }
+      ],
+      "hls_variants_failed": 0,
+      "hls_variants_unchecked": 0
+    }
+  ]
+}

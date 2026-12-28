@@ -191,6 +191,14 @@ uv run parliament-streams health-check \
   --id new-zealand-parliament
 ```
 
+For an HLS master, the audit checks up to 16 distinct playlists advertised
+by `#EXT-X-STREAM-INF` per source. It checks HTTP responses and the HLS header
+without fetching media segments. The `hls_variants` list records resolution,
+HTTP status and format checks without storing child URLs. A broken variant,
+missing URI or incomplete scan produces a warning. The Actions summary lists
+affected sources and failed resolutions. Check `hls_variants_unchecked` for
+coverage beyond the cap. The stable-stream outage policy is unchanged.
+
 Use `--fail-on-error` when endpoint failures should produce a nonzero exit.
 Compare two health reports and optionally fail on regressions:
 

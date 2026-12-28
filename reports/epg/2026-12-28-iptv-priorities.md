@@ -149,11 +149,13 @@ encoded 13:00 at UTC−05:00, conflicting with UTC−06:00 in America/Mexico_Cit
 The November and December offsets agreed with the zone.
 
 The [Congress live page](https://www.congresojal.gob.mx/trabajo/transmisiones_en_vivo)
-embedded a [player](https://conceptoweb-studio.com/radio/video/srtc/) using
-`/srtc/videosrtc/` while the catalogue uses `/srtc/smil:srtc.smil/`.
-Both returned HLS playlists. Confirm the online service carries 17.3 and find
-publisher-supplied stops before exporting. Keep the playback URL unchanged
-pending that comparison.
+embeds a [player](https://conceptoweb-studio.com/radio/video/srtc/) using
+`/srtc/videosrtc/`. The catalogue now uses that [verified 720p feed](../health/2026-12-28-jalisco-hls.json).
+It matched the old feed during a 47-second muted Chrome comparison. The old
+master's 486p, 360p and 288p playlists consistently returned HTTP 404, including
+when explicitly selected in Chrome. Its 720p playlist still worked.
+The online comparison does not establish a simulcast of terrestrial 17.3.
+Confirm that relationship and find publisher-supplied stops before XMLTV export.
 
 A text-only check of variant manifests for all five Ontario feeds and both
 Jalisco URLs found no programme date ranges. Segment durations cannot establish

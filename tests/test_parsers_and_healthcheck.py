@@ -542,6 +542,72 @@ class HealthcheckTests(unittest.TestCase):
         self.assertEqual(result["hls_variant_count"], 1)
         self.assertTrue(result["sample_variant"]["looks_like_hls"])
 
+    def test_hls_secondary_failures_are_visible_even_when_first_variant_works(self):
+        master = b"""#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=1428000,RESOLUTION=1280x720
+high.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=978000,RESOLUTION=864x486
+low.m3u8?session=private
+#EXT-X-STREAM-INF:BANDWIDTH=878000,RESOLUTION=640x360
+https://cdn.test/other.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=478000,RESOLUTION=512x288
+last.m3u8
+"""
+        base = "https://example.test/live/master.m3u8"
+        with patch.object(
+            healthcheck,
+            "fetch_url",
+            side_effect=[
+                (200, {}, b"#EXTM3U\n#EXTINF:6,\nvideo.ts", None, 1),
+                (404, {}, b"missing", None, 2),
+                (200, {}, b"<html>unavailable</html>", None, 1),
+                (None, {}, b"timeout", None, 2),
+            ],
+        ) as fetch:
+            result = healthcheck._check_hls(master, base, 12, 1)
+        self.assertEqual(result["status"], "warning")
+        self.assertEqual(result["hls_variants_failed"], 3)
+        self.assertEqual(result["hls_variants_unchecked"], 0)
+        self.assertEqual(result["sample_variant"]["status"], "ok")
+        self.assertEqual(
+            [(v["resolution"], v["http_status"]) for v in result["hls_variants"]],
+            [("1280x720", 200), ("864x486", 404), ("640x360", 200), ("512x288", None)],
+        )
+        self.assertEqual(
+            fetch.call_args_list[1].args,
+            ("https://example.test/live/low.m3u8?session=private", 12, 1),
+        )
+        self.assertNotIn("private", json.dumps(result))
+
+    def test_hls_probes_are_bounded_and_deduplicated(self):
+        tag = b"#EXT-X-STREAM-INF:BANDWIDTH=1\n"
+        base = "https://example.test/live/master.m3u8"
+        master = b"#EXTM3U\n" + tag + b"one\n" + tag + b"./one\n" + tag + b"two\n"
+        with (
+            patch.object(healthcheck, "MAX_HLS_VARIANTS", 1),
+            patch.object(
+                healthcheck, "fetch_url", return_value=(200, {}, b"#EXTM3U", None, 1)
+            ) as fetch,
+        ):
+            result = healthcheck._check_hls(master, base, 1, 0)
+        fetch.assert_called_once_with("https://example.test/live/one", 1, 0)
+        self.assertEqual(result["hls_variant_count"], 3)
+        self.assertEqual(result["hls_variants_unchecked"], 1)
+        self.assertEqual(result["status"], "warning")
+
+    def test_hls_never_fetches_segments_or_invalid_variant_uris(self):
+        base = "https://example.test/master.m3u8"
+        tag = b"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\n"
+        with patch.object(healthcheck, "fetch_url") as fetch:
+            media = healthcheck._check_hls(b"#EXTM3U\n#EXTINF:6,\nvideo.ts", base, 1, 0)
+            self.assertEqual(media["status"], "ok")
+            for uri in (b"", b"file:///bad", b"https://[", b"#EXT-X-ENDLIST"):
+                with self.subTest(uri=uri):
+                    result = healthcheck._check_hls(tag + uri, base, 1, 0)
+                    self.assertEqual(result["status"], "warning")
+                    self.assertEqual(result["hls_variants"][0]["status"], "invalid_uri")
+            fetch.assert_not_called()
+
     def test_healthcheck_covers_skip_error_and_success_states(self):
         skipped = {"id": "skipped", "source_type": "official_page", "official_url": None}
         self.assertEqual(healthcheck.check_channel(skipped, 1, 0)["status"], "skipped")
