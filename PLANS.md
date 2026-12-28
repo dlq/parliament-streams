@@ -111,7 +111,8 @@ for dated coverage counts and source decisions.
   when the official export contains future sessions.
   Keep access holds separate from parser correctness, use bounded requests and
   honest last-good/error reporting, and require real time precision for programmes.
-- [ ] Follow the [new structured-source priorities](reports/epg/2026-10-28-structured-candidate-priorities.md)
+- [ ] Start with the [playlist coverage and ranked checks](reports/epg/2026-12-28-iptv-priorities.md).
+  For wider discovery see the [October structured-source priorities](reports/epg/2026-10-28-structured-candidate-priorities.md)
   and [current input register](reports/epg/2026-10-28-unimplemented-collectors.md).
   BC's embedded calendar has historical noon-bounded session blocks, not verified
   upcoming broadcast times. Scotland/Minnesota and Senedd/Northern Ireland need
