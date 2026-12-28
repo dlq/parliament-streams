@@ -236,10 +236,11 @@ jobs:
             fi
           done < <(jq -r '.actions[] | [.action, .source_id, .status, .consecutive_failures, (.error // "none")] | @tsv' reports/automated/schedule-issue-plan.json)
 
-      - name: Audit official, rights, identity, and embed links
+      - name: Audit catalogue and fallback links
         if: ${{ !cancelled() && steps.validate.outcome == 'success' }}
         run: >-
           uv run --locked parliament-streams links-audit
+          --fallbacks data/fallbacks.json
           --timeout 12
           --retries 0
           --workers 8
@@ -262,6 +263,11 @@ jobs:
             write_counts reports/automated/catalogue-health.json "Primary sources"
             write_counts reports/automated/epg-audit.json "Schedule endpoints"
             write_counts reports/automated/links-audit.json "Supporting links"
+            if [[ -f reports/automated/links-audit.json ]]; then
+              jq -r '[.links[] | select(.roles | index("fallback_page"))]
+                | group_by(.status) | map("\(.[0].status)=\(length)")
+                | "Fallback destinations: " + join(", ")' reports/automated/links-audit.json
+            fi
             write_counts reports/automated/schedules.json "Parsed schedules"
             write_counts reports/automated/schedule-quality.json "Schedule quality"
             if [[ -f reports/automated/stable-health-diff.json ]]; then

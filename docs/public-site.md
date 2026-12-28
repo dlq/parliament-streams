@@ -243,8 +243,9 @@ The separate `.github/workflows/catalogue-audit.yml` runs a complete catalogue
 audit every day at 06:41 UTC. It validates the schema and identity contract,
 checks all primary playback or official URLs, audits every unique schedule
 endpoint, exercises implemented schedule parsers, and checks deduplicated
-official, rights, Wikidata/IPU, and embed links. Reports are retained as GitHub
-Actions artifacts for 30 days. On Sundays the workflow also uses Chromium to
+official, rights, Wikidata/IPU and embed links, plus fallback pages and evidence.
+Reports are retained as GitHub Actions artifacts for 30 days. On Sundays
+the workflow also uses Chromium to
 load every recorded official page, discover dynamically exposed HLS/DASH
 manifests, and retain that report for 90 days. Independent probes continue after
 another probe or issue API fails, while command failures remain visible.

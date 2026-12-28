@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, TypedDict
 
 from .healthcheck import fetch_url
-from .models import Catalogue
+from .models import Catalogue, FallbackCatalogue
 from .schedule_collection import utc_timestamp
 
 LinkStatus = Literal["reachable", "access_blocked", "not_found", "error"]
@@ -23,6 +23,7 @@ class LinkAuditResult(TypedDict):
     final_url: str | None
     attempts: int
     channel_ids: list[str]
+    fallback_ids: list[str]
     roles: list[str]
 
 
@@ -32,26 +33,38 @@ class LinkAuditReport(TypedDict):
     links: list[LinkAuditResult]
 
 
-def _record(grouped: dict[str, dict[str, set[str]]], url: str, channel_id: str, role: str) -> None:
-    item = grouped.setdefault(url, {"channel_ids": set(), "roles": set()})
-    item["channel_ids"].add(channel_id)
-    item["roles"].add(role)
-
-
-def catalogue_links(catalogue: Catalogue) -> dict[str, dict[str, set[str]]]:
+def catalogue_links(
+    catalogue: Catalogue, fallbacks: FallbackCatalogue | None = None
+) -> dict[str, dict[str, set[str]]]:
     """Return unique non-playback, non-EPG links with their catalogue roles."""
     grouped: dict[str, dict[str, set[str]]] = {}
+
+    def record(url: str, role: str, *channel_ids: str, fallback_id: str | None = None) -> None:
+        item = grouped.setdefault(
+            url, {"channel_ids": set(), "fallback_ids": set(), "roles": set()}
+        )
+        item["channel_ids"].update(channel_ids)
+        item["roles"].add(role)
+        if fallback_id:
+            item["fallback_ids"].add(fallback_id)
+
     for channel in catalogue["channels"]:
         channel_id = channel["id"]
-        _record(grouped, channel["official_url"], channel_id, "official_page")
+        record(channel["official_url"], "official_page", channel_id)
         for url in channel["permission"]["evidence"]:
-            _record(grouped, url, channel_id, "permission_evidence")
+            record(url, "permission_evidence", channel_id)
         for source in channel["identity_sources"]:
-            _record(grouped, source["url"], channel_id, f"identity_{source['source']}")
+            record(source["url"], f"identity_{source['source']}", channel_id)
         embed = channel.get("embed")
         if embed:
-            _record(grouped, embed["url"], channel_id, "embed")
-            _record(grouped, embed["live_url"], channel_id, "embed_live_page")
+            record(embed["url"], "embed", channel_id)
+            record(embed["live_url"], "embed_live_page", channel_id)
+    if fallbacks is not None:
+        for fallback in fallbacks["fallbacks"]:
+            ids = fallback["related_channel_ids"]
+            record(fallback["official_url"], "fallback_page", *ids, fallback_id=fallback["id"])
+            for url in fallback["evidence_urls"]:
+                record(url, "fallback_evidence", *ids, fallback_id=fallback["id"])
     return grouped
 
 
@@ -66,10 +79,15 @@ def _status(http_status: int | None) -> LinkStatus:
 
 
 def audit_catalogue_links(
-    catalogue: Catalogue, *, timeout: int = 12, retries: int = 0, workers: int = 8
+    catalogue: Catalogue,
+    fallbacks: FallbackCatalogue | None = None,
+    *,
+    timeout: int = 12,
+    retries: int = 0,
+    workers: int = 8,
 ) -> LinkAuditReport:
-    """Check every unique official, rights, identity, and embed link."""
-    grouped = catalogue_links(catalogue)
+    """Check each supporting URL once across the catalogue and its fallbacks."""
+    grouped = catalogue_links(catalogue, fallbacks)
 
     def check(item: tuple[str, dict[str, set[str]]]) -> LinkAuditResult:
         url, metadata = item
@@ -85,6 +103,7 @@ def audit_catalogue_links(
             "final_url": final_url,
             "attempts": attempts,
             "channel_ids": sorted(metadata["channel_ids"]),
+            "fallback_ids": sorted(metadata["fallback_ids"]),
             "roles": sorted(metadata["roles"]),
         }
 

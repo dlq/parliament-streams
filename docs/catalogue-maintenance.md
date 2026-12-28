@@ -229,15 +229,20 @@ with its own headers, timeout and 300,000-byte response limit. The inventory
 monitor reuses URL encoding after its public-host/DNS checks, preserving its
 redirect, conditional-request and response-size protections.
 
-Audit all unique supporting links recorded across channel metadata:
+Audit unique supporting links across the catalogue and its fallbacks.
 
 ```sh
 uv run parliament-streams links-audit \
   --output reports/links-validation-YYYY-MM-DD.json
 ```
 
-The link audit checks official pages, permission evidence, identity references,
-and embed surfaces in parallel. It deliberately excludes playback and EPG URLs,
+The default audit includes `data/fallbacks.json`. For a custom catalogue, pass
+`--fallbacks PATH` to include its matching file. The audit checks each URL once
+across official pages, permission evidence, identity references, embeds and
+fallbacks. The report lists all related `channel_ids` and `fallback_ids` and
+distinguishes `fallback_page` from `fallback_evidence` in `roles`.
+
+The audit excludes dedicated playback and EPG URLs,
 which receive manifest-aware and request-aware checks from `health-check` and
 `epg-audit`. Reachable responses include a bounded byte count and SHA-256
 fingerprint so a later report can reveal that source evidence changed.

@@ -323,8 +323,9 @@ uv run parliament-streams links-audit \
   --output reports/links-validation-YYYY-MM-DD.json
 ```
 
-This covers official pages, permission evidence, identity sources, and embed
-surfaces. Playback manifests and schedule endpoints remain in their specialized
+This covers official pages, permission evidence, identity sources, embed
+surfaces, fallback pages and their evidence links. Playback manifests and
+schedule endpoints remain in their specialized
 health and EPG reports so each check can apply the right validation rules. For
 reachable supporting pages, the report records a bounded response size and
 SHA-256 fingerprint to support comparison with later audit artifacts.

@@ -1082,9 +1082,15 @@ class CliTests(unittest.TestCase):
         audit.assert_called_once()
         self.assertEqual(audit.call_args.kwargs, {"timeout": 3, "retries": 2, "workers": 4})
 
+        self.assertIsNone(audit.call_args.args[1])
         report["counts"]["not_found"] = 1
-        with mock.patch("parliament_streams.cli.audit_catalogue_links", return_value=report):
-            result, _, _ = self.run_cli("links-audit", "--fail-on-error")
+        with mock.patch(
+            "parliament_streams.cli.audit_catalogue_links", return_value=report
+        ) as audit:
+            result, _, _ = self.run_cli(
+                "links-audit", "--fallbacks", "data/fallbacks.json", "--fail-on-error"
+            )
+        self.assertEqual(audit.call_args.args[1], load_json_object(Path("data/fallbacks.json")))
         self.assertEqual(result, 1)
 
     def test_validation_history_refresh_command_can_check_drift(self):

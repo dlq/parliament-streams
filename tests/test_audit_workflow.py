@@ -101,6 +101,11 @@ class AuditWorkflowControlFlowTests(unittest.TestCase):
         self.assertIsNotNone(match, f"{name} must declare its prerequisite explicitly")
         return match.group(1)
 
+    def test_link_audit_includes_fallbacks(self):
+        self.assertIn(
+            "--fallbacks data/fallbacks.json", self.steps["Audit catalogue and fallback links"]
+        )
+
     def test_independent_probes_override_the_implicit_success_gate(self):
         self.assertIn(
             "id: validate", self.steps["Validate catalogue structure and identity metadata"]
@@ -110,7 +115,7 @@ class AuditWorkflowControlFlowTests(unittest.TestCase):
             "Audit stable streams for regressions",
             "Audit schedule endpoints",
             "Collect parsed schedules",
-            "Audit official, rights, identity, and embed links",
+            "Audit catalogue and fallback links",
         ):
             with self.subTest(step=name):
                 # A status function overrides Actions' implicit success(), so an

@@ -3,7 +3,7 @@ from typing import cast
 from unittest.mock import patch
 
 from parliament_streams.link_audit import audit_catalogue_links, catalogue_links
-from parliament_streams.models import Catalogue
+from parliament_streams.models import Catalogue, FallbackCatalogue
 
 
 def sample_catalogue() -> Catalogue:
@@ -34,6 +34,46 @@ class LinkAuditTests(unittest.TestCase):
             {"official_page", "permission_evidence"},
         )
         self.assertEqual(links["https://example.test/identity"]["roles"], {"identity_wikidata"})
+
+    def test_shared_fallbacks_and_evidence_are_checked_once(self):
+        page = "https://example.test/alternative"
+        shared = "https://example.test/official"
+        evidence = "https://example.test/evidence"
+        fallbacks = cast(
+            FallbackCatalogue,
+            {
+                "fallbacks": [
+                    {
+                        "id": "a",
+                        "related_channel_ids": ["sample"],
+                        "official_url": page,
+                        "evidence_urls": [shared, evidence],
+                    },
+                    {
+                        "id": "b",
+                        "related_channel_ids": ["other"],
+                        "official_url": page,
+                        "evidence_urls": [shared],
+                    },
+                ]
+            },
+        )
+        with patch(
+            "parliament_streams.link_audit.fetch_url", return_value=(200, {}, b"", None, 1)
+        ) as fetch:
+            report = audit_catalogue_links(sample_catalogue(), fallbacks)
+        links = {row["url"]: row for row in report["links"]}
+        self.assertEqual(fetch.call_count, 7)
+        self.assertEqual(report["counts"]["links"], 7)
+        self.assertEqual(links[page]["roles"], ["fallback_page"])
+        self.assertEqual(
+            links[shared]["roles"], ["fallback_evidence", "official_page", "permission_evidence"]
+        )
+        for url in (page, shared):
+            self.assertEqual(links[url]["fallback_ids"], ["a", "b"])
+            self.assertEqual(links[url]["channel_ids"], ["other", "sample"])
+        self.assertEqual(links[evidence]["fallback_ids"], ["a"])
+        self.assertEqual(links[evidence]["roles"], ["fallback_evidence"])
 
     def test_audit_classifies_every_http_outcome(self):
         statuses = {

@@ -83,7 +83,9 @@ rules block force pushes and deletion while allowing normal pushes.
 ## Audits And Recovery Alerts
 
 After catalogue structure passes, primary URLs, stable streams, schedule
-endpoints, parsed schedules and supporting links run independently. A failed
+endpoints, parsed schedules and supporting links run independently.
+The supporting link audit includes fallback pages and their evidence. The
+summary breaks out fallback destinations by status. A failed
 probe or issue API call does not skip unrelated probes. Failures remain visible
 in the job, summary and retained reports; missing reports are named explicitly.
 International URLs use shared HTTP encoding, and malformed URLs or connection

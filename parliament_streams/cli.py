@@ -353,8 +353,12 @@ def _cmd_epg_audit(args: argparse.Namespace) -> int:
 
 
 def _cmd_links_audit(args: argparse.Namespace) -> int:
+    fallback_path = args.fallbacks
+    if fallback_path is None and args.catalogue.resolve() == DEFAULT_CATALOGUE_PATH:
+        fallback_path = DEFAULT_FALLBACKS_PATH
     report = audit_catalogue_links(
         load_catalogue(args.catalogue),
+        load_fallbacks(fallback_path) if fallback_path else None,
         timeout=args.timeout,
         retries=args.retries,
         workers=args.workers,
@@ -586,7 +590,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     links_audit = commands.add_parser(
         "links-audit",
-        help="Check official, rights, identity, and embed links recorded in the catalogue.",
+        help="Check supporting links in the catalogue and its fallbacks.",
+    )
+    links_audit.add_argument(
+        "--fallbacks",
+        type=Path,
+        help="Fallback JSON path. The default catalogue includes data/fallbacks.json.",
     )
     links_audit.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS)
     links_audit.add_argument("--retries", type=int, default=0)
