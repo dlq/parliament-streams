@@ -1268,8 +1268,8 @@
       "source_type": "direct_hls",
       "source_kind": "official_vendor_hls",
       "playback_url": "https://playout172.livextend.cloud/liveiframe/_definst_/liveartvabr/playlist.m3u8",
-      "official_url": "https://www.parlamento.pt/",
-      "provenance_note": "Canal Parlamento HLS candidate; pair with official agenda metadata.",
+      "official_url": "https://canal.parlamento.pt/",
+      "provenance_note": "The Assembly’s ARTV site lists the linear broadcast, plenaries and committees. Canal Parlamento HLS candidate; pair with official agenda metadata.",
       "technical_status": "validated",
       "stability_risk": "medium",
       "availability": "event_based",
@@ -6135,8 +6135,8 @@
       "source_type": "official_page",
       "source_kind": "official_page",
       "playback_url": null,
-      "official_url": "https://mediateca.cortsvalencianes.es/live",
-      "provenance_note": "Official Corts Valencianes Canal Corts live and audiovisual archive service.",
+      "official_url": "https://www.youtube.com/user/lescortsvalencianes/streams",
+      "provenance_note": "Les Corts links to its Corts Valencianes YouTube channel. The streams tab lists plenary sessions. The Canal Corts player timed out during the December 2026 review. Live availability was not confirmed.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -7716,8 +7716,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.parlament.ch/en/nr/livestream",
-      "provenance_note": "Current own National Council viewing page identifies the live debate service and warns of automatically generated subtitle errors. Replace the stale extracted Akamai HLS candidate with the supported official page; active-sitting media and independently redistributed endpoints remain unverified.",
+      "official_url": "https://live.parlament.ch/content?externalid=-1&themeColor=AA9E72",
+      "provenance_note": "Swiss Parliamentary Services identifies externalid=-1 as the National Council player in the original language. The player page responded locally and in the hosted audit. Media availability during a sitting remains unverified.",
       "technical_status": "link_only",
       "stability_risk": "high",
       "availability": "event_based",
@@ -7730,7 +7730,7 @@
         ],
         "sign_language": "unknown",
         "audio_description": "unknown",
-        "notes": "The official National Council live page provides automatically generated subtitles and warns that they may contain errors."
+        "notes": "The official National Council live page provides automatically generated subtitles and warns that they may contain errors. Subtitle controls in the standalone player have not been verified."
       },
       "epg_sources": [
         {
@@ -9782,8 +9782,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.parlamento.cv/antv/",
-      "provenance_note": "National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. Official ANTV index embeds plenary recordings from 8 and 9 October 2026 and reports no current live events. Current on-air plenary and committee coverage remain unvalidated.",
+      "official_url": "https://www.youtube.com/channel/UC5ACfRTTXZPcxtPyWQ6idGA/streams",
+      "provenance_note": "The ANTV index links to the National Assembly’s YouTube channel. Its streams tab lists the 17 December 2026 ordinary sitting. National legislature/chamber identity cross-checked against the institution, Wikidata and the primary IPU profile where accessible. This is separate from media and rights evidence. Official ANTV index embeds plenary recordings from 8 and 9 October 2026 and reported no live events at the October review. Current on-air plenary and committee coverage remain unvalidated.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -9798,9 +9798,9 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.parlamento.cv/antv/",
+          "url": "https://www.youtube.com/channel/UC5ACfRTTXZPcxtPyWQ6idGA/streams",
           "method": "GET",
-          "kind": "official_event_or_recording_index"
+          "kind": "official_webcast_archive"
         }
       ],
       "permission": {
@@ -13823,8 +13823,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.al.pb.leg.br/",
-      "provenance_note": "Own assembly website designates its recording provider. Ordinary sittings 14 October and 11 August 2026 with members speaking at the lectern and inset interpreters. The August replay is unlisted but explicitly linked on the assembly's public website. The separately decoded PEC36/2021 committee is historical and does not confirm current committee coverage. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
+      "official_url": "https://www.youtube.com/@LegislativoPB/streams",
+      "provenance_note": "The assembly-designated YouTube channel lists December 2026 sittings under live streams. Own assembly website designates its recording provider. Ordinary sittings 14 October and 11 August 2026 with members speaking at the lectern and inset interpreters. The August replay is unlisted but explicitly linked on the assembly's public website. The separately decoded PEC36/2021 committee is historical and does not confirm current committee coverage. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -13839,9 +13839,9 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.al.pb.leg.br/",
+          "url": "https://www.youtube.com/@LegislativoPB/streams",
           "method": "GET",
-          "kind": "official_institution_recording_or_event_navigation"
+          "kind": "official_webcast_archive"
         }
       ],
       "permission": {
@@ -13953,8 +13953,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.al.mt.gov.br/",
-      "provenance_note": "Own assembly website designates its recording provider. Ordinary plenary 21 October 2026 and Constitution/Justice/Drafting committee 20 October 2026: members speaking at lectern/table microphones under dated assembly captions, with inset interpreters. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
+      "official_url": "https://www.youtube.com/channel/UCIxlLEYzjWPLb_CXpc-e74w/streams",
+      "provenance_note": "The assembly-designated YouTube channel lists December 2026 sittings under live streams. Own assembly website designates its recording provider. Ordinary plenary 21 October 2026 and Constitution/Justice/Drafting committee 20 October 2026: members speaking at lectern/table microphones under dated assembly captions, with inset interpreters. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -13969,9 +13969,9 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.al.mt.gov.br/",
+          "url": "https://www.youtube.com/channel/UCIxlLEYzjWPLb_CXpc-e74w/streams",
           "method": "GET",
-          "kind": "official_institution_recording_or_event_navigation"
+          "kind": "official_webcast_archive"
         }
       ],
       "permission": {
