@@ -1,7 +1,7 @@
 {
   "schema_version": 9,
   "generated_from": "curated research and live endpoint validation",
-  "generated_on": "2026-12-27",
+  "generated_on": "2026-12-28",
   "description": "Public parliamentary stream and source catalogue maintained through research notes, official pages, and live endpoint validation.",
   "channels": [
     {
@@ -693,8 +693,8 @@
       "source_type": "direct_hls",
       "source_kind": "official_vendor_hls",
       "playback_url": "https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8",
-      "official_url": "https://www.ft.dk/",
-      "provenance_note": "Folketinget. Link to the Folketinget sharing and rights terms; do not use the Folketinget logo.",
+      "official_url": "https://www.ft.dk/da/aktuelt/tv-fra-folketinget/tv_kanalen_folketinget",
+      "provenance_note": "The Folketing links to this Live-tv page from its main navigation. Link to the sharing and rights terms and do not use the Folketinget logo.",
       "technical_status": "validated",
       "stability_risk": "medium",
       "availability": "event_based",
@@ -709,7 +709,7 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.ft.dk/da/Aktuelt/webtv/TV_kanalen_folketinget",
+          "url": "https://www.ft.dk/da/aktuelt/tv-fra-folketinget/tv_kanalen_folketinget",
           "method": "GET",
           "kind": "linear_television_programme_page"
         },
@@ -891,8 +891,8 @@
       "source_type": "direct_hls",
       "source_kind": "official_vendor_hls",
       "playback_url": "https://congresodirecto.akamaized.net/hls/live/2037973/canalparlamento/master.m3u8",
-      "official_url": "https://www.congreso.es/",
-      "provenance_note": "Official Congreso/Canal Parlamento HLS candidate.",
+      "official_url": "https://app.congreso.es/AudiovisualCongreso/playerCanalParlamentoWeb",
+      "provenance_note": "The Congress links directly to this Canal Parlamento player from its channel information page. The player page references the catalogued HLS manifest.",
       "technical_status": "validated",
       "stability_risk": "medium",
       "availability": "event_based",
@@ -1358,8 +1358,8 @@
       "source_type": "direct_hls",
       "source_kind": "official_vendor_hls",
       "playback_url": "https://ert-ucdn.broadpeak-aas.com/bpk-tv/VOULITV/default/index.m3u8",
-      "official_url": "https://www.hellenicparliament.gr/",
-      "provenance_note": "Hellenic Parliament TV HLS candidate distributed through public broadcaster infrastructure.",
+      "official_url": "https://www.hellenicparliament.gr/Enimerosi/Vouli-Tileorasi/",
+      "provenance_note": "The parliamentary television page provides WebTV choices, the programme guide and the official YouTube channel. The catalogued HLS feed uses public broadcaster infrastructure.",
       "technical_status": "validated",
       "stability_risk": "low",
       "availability": "always_on",
@@ -4945,8 +4945,8 @@
       "source_type": "official_page",
       "source_kind": "official_page",
       "playback_url": null,
-      "official_url": "https://www.osce.org/live",
-      "provenance_note": "Official OSCE live page for streamed events.",
+      "official_url": "https://news.osce.org/live",
+      "provenance_note": "The former OSCE live page redirects to this newsroom hub for streamed events and media advisories.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -4960,7 +4960,7 @@
       "epg_sources": [
         {
           "scraper": "planned",
-          "url": "https://www.osce.org/live",
+          "url": "https://news.osce.org/live",
           "method": "GET",
           "kind": "live_page",
           "scraper_status": "planned"
@@ -4970,7 +4970,7 @@
         "status": "no_third_party_reuse",
         "summary": "OSCE copyright policy says written OSCE content may be used freely only for personal or educational purposes with notice and credit; for other purposes, content may not be reproduced, copied, distributed, transmitted, broadcast, sold, licensed, or otherwise exploited without prior written permission. Linking is also described as subject to OSCE consent.",
         "evidence": [
-          "https://www.osce.org/live",
+          "https://news.osce.org/live",
           "https://www.osce.org/about/terms-of-use",
           "https://comms.osce.org/resources/copyright-information"
         ],
@@ -17780,8 +17780,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://ge.ch/grandconseil/sessions/videos/2026/",
-      "provenance_note": "Own Grand Conseil navigation designates the video archive. 1 October and 22 January 2026 clips show Stéphane Florey on PL13730-A and Alia Chaker Mangeat on PL13578-B in Chromium; January also decodes in WebKit. October WebKit samples stall or time out.",
+      "official_url": "https://ge.ch/grandconseil/sessions/videos/",
+      "provenance_note": "The undated Grand Conseil archive redirects to the current session year. Own Grand Conseil navigation designates the video archive. 1 October and 22 January 2026 clips show Stéphane Florey on PL13730-A and Alia Chaker Mangeat on PL13578-B in Chromium; January also decodes in WebKit. October WebKit samples stall or time out.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",

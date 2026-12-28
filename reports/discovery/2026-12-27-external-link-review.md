@@ -96,3 +96,85 @@ shared by the same 38 Indonesian records.
 whose country or chamber identifiers match the hosted IPU data. Matching an
 identifier does not verify a profile or a specific subsection. Keep the
 original primary references where an equivalent replacement was unavailable.
+
+## Viewing follow-up, 28 December 2026
+
+Reviewed all 15 distinct unresolved viewing addresses from the previous pass.
+They cover 16 catalogue entries because both Sansad TV feeds use the same site.
+Five primary destinations changed. Nine addresses gained a more specific
+alternative, including three with a primary change. Four were retained without
+a new alternative. A reader can open **Viewing and checks** in source details
+to find the secondary links.
+
+The evidence below distinguishes the official site's navigation, indexed
+content and direct requests. The [previous hosted audit](https://github.com/dlq/parliament-streams/actions/runs/52119154723)
+predates these changes. An indexed page can still block automated requests.
+All nine new alternative listings returned HTTP 200 and contained relevant
+material. These checks did not test media playback, continuity or reuse rights.
+The alternative listings are link-outs with no programme mapping.
+
+### More specific primary destinations
+
+- **Spain.** The [Congress channel page](https://www.congreso.es/es/actualidad/canal-parlamento)
+  points to the [Canal Parlamento player](https://app.congreso.es/AudiovisualCongreso/playerCanalParlamentoWeb).
+  The player returned 200 and referenced the same manifest as the catalogue.
+  [Congress recordings](https://www.youtube.com/channel/UCT3tvU3bVxOa3ZiVD-B7h9g/streams)
+  include original and translated sittings. The channel ID also matches the
+  [institution review](2026-10-24-published-institution-claim-review.json).
+- **Denmark.** The [Folketing](https://www.ft.dk/) links directly to
+  [Live-tv](https://www.ft.dk/da/aktuelt/tv-fra-folketinget/tv_kanalen_folketinget).
+  The indexed navigation confirms the destination. Local HTTP 403 persists.
+- **Greece.** The [parliamentary TV section](https://www.hellenicparliament.gr/Enimerosi/Vouli-Tileorasi/)
+  links to multiple WebTV choices and [selected recordings](https://www.youtube.com/user/hellenicparliamenttv/streams).
+  Local HTTP 403 persists on Parliament's site. The separate WebTV application
+  returned an HTML shell, insufficient to identify a particular feed.
+- **OSCE.** The former URL redirects to the [newsroom live page](https://news.osce.org/live).
+  Local requests still returned 403. The [OSCE listing](https://www.youtube.com/channel/UCubFTvPe-ScfgiM6Zmtp5vg/streams)
+  includes the same Lugano ministerial events as the indexed newsroom.
+- **Geneva.** The [undated Grand Conseil video index](https://ge.ch/grandconseil/sessions/videos/)
+  redirected to the 2026 archive in indexed content. This avoids fixing the
+  year in the viewing link. Local requests timed out. Keep the dated archive
+  as evidence of the prior recordings and check the redirect again in January.
+
+### Additional viewing choices
+
+- **Chile.** The [Chamber](https://www.camara.cl/) still points to CDTV.
+  [Diputadas y Diputados de Chile](https://www.youtube.com/channel/UCYd5k2TyOyOmUJNx0SH17KA/streams)
+  links back to the Chamber and lists broadcasts under the name used in
+  [Chamber documents](https://www.camara.cl/verDoc.aspx?prmID=360300&prmTipo=DOCUMENTO_COMISION).
+  Many titles omit the meeting name.
+- **Council of Europe.** The [webcast portal](https://www.coe.int/en/web/portal/live)
+  covers more than PACE. [PACE TV](https://www.youtube.com/channel/UCwDH2OWHMWX1ARsxg-YTGgg/streams)
+  links back to the Assembly and lists autumn sittings and Standing Committee meetings.
+- **U.S. House committees.** The [House](https://www.house.gov/the-house-explained/open-government)
+  links to [C-SPAN's committee archive](https://www.c-span.org/congress/committees/).
+  This independent service has House and Senate selectors. Both committee
+  entries now use it in place of the generic C-SPAN Congress fallback.
+  Floor entries keep the existing link. Congress.gov remains the House index.
+- **New York.** The [Senate](https://www.nysenate.gov/about) directs visitors
+  to the event calendar. [NYSenate](https://www.youtube.com/channel/UCVJzgJ1u9YANbvHDHryZO2g/streams)
+  lists both session and committee recordings and matches the reviewed channel ID.
+- **European Parliament.** The Multimedia Centre returned a verification
+  prompt. The [Parliament's channel](https://www.youtube.com/channel/UCvU4p_w08osQsrNi_I4ZtDA/streams)
+  matches the reviewed ID and includes selected debates and hearings. Keep
+  the original multilingual meeting index and collector.
+- **India.** [Sansad TV](https://sansadtv.nic.in/rajyasabha/a-a-rahims-remarks-private-members-legislative-business)
+  identifies its [shared channel](https://www.youtube.com/channel/UCISgnSNwqQ2i8lhCun3KtQg/streams).
+  Both Lok Sabha and Rajya Sabha listings were present. They do not establish
+  two permanent simulcasts. Retain both linear feeds and their own schedules.
+
+### Retained without a replacement
+
+- [Navarre](https://parlamentodenavarra.es/es/pruebalive1.htm) lists original
+  and interpreted audio. The indexed page also contains a legacy Flash prompt.
+  Check both choices during a sitting. Navarra Televisión is a different service.
+- [Queensland](https://www.parliament.qld.gov.au/Work-of-the-Assembly/Live-and-Archived-Broadcasts/)
+  describes both chamber and committee coverage. The alternative YouTube
+  listing showed special events and youth parliament. Verify a regular sitting
+  and committee broadcast before changing the destination.
+- [Western Australia's instructions](https://www.parliament.wa.gov.au/WebCMS/webcms.nsf/content/howtowatchparl)
+  explain how to watch the Assembly. The alternative Assembly page also
+  returned 403. Confirm the lower-house link when the chamber sits.
+- [New South Wales](https://www.parliament.nsw.gov.au/webcasts) lists live
+  webcasts and caption controls. The alternative video listing covered events
+  and interviews. Retain the combined chamber and committee hub.

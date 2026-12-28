@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_on": "2026-08-19",
+  "generated_on": "2026-12-28",
   "description": "Official event, player, broadcaster, and provider surfaces that can support catalogue link-out or embed fallbacks without claiming a stable direct parliamentary channel stream.",
   "fallbacks": [
     {
@@ -167,9 +167,7 @@
       "id": "us-cspan-congress",
       "related_channel_ids": [
         "us-house-floorcast",
-        "us-senate-floor-webcast",
-        "us-house-committee-video",
-        "us-senate-committee-webcasts"
+        "us-senate-floor-webcast"
       ],
       "label": "C-SPAN Congress coverage",
       "jurisdiction_level": "national",
@@ -208,6 +206,207 @@
         "https://live.house.gov/"
       ],
       "notes": "Treat event pages as research and link-out fallbacks until stable event identifiers, schedule semantics, and reuse terms are documented."
+    },
+    {
+      "id": "chile-camara-tv-recordings",
+      "related_channel_ids": [
+        "chile-camara-tv"
+      ],
+      "label": "Diputadas y Diputados de Chile",
+      "jurisdiction_level": "national",
+      "country_or_region": "Chile",
+      "legislature": "Camara de Diputadas y Diputados",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCYd5k2TyOyOmUJNx0SH17KA/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.camara.cl/prensa/television.aspx",
+        "https://www.youtube.com/channel/UCYd5k2TyOyOmUJNx0SH17KA/streams"
+      ],
+      "notes": "Chamber broadcasts on YouTube. Some recordings use generic titles, so check the date and meeting before citing them."
+    },
+    {
+      "id": "council-of-europe-pace-live-recordings",
+      "related_channel_ids": [
+        "council-of-europe-pace-live"
+      ],
+      "label": "PACE TV",
+      "jurisdiction_level": "supranational",
+      "country_or_region": "Council of Europe",
+      "legislature": "Parliamentary Assembly of the Council of Europe",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCwDH2OWHMWX1ARsxg-YTGgg/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.coe.int/en/web/portal/live",
+        "https://www.youtube.com/channel/UCwDH2OWHMWX1ARsxg-YTGgg/streams"
+      ],
+      "notes": "Assembly sittings and selected committee meetings. Other Council of Europe events may only appear on the main portal."
+    },
+    {
+      "id": "spain-canal-parlamento-recordings",
+      "related_channel_ids": [
+        "spain-canal-parlamento"
+      ],
+      "label": "Congreso – Canal Parlamento",
+      "jurisdiction_level": "national",
+      "country_or_region": "Spain",
+      "legislature": "Congreso de los Diputados",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCT3tvU3bVxOa3ZiVD-B7h9g/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.congreso.es/es/actualidad/canal-parlamento",
+        "https://www.youtube.com/channel/UCT3tvU3bVxOa3ZiVD-B7h9g/streams"
+      ],
+      "notes": "Selected sittings include separate original-language and translated versions. Use the official player for the linear channel."
+    },
+    {
+      "id": "greece-hellenic-parliament-tv-recordings",
+      "related_channel_ids": [
+        "greece-hellenic-parliament-tv"
+      ],
+      "label": "Hellenic Parliament TV",
+      "jurisdiction_level": "national",
+      "country_or_region": "Greece",
+      "legislature": "Hellenic Parliament",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/user/hellenicparliamenttv/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.hellenicparliament.gr/Enimerosi/Vouli-Tileorasi/",
+        "https://www.youtube.com/user/hellenicparliamenttv/streams"
+      ],
+      "notes": "Selected speeches and programmes. Use the parliamentary television page for WebTV."
+    },
+    {
+      "id": "us-ny-senate-live-recordings",
+      "related_channel_ids": [
+        "us-ny-senate-live"
+      ],
+      "label": "New York State Senate",
+      "jurisdiction_level": "subnational",
+      "country_or_region": "New York",
+      "legislature": "New York State Senate",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCVJzgJ1u9YANbvHDHryZO2g/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "no_third_party_reuse",
+      "evidence_urls": [
+        "https://www.nysenate.gov/events",
+        "https://www.youtube.com/channel/UCVJzgJ1u9YANbvHDHryZO2g/streams"
+      ],
+      "notes": "Session and committee recordings. The Senate calendar links meetings to their official records. Senate reuse restrictions still apply."
+    },
+    {
+      "id": "osce-live-recordings",
+      "related_channel_ids": [
+        "osce-live"
+      ],
+      "label": "OSCE",
+      "jurisdiction_level": "supranational",
+      "country_or_region": "OSCE",
+      "legislature": "Organization for Security and Co-operation in Europe",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCubFTvPe-ScfgiM6Zmtp5vg/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "no_third_party_reuse",
+      "evidence_urls": [
+        "https://news.osce.org/live",
+        "https://www.youtube.com/channel/UCubFTvPe-ScfgiM6Zmtp5vg/streams"
+      ],
+      "notes": "Selected conferences and ministerial events. The newsroom lists live coverage. OSCE reuse restrictions still apply."
+    },
+    {
+      "id": "european-parliament-multimedia-centre-recordings",
+      "related_channel_ids": [
+        "european-parliament-multimedia-centre"
+      ],
+      "label": "European Parliament",
+      "jurisdiction_level": "supranational",
+      "country_or_region": "European Union",
+      "legislature": "European Parliament",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCvU4p_w08osQsrNi_I4ZtDA/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://multimedia.europarl.europa.eu/en/webstreaming",
+        "https://www.youtube.com/channel/UCvU4p_w08osQsrNi_I4ZtDA/streams"
+      ],
+      "notes": "Selected debates, hearings and events. The Multimedia Centre has broader coverage and language options."
+    },
+    {
+      "id": "india-sansad-tv-recordings",
+      "related_channel_ids": [
+        "india-sansad-tv-1",
+        "india-sansad-tv-2"
+      ],
+      "label": "Sansad TV",
+      "jurisdiction_level": "national",
+      "country_or_region": "India",
+      "legislature": "Parliament of India",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCISgnSNwqQ2i8lhCun3KtQg/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://sansadtv.nic.in/",
+        "https://www.youtube.com/channel/UCISgnSNwqQ2i8lhCun3KtQg/streams"
+      ],
+      "notes": "Both houses share this listing. Choose the house, sitting and language. Listings do not guarantee either linear feed is on air."
+    },
+    {
+      "id": "us-cspan-committee-archive",
+      "related_channel_ids": [
+        "us-house-committee-video",
+        "us-senate-committee-webcasts"
+      ],
+      "label": "C-SPAN Committee Video Archive",
+      "jurisdiction_level": "national",
+      "country_or_region": "United States",
+      "legislature": "United States Congress",
+      "fallback_type": "official_broadcaster",
+      "official_url": "https://www.c-span.org/congress/committees/",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "no_third_party_reuse",
+      "evidence_urls": [
+        "https://www.house.gov/the-house-explained/open-government",
+        "https://www.c-span.org/congress/committees/",
+        "https://www.c-span.org/about/copyrightsAndLicensing/"
+      ],
+      "notes": "The House links to this independent archive. Select House or Senate and a Congress to find committee coverage. Some hearings may be missing."
     }
   ]
 }

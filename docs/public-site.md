@@ -215,9 +215,10 @@ the selected channel's source details. These records cover event platforms,
 official player pages, broadcaster pages, and
 provider-managed embeds that are useful for users without claiming a stable
 direct channel stream. When a fallback is related to a channel with collected
-schedule data, the site can show the current and next event titles beside the
-fallback link; it still links to the official platform rather than resolving or
-extracting an event-specific stream.
+schedule data, the site can show the current and next event titles beside
+the fallback link. Entries with `schedule_role: "none"` omit those titles.
+For example, a shared recording archive may cover several chambers or only
+some events. The link opens the provider's listing.
 
 The deploy workflow in `.github/workflows/pages.yml` publishes the site files,
 the canonical catalogue/fallback/organization JSON and a freshly collected

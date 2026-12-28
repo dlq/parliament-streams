@@ -195,6 +195,7 @@ function programmeMarkup(channel) {
   </div>`;
 }
 function fallbackSchedule(fallback) {
+  if (fallback.schedule_role === "none") return undefined;
   return fallback.related_channel_ids
     .map((channelId) => state.schedules[channelId])
     .find(Boolean);

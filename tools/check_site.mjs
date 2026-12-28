@@ -963,6 +963,8 @@ try {
   await page.locator(".source-documentation > summary").first().click();
   await page.locator(".source-documentation > summary").nth(1).click();
   assert.match(await europarlRow.locator(".source-posture").innerText(), /Watch on official site/);
+  assert.equal(await page.locator(".fallback-list li > a").getAttribute("href"), "https://www.youtube.com/channel/UCvU4p_w08osQsrNi_I4ZtDA/streams");
+  assert.equal(await page.locator(".fallback-list .fallback-schedule").count(), 0);
   assert.match(await page.locator(".validation-record").innerText(), /LATEST VALIDATION/);
   assert.match(await page.locator(".validation-record").innerText(), /Report/);
   assert.match(await page.locator(".validation-record a").getAttribute("href"), /github\.com\/dlq\/parliament-streams\/blob\/main\/reports\/health\//);
