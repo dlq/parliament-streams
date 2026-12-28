@@ -180,6 +180,16 @@ def reviewed_routes(
         for old, replacement in record.get("review_route_replacements", {}).items()
     }
     unused = set(overrides)
+    # A published IPU link may have no separate service review. In that case
+    # active_institution_urls uses the replacement from the primary evidence.
+    for record in inventory["records"]:
+        for old in record.get("source_published_institution_urls", []):
+            key_pair = (record["id"], old)
+            replacement = overrides.get(key_pair)
+            if replacement and replacement in record.get("primary_urls", []):
+                if maintained_page_url(replacement) != replacement:
+                    raise ValueError(f"{record['id']}: unsafe review route replacement")
+                unused.discard(key_pair)
     for path, _report, row, institution in _review_rows(inventory, reviews):
         key = row["id"]
         values = [

@@ -164,10 +164,11 @@ function renderUnparsedScheduleLinks() {
     if (state.jurisdiction && channel.country_or_region !== state.jurisdiction) continue;
     const missing = !state.hasSnapshot || !Object.hasOwn(state.schedules, channel.id);
     const sources = missing && state.jurisdiction
-      ? channel.epg_sources.filter((source) => source.method === "GET" && !/api|json|zip/i.test(source.kind) && /^https?:\/\//i.test(source.url))
+      ? channel.epg_sources.filter((source) => source.browser_url || (source.method === "GET" && !/api|json|zip/i.test(source.kind) && /^https?:\/\//i.test(source.url)))
       : unparsedScheduleSources(channel);
     for (const source of sources) {
-      if (!links.has(source.url)) links.set(source.url, { channel, url: source.url });
+      const url = source.browser_url ?? source.url;
+      if (!links.has(url)) links.set(url, { channel, url });
     }
     if (missing && state.jurisdiction && !sources.length && /^https?:\/\//i.test(channel.official_url ?? "")) {
       if (!links.has(channel.official_url)) links.set(channel.official_url, { channel, url: channel.official_url });

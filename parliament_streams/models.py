@@ -82,6 +82,7 @@ class EpgSource(TypedDict):
     scraper: str
     scraper_status: Literal["implemented", "planned"]
     url: str
+    browser_url: NotRequired[str]
     method: Literal["GET", "POST"]
     kind: str
     notes: NotRequired[str]

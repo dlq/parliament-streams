@@ -1557,7 +1557,8 @@
           "url": "https://api.riigikogu.ee/api/agenda/plenary",
           "method": "GET",
           "kind": "dated_plenary_schedule_api",
-          "scraper_status": "implemented"
+          "scraper_status": "implemented",
+          "browser_url": "https://www.riigikogu.ee/en/parliament-of-estonia/composition/working-schedule/"
         }
       ],
       "permission": {
@@ -1742,7 +1743,7 @@
         "evidence": [
           "https://sansadtv.nic.in/",
           "https://sansadtv.nic.in/about-us",
-          "https://sansad.in/rs/privacyPolicy"
+          "https://sansad.in/poi/en/privacyPolicy"
         ],
         "recommendation": "Keep native playback under the catalogue's pending-review posture, and prefer link-out until direct Sansad TV playback or reuse terms are documented."
       },
@@ -1837,7 +1838,7 @@
         "evidence": [
           "https://sansadtv.nic.in/",
           "https://sansadtv.nic.in/about-us",
-          "https://sansad.in/rs/privacyPolicy"
+          "https://sansad.in/poi/en/privacyPolicy"
         ],
         "recommendation": "Keep native playback under the catalogue's pending-review posture, and prefer link-out until direct Sansad TV playback or reuse terms are documented."
       },
@@ -14278,8 +14279,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.alerj.rj.gov.br/",
-      "provenance_note": "Own assembly website designates its recording provider. ALERJ Cumprase public hearing on implementing doulas/humanized-childbirth laws (onscreen 25 June 2026), and Sport/Leisure committee public hearing on sea sport and social inclusion (onscreen 18 August 2026). Both show speakers in identified assembly hearings; these are not two validated plenaries. First recording's upload timing differs from its onscreen meeting date. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
+      "official_url": "https://www.youtube.com/@TVALERJCanal",
+      "provenance_note": "The assembly's 2026–2027 service guide (p. 22) identifies TV ALERJ on YouTube. Own assembly website designates its recording provider. ALERJ Cumprase public hearing on implementing doulas/humanized-childbirth laws (onscreen 25 June 2026), and Sport/Leisure committee public hearing on sea sport and social inclusion (onscreen 18 August 2026). Both show speakers in identified assembly hearings; these are not two validated plenaries. First recording's upload timing differs from its onscreen meeting date. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -14294,16 +14295,16 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.alerj.rj.gov.br/",
+          "url": "https://www.youtube.com/@TVALERJCanal/streams",
           "method": "GET",
-          "kind": "official_institution_recording_or_event_navigation"
+          "kind": "official_webcast_archive"
         }
       ],
       "permission": {
         "status": "personal_use_pending_review",
         "summary": "Official institutional viewing link only. No independent blanket audiovisual reuse grant was established from the reviewed source navigation. Personal-use permission remains pending; no provider embed, extracted media, rehosting or IPTV export is added.",
         "evidence": [
-          "https://www.alerj.rj.gov.br/"
+          "https://transparencia.alerj.rj.gov.br/carta-de-servicos/arquivos/3086"
         ],
         "recommendation": "Use the official institutional viewing route; independently confirm audiovisual reuse, current live and complete plenary/committee coverage."
       },

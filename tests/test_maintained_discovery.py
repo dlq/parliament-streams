@@ -133,6 +133,14 @@ class MaintainedDiscoveryTests(unittest.TestCase):
             [(r["purpose"], r["url"]) for r in routes], [("institution", "https://assembly.ca/new")]
         )
         self.assertEqual(reviews, original)
+        child["primary_urls"] = ["https://assembly.ca/current"]
+        overrides["https://assembly.ca/other"] = "https://assembly.ca/current"
+        self.assertEqual(reviewed_routes(inventory, reviews), routes)
+        self.assertEqual(active_institution_urls(child), child["primary_urls"])
+        overrides["https://assembly.ca/other"] = "https://assembly.ca/unlisted"
+        with self.assertRaisesRegex(ValueError, "exact reviewed"):
+            reviewed_routes(inventory, reviews)
+        del overrides["https://assembly.ca/other"]
         overrides["https://assembly.ca/"] = "http://localhost/"
         with self.assertRaisesRegex(ValueError, "unsafe"):
             reviewed_routes(inventory, reviews)

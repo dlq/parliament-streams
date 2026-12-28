@@ -1019,6 +1019,10 @@ try {
   await page.locator(".research-note-disclosure summary").click();
   assert.equal(await quebecSummary.isVisible(), true);
 
+  await page.locator('[data-channel-id="estonia-riigikogu-live-1"]').click();
+  assert.equal(await page.locator('.epg-list a[href*="/working-schedule/"]').count(), 1);
+  assert.equal(await page.locator('.epg-list a[href*="api.riigikogu.ee"]').count(), 0);
+
   await page.locator('[data-channel-id="scottish-parliament-tv"]').click();
   await page.locator(".source-documentation > summary").first().click();
   await page.locator(".source-documentation > summary").nth(1).click();

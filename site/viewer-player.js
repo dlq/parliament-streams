@@ -133,10 +133,11 @@ function epgMarkup(channel) {
   const browserSources = channel.epg_sources.filter((source) => source.method === "GET");
   const machineOnlySources = channel.epg_sources.filter((source) => source.method !== "GET");
   const links = browserSources.map((source) => {
-    const sourceType = sourceLabel(source.kind);
+    const sourceType = source.browser_url ? t("calendarAgenda") : sourceLabel(source.kind);
     const occurrence = (occurrences.get(sourceType) ?? 0) + 1;
     occurrences.set(sourceType, occurrence);
-    return `<li><a href="${source.url}" target="_blank" rel="noreferrer" title="${sentenceCase(source.kind)}" lang="${state.locale}">${sourceType}${occurrence > 1 ? ` ${occurrence}` : ""} ↗</a></li>`;
+    const title = source.browser_url ? sourceType : sentenceCase(source.kind);
+    return `<li><a href="${escapeHtml(source.browser_url ?? source.url)}" target="_blank" rel="noreferrer" title="${escapeHtml(title)}" lang="${state.locale}">${sourceType}${occurrence > 1 ? ` ${occurrence}` : ""} ↗</a></li>`;
   });
   if (machineOnlySources.length) {
     links.push(`<li><a href="${channel.official_url}" target="_blank" rel="noreferrer" title="${t("liveSchedulePage")}" lang="${state.locale}">${t("liveSchedulePage")} ↗</a></li>`);

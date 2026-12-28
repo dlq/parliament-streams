@@ -243,6 +243,7 @@
           "enum": ["implemented", "planned"]
         },
         "url": { "type": "string", "format": "iri" },
+        "browser_url": { "type": "string", "format": "iri", "pattern": "^https://" },
         "method": { "type": "string", "enum": ["GET", "POST"] },
         "kind": { "type": "string", "minLength": 1 },
         "notes": { "type": "string", "minLength": 1 },
