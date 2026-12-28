@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
 import unittest
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from parliament_streams.inventory.identifier_checks import check_parline
 from parliament_streams.inventory.sources import (
     derive_directory_sources,
     extract_directory_links,
@@ -51,6 +54,20 @@ def page_payload(
 
 
 class InstitutionInventorySourcesTests(unittest.TestCase):
+    def test_link_audit_distinguishes_country_chamber_and_incomplete_export(self):
+        urls = [
+            "https://data.ipu.org/parliament/CA/" + part for part in ("", "CA-LC01/", "CA-UC01/")
+        ]
+        row = chamber_row("CA-LC01")
+        with patch("parliament_streams.inventory.identifier_checks.fetch_url") as fetch:
+            fetch.return_value = (200, {}, json.dumps(page_payload([row])).encode(), None, 1)
+            matches, paused = check_parline(urls, "2026-12-28", 12)
+            self.assertFalse(paused)
+            self.assertEqual(list(matches.values()), ["confirmed", "confirmed", "unmatched"])
+            partial = page_payload([row], per_page=1, total=2)
+            fetch.return_value = (200, {}, json.dumps(partial).encode(), None, 1)
+            self.assertEqual(set(check_parline(urls, "2026-12-28", 12)[0].values()), {"unverified"})
+
     def test_country_sources_retain_all_explicit_url_forms_without_prose_guessing(self) -> None:
         inventory: dict[str, object] = {
             "country_reconciliations": [

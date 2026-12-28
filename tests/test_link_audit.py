@@ -1,7 +1,9 @@
+import json
 import unittest
 from typing import cast
 from unittest.mock import patch
 
+from parliament_streams.inventory.identifier_checks import check_wikidata
 from parliament_streams.link_audit import audit_catalogue_links, catalogue_links
 from parliament_streams.models import Catalogue, FallbackCatalogue
 
@@ -95,6 +97,56 @@ class LinkAuditTests(unittest.TestCase):
             code, _, reason = responses[row["url"].rsplit("/", 1)[-1]]
             self.assertEqual(row["failure_reason"], reason)
             self.assertEqual(row["status"], "access_blocked" if code else "error")
+
+    def test_wikidata_throttling_preserves_identifier_results_and_other_hosts(self):
+        urls = [f"https://www.wikidata.org/wiki/Q{i}" for i in range(1, 4)]
+        data = sample_catalogue()
+        data["channels"][0]["identity_sources"] = [{"source": "wikidata", "url": u} for u in urls]
+        entities = {"Q1": {"id": "Q1", "type": "item"}, "Q2": {"missing": ""}}
+
+        def page(url, timeout, retries):
+            return (429 if url in urls else 200), {}, b"", url, 1
+
+        with (
+            patch(
+                "parliament_streams.inventory.identifier_checks.fetch_url",
+                return_value=(200, {}, json.dumps({"entities": entities}).encode(), None, 1),
+            ) as api,
+            patch("parliament_streams.link_audit.fetch_url", side_effect=page) as fetch,
+            patch("parliament_streams.link_audit.time.sleep") as delay,
+        ):
+            report = audit_catalogue_links(data)
+        api.assert_called_once()
+        delay.assert_called_once_with(1)
+        self.assertEqual(fetch.call_count, 5)
+        self.assertEqual(report["counts"]["reachable"], 4)
+        self.assertEqual(report["counts"]["deferred"], 2)
+        rows = [r for r in report["links"] if r["url"] in urls]
+        self.assertEqual(
+            [r["identifier_status"] for r in rows], ["confirmed", "unmatched", "unverified"]
+        )
+        self.assertEqual(rows[0]["failure_reason"], "rate_limited")
+        self.assertEqual(rows[1]["attempts"], 0)
+        self.assertIsNone(rows[1]["http_status"])
+
+    def test_wikidata_backoff_stops_batches_on_maxlag(self):
+        urls = [f"https://www.wikidata.org/wiki/Q{i}" for i in range(1, 102)]
+        with (
+            patch(
+                "parliament_streams.inventory.identifier_checks.fetch_url",
+                side_effect=[
+                    (200, {}, b'{"entities":{}}', None, 1),
+                    (200, {}, b'{"error":{"code":"maxlag"}}', None, 1),
+                ],
+            ) as fetch,
+            patch("parliament_streams.inventory.identifier_checks.time.sleep") as delay,
+        ):
+            identifiers, paused = check_wikidata(urls, 12)
+        self.assertTrue(paused)
+        self.assertEqual(len(identifiers), 101)
+        self.assertEqual(set(identifiers.values()), {"unverified"})
+        self.assertEqual(fetch.call_count, 2)
+        delay.assert_called_once_with(1)
 
     def test_audit_classifies_every_http_outcome(self):
         statuses = {

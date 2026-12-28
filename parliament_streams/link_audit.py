@@ -3,14 +3,24 @@
 from __future__ import annotations
 
 import hashlib
+import time
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, TypedDict
+from urllib.parse import urlsplit
 
 from .healthcheck import fetch_url
+from .inventory.identifier_checks import (
+    PARLINE,
+    WIKIDATA,
+    IdentifierStatus,
+    check_parline,
+    check_wikidata,
+)
 from .models import Catalogue, FallbackCatalogue
 from .schedule_collection import utc_timestamp
 
-LinkStatus = Literal["reachable", "access_blocked", "not_found", "error"]
+LinkStatus = Literal["reachable", "access_blocked", "not_found", "error", "deferred"]
 
 
 class LinkAuditResult(TypedDict):
@@ -18,6 +28,7 @@ class LinkAuditResult(TypedDict):
     status: LinkStatus
     http_status: int | None
     failure_reason: str | None
+    identifier_status: IdentifierStatus | None
     content_type: str | None
     response_bytes: int
     body_sha256: str | None
@@ -87,12 +98,24 @@ def _failure_reason(http_status: int | None, body: bytes) -> str | None:
             return "timeout"
         if b"certificate_verify_failed" in message:
             return "certificate_verification"
+        if any(
+            marker in message
+            for marker in (
+                b"nodename nor servname",
+                b"name or service not known",
+                b"name resolution",
+                b"getaddrinfo failed",
+            )
+        ):
+            return "dns_error"
         return "request_error"
+    if http_status == 429:
+        return "rate_limited"
     if http_status == 403:
         page = body.lower()
         if b"<title>just a moment..." in page or b"cf-chl-" in page:
             return "browser_challenge"
-        if b"<title>waf block page" in page:
+        if b"<title>waf block page" in page or b"<title>azure waf" in page:
             return "firewall_block"
         return "forbidden"
     return "http_error" if http_status >= 400 else None
@@ -109,15 +132,32 @@ def audit_catalogue_links(
     """Check each supporting URL once across the catalogue and its fallbacks."""
     grouped = catalogue_links(catalogue, fallbacks)
 
-    def check(item: tuple[str, dict[str, set[str]]]) -> LinkAuditResult:
-        url, metadata = item
-        http_status, headers, body, final_url, attempts = fetch_url(url, timeout, retries)
-        status = _status(http_status)
+    identifiers, ipu_paused = check_parline(
+        (url for url, meta in grouped.items() if "identity_ipu_parline" in meta["roles"]),
+        utc_timestamp()[:10],
+        timeout,
+    )
+    wiki_ids, wiki_paused = check_wikidata(
+        (url for url, meta in grouped.items() if "identity_wikidata" in meta["roles"]), timeout
+    )
+    identifiers.update(wiki_ids)
+
+    def check(url: str, deferred: bool) -> LinkAuditResult:
+        metadata = grouped[url]
+        headers: dict[str, str]
+        if deferred:
+            http_status, headers, body, final_url, attempts = None, {}, b"", None, 0
+        else:
+            http_status, headers, body, final_url, attempts = fetch_url(
+                url, timeout, 0 if url.startswith((WIKIDATA, PARLINE)) else retries
+            )
+        status: LinkStatus = "deferred" if deferred else _status(http_status)
         return {
             "url": url,
             "status": status,
             "http_status": http_status,
-            "failure_reason": _failure_reason(http_status, body),
+            "failure_reason": "host_cooldown" if deferred else _failure_reason(http_status, body),
+            "identifier_status": identifiers.get(url),
             "content_type": headers.get("content-type"),
             "response_bytes": len(body),
             "body_sha256": hashlib.sha256(body).hexdigest() if status == "reachable" else None,
@@ -128,12 +168,32 @@ def audit_catalogue_links(
             "roles": sorted(metadata["roles"]),
         }
 
+    def check_host(urls: list[str]) -> list[LinkAuditResult]:
+        # Keep other hosts moving while a busy directory is paced or paused.
+        wiki = urls[0].startswith(WIKIDATA)
+        paused = (wiki and wiki_paused) or (urls[0].startswith(PARLINE) and ipu_paused)
+        checked = []
+        for url in urls:
+            if wiki and not paused:
+                time.sleep(1)
+            row = check(url, paused)
+            checked.append(row)
+            if row["http_status"] == 429:
+                paused = True
+        return checked
+
+    hosts: dict[str, list[str]] = defaultdict(list)
+    for url in sorted(grouped):
+        hosts[urlsplit(url).hostname or ""].append(url)
+    queues = sorted(hosts.values(), key=len, reverse=True)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        results = list(executor.map(check, sorted(grouped.items())))
+        results = [row for batch in executor.map(check_host, queues) for row in batch]
+    results.sort(key=lambda row: row["url"])
 
     counts = {status: 0 for status in ("reachable", "access_blocked", "not_found", "error")}
     for result in results:
-        counts[result["status"]] += 1
+        status = result["status"]
+        counts[status] = counts.get(status, 0) + 1
     counts["links"] = len(results)
     return {
         "generated_at": utc_timestamp(),

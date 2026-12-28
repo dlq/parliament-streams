@@ -264,6 +264,9 @@ jobs:
             write_counts reports/automated/epg-audit.json "Schedule endpoints"
             write_counts reports/automated/links-audit.json "Supporting links"
             if [[ -f reports/automated/links-audit.json ]]; then
+              jq -r '[.links[] | select(.identifier_status != null)]
+                | group_by(.identifier_status) | map("\(.[0].identifier_status)=\(length)")
+                | "Wikidata and Parline identifiers: " + join(", ")' reports/automated/links-audit.json
               jq -r '[.links[] | select(.roles | index("fallback_page"))]
                 | group_by(.status) | map("\(.[0].status)=\(length)")
                 | "Fallback destinations: " + join(", ")' reports/automated/links-audit.json

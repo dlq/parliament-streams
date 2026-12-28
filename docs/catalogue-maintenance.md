@@ -237,7 +237,7 @@ uv run parliament-streams links-audit \
 ```
 
 The default audit includes `data/fallbacks.json`. For a custom catalogue, pass
-`--fallbacks PATH` to include its matching file. The audit checks each URL once
+`--fallbacks PATH` to include its matching file. The audit deduplicates URLs
 across official pages, permission evidence, identity references, embeds and
 fallbacks. The report lists all related `channel_ids` and `fallback_ids` and
 distinguishes `fallback_page` from `fallback_evidence` in `roles`.
@@ -248,6 +248,18 @@ broadcasts and terms. Keep checking those references even when automation is
 blocked. For failures, `failure_reason` records a category such as `timeout`,
 `certificate_verification` or `browser_challenge` without including raw error
 text. A 403 alone does not establish that a page is unavailable to viewers.
+
+Each host has one request in flight at a time. Wikidata requests run at least
+one second apart. A 429 is recorded as `rate_limited` and remaining URLs on
+that host are `deferred` with zero attempts until the next run. A directory
+API cooldown also defers that host's page requests.
+
+The audit checks Wikidata item IDs in batches of up to 50 and uses a dated
+Parline export to check country or chamber codes. Read `identifier_status`
+separately from the page result. A confirmed ID exists in the directory.
+It does not establish that the web page loads or that a stream works.
+`unmatched` means an explicit missing item or a code absent from a complete
+export. Inconclusive checks are `unverified`. Other links have a null value.
 
 The audit excludes dedicated playback and EPG URLs,
 which receive manifest-aware and request-aware checks from `health-check` and
