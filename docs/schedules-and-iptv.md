@@ -127,6 +127,13 @@ exception before implementation. This was a bounded shortlist, not a full format
 
 ## Implemented Collectors
 
+The [ERT Vouli TV guide](https://www.ert.gr/tv/program/vouli-tv/) covers the
+continuous `greece-hellenic-parliament-tv` channel. The collector reads three
+Athens broadcast days (yesterday through tomorrow) because overnight repeats
+can continue into the following morning. It checks the channel, dates and
+UTC offsets before publishing the broadcaster's explicit programme intervals.
+See the [December export check](../reports/epg/2026-12-28-iptv-priorities.md).
+
 Current scraper ids:
 
 - `brazil-camara-events-api`
@@ -147,6 +154,7 @@ Current scraper ids:
 - `estonia-riigikogu-plenary`
 - `knesset-tv-guide`
 - `dutch-debat-direct`
+- `ert-vouli-tv`
 - `quebec-webdiffusion`
 - `new-zealand-parliament`
 - `ontario-calendar`
@@ -488,9 +496,9 @@ view can legitimately be empty. Czech and Estonian plenary parsers preserve
 starts without inventing ends. New Zealand's earlier Blazor-shell failure is
 preserved in those historical results; current collection uses the verified API.
 
-EBS future durations and Italian WebTV1 ends remain unknown. Greece's reachable
-GRNET metadata describes permanent streaming sessions rather than programmes;
-the dated television timetable remains inaccessible. Sansad TV's current
+EBS future durations and Italian WebTV1 ends remain unknown. The Hellenic
+Parliament timetable returned 403 in December. ERT's dedicated Vouli TV
+guide now supplies dated programmes. Sansad TV's current
 channel-specific indexes time out. Thailand's current monthly TV PDF is a
 recurring grid with unresolved timing/layout conflicts, while Denmark, Slovakia,
 Chile and Jalisco retain access or feed-mapping holds. Details and bounded

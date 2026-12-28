@@ -74,27 +74,80 @@ unambiguous offsets or confirmed Lisbon local times. Compare a simultaneous
 web-only event to guard against mixing feeds. Save a minimal fixture without
 stream URLs. Keep the institutional agenda and broadcast guide distinct.
 
-## Continuous feeds and remaining holds
+## Next structured candidates after the four checks
 
-Prioritize an official channel-specific XMLTV, JSON or calendar feed for any
-continuous channel as soon as one is verified. No such feed was confirmed here.
+### 1. Greece — local XMLTV export verified
 
-- **Brazil** — [TV Câmara](https://www.camara.leg.br/tv/programacao-semanal)
-  returned a presentation table. The [events API](https://dadosabertos.camara.leg.br/api/v2/eventos)
-  supplied one institutional event without a verified TV slot. TV Senado has a different feed.
-- **India** — [Sansad TV](https://sansadtv.nic.in/program-schedule) and its
-  [Rajya Sabha schedule](https://sansadtv.nic.in/fpc-rs) timed out locally.
-  Require distinct TV 1 and TV 2 listings before sharing a collector.
-- **Greece** — the [programme page](https://www.hellenicparliament.gr/Enimerosi/Vouli-Tileorasi/programma/)
-  returned 403, as did [Spain](https://www.congreso.es/programacion) and
-  [Denmark](https://www.ft.dk/da/aktuelt/tv-fra-folketinget/tv_kanalen_folketinget).
-  [Thailand](https://tpchannel.org/schedule/tv) linked a monthly PDF.
-- **Ontario** — the House calendar gives starts. Require feed-specific intervals
-  for the House, both committees, media and room 151. **New Zealand** also
-  needs a reviewed broadcast mapping. **Chile, Czechia, Jalisco and Slovakia**
-  remain discovery leads from the [input register](2026-10-28-unimplemented-collectors.md).
-  These entries were triaged from catalogue and collector metadata, without
-  a fresh search of each publisher.
+The [ERT Vouli TV guide](https://www.ert.gr/tv/program/vouli-tv/) is the strongest
+lead for the continuous playlist. The parliamentary site returned 403, while
+the public broadcaster served a dedicated guide for the same Vouli TV channel.
+The canonical path, ΒΟΥΛΗ TV heading and logo agree with the catalogue's
+ERT VOULITV stream. This check used guide metadata only.
+
+| Athens broadcast date | Programmes | First start | Last stop (following day) |
+| --- | ---: | --- | --- |
+| [27 December](https://www.ert.gr/tv/program/vouli-tv/?dt=2026-12-27) | 17 | 08:30 | 08:55 |
+| 28 December (default page at review) | 19 | 08:55 | 08:55 |
+| [29 December](https://www.ert.gr/tv/program/vouli-tv/?dt=2026-12-29) | 19 | 08:55 | 08:55 |
+| [30 December](https://www.ert.gr/tv/program/vouli-tv/?dt=2026-12-30) | 19 | 08:55 | 08:55 |
+
+All 74 broadcast articles had distinct IDs, one nonempty title and positive
+intervals. Offsets matched Europe/Athens. No gaps or overlaps appeared across
+the four pages. This includes overnight repeat blocks. Keep each block as
+published rather than expanding it into individual repeats.
+
+The `ert-vouli-tv` collector uses the site's `?dt=YYYY-MM-DD` navigation
+and reads the prior, current and following Athens broadcast days. It takes
+IDs from broadcast articles, titles from their section headings and explicit
+offset-bearing `data-start-time` and `data-end-time` values. An October archive
+request returned no listings, so an offline fixture exercises the autumn
+clock change.
+
+At 18:53 UTC on 28 December, the production collector ran locally against ERT
+for 27–29 December. All **55 programmes** had official IDs and explicit stops.
+All 55 XMLTV titles and UTC intervals matched the collected events. Both M3U
+playlists and their M3U8 equivalents use `greece-hellenic-parliament-tv`.
+
+A local preview combined those events with the 18:25 UTC snapshot above.
+XMLTV grew from 377 to 432 programmes, covering 1/4 continuous and 2/38
+supported channels. Verify a hosted refresh separately after deployment.
+
+### 2. Ontario — recheck during committee meetings
+
+The [committee livestream page](https://www.ola.org/en/legislative-business/video/committees)
+has distinct mobile and desktop views of the schedule. Both were empty.
+Check a populated week for machine-readable intervals and an explicit feed
+assignment. Avoid counting both layouts or assuming a travelling committee
+maps to a fixed room.
+
+### 3. Jalisco — structured starts only
+
+The [December calendar](https://www.congresojal.gob.mx/agenda-parlamentaria/mes)
+contained 53 RDFa `dc:date` entries with explicit offsets. The sample did
+not establish broadcast stops or identify events carried by the
+[linear service](https://www.congresojal.gob.mx/trabajo/transmisiones_en_vivo).
+Keep it as an institutional schedule lead.
+
+### Remaining holds
+
+- **Brazil and India (continuous)** — [TV Câmara](https://www.camara.leg.br/tv/programacao-semanal)
+  had page metadata and a visual start-time table. Its [events API](https://dadosabertos.camara.leg.br/api/v2/eventos)
+  does not identify TV slots. [Sansad TV](https://sansadtv.nic.in/program-schedule)
+  and the [Rajya Sabha schedule](https://sansadtv.nic.in/fpc-rs) timed out.
+  Distinguish the two channels before sharing a collector.
+- **Denmark** — the [OData schema](https://oda.ft.dk/api/$metadata) exposes
+  a meeting date and start note on Møde, without a broadcast stop or TV feed.
+  The mobile TV page returned 403.
+- **New Zealand** — [Freeview identifies channel 31](https://freeviewnz.tv/channels/parliament-tv/).
+  Its [guide](https://freeviewnz.tv/whats-on/tv-guide/) showed human-readable
+  clock ranges and recess information. No verified structured broadcast
+  interval was found.
+- **Czechia, Spain and Thailand** — the [Chamber calendar](https://www.psp.cz/sqw/hp.sqw?k=203),
+  [Congress player](https://app.congreso.es/AudiovisualCongreso/playerCanalParlamentoWeb)
+  and [TPchannel TV page](https://tpchannel.org/broadcasts/tv) yielded no
+  usable structured guide in this sample. Thailand's schedule links a PDF.
+- **Chile and Slovakia** — [Cámara TV](https://www.camara.cl/prensa/television.aspx)
+  and [TV NR SR](https://tv.nrsr.sk/) returned 403. Access remains unresolved.
 
 Apply the [selection rules](../../docs/schedules-and-iptv.md#source-selection).
 Never derive stops from the next start or copy another channel's guide.

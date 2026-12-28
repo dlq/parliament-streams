@@ -1372,6 +1372,14 @@
       },
       "epg_sources": [
         {
+          "scraper": "ert-vouli-tv",
+          "url": "https://www.ert.gr/tv/program/vouli-tv/",
+          "method": "GET",
+          "kind": "television_programme_page",
+          "scraper_status": "implemented",
+          "notes": "ERT publishes dated programmes for its VOULITV feed with explicit starts, stops and UTC offsets."
+        },
+        {
           "scraper": "planned",
           "url": "https://www.hellenicparliament.gr/Enimerosi/Vouli-Tileorasi/programma/",
           "method": "GET",

@@ -9,6 +9,7 @@ from . import (
     cpac,
     dutch_debat_direct,
     ebs,
+    ert_vouli,
     estonia_riigikogu,
     european_parliament,
     germany_bundestag,
@@ -32,6 +33,7 @@ from . import (
 )
 
 SCRAPERS: dict[str, ModuleType] = {
+    ert_vouli.SOURCE["id"]: ert_vouli,
     brazil_camara_events.SOURCE["id"]: brazil_camara_events,
     california_assembly_calendar.SOURCE["id"]: california_assembly_calendar,
     harmony_json.SOURCE["id"]: harmony_json,

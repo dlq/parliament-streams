@@ -21,6 +21,7 @@ LINEAR_GUIDE_CHANNELS_BY_SCRAPER: dict[str, set[str]] = {
     "ireland-oireachtas-tv-guide": {"ireland-oireachtas-tv"},
     "cpac": {"cpac-ca"},
     "ebs-grid": {"eu-audiovisual-ebs"},
+    "ert-vouli-tv": {"greece-hellenic-parliament-tv"},
     "italian-senate-palimpsest": {"italy-senate"},
     "dutch-debat-direct": {
         "netherlands-tweede-kamer",
