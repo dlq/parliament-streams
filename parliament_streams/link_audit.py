@@ -17,6 +17,7 @@ class LinkAuditResult(TypedDict):
     url: str
     status: LinkStatus
     http_status: int | None
+    failure_reason: str | None
     content_type: str | None
     response_bytes: int
     body_sha256: str | None
@@ -78,6 +79,25 @@ def _status(http_status: int | None) -> LinkStatus:
     return "error"
 
 
+def _failure_reason(http_status: int | None, body: bytes) -> str | None:
+    """Describe the failure without retaining server text or exception details."""
+    if http_status is None:
+        message = body.lower()
+        if b"timed out" in message or b"timeout" in message:
+            return "timeout"
+        if b"certificate_verify_failed" in message:
+            return "certificate_verification"
+        return "request_error"
+    if http_status == 403:
+        page = body.lower()
+        if b"<title>just a moment..." in page or b"cf-chl-" in page:
+            return "browser_challenge"
+        if b"<title>waf block page" in page:
+            return "firewall_block"
+        return "forbidden"
+    return "http_error" if http_status >= 400 else None
+
+
 def audit_catalogue_links(
     catalogue: Catalogue,
     fallbacks: FallbackCatalogue | None = None,
@@ -97,6 +117,7 @@ def audit_catalogue_links(
             "url": url,
             "status": status,
             "http_status": http_status,
+            "failure_reason": _failure_reason(http_status, body),
             "content_type": headers.get("content-type"),
             "response_bytes": len(body),
             "body_sha256": hashlib.sha256(body).hexdigest() if status == "reachable" else None,

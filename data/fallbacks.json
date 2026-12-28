@@ -99,7 +99,8 @@
       "rights_status": "embed_only",
       "evidence_urls": [
         "https://www.youtube.com/channel/UCMasyWuE1P2AaEKw_FkGq9g/live",
-        "https://whatson.parliament.uk/"
+        "https://whatson.parliament.uk/",
+        "https://www.youtube.com/channel/UCMasyWuE1P2AaEKw_FkGq9g"
       ],
       "notes": "The catalogue can embed official YouTube surfaces through the provider, but the live page is not a one-to-one replacement for Parliamentlive.tv chambers and should remain a fallback."
     },
@@ -119,7 +120,8 @@
       "rights_status": "no_third_party_reuse",
       "evidence_urls": [
         "https://www.parliamentlive.tv/",
-        "https://whatson.parliament.uk/"
+        "https://whatson.parliament.uk/",
+        "https://www.parliamentlive.tv/Guide"
       ],
       "notes": "Keep as an official link-out fallback unless supported native playback or documented embedding terms are found. The separate What's on API is the better schedule source."
     },
@@ -139,7 +141,8 @@
       "rights_status": "embed_only",
       "evidence_urls": [
         "https://www.youtube.com/@AUSParliamentLive/live",
-        "https://www.aph.gov.au/News_and_Events/Watch_Parliament"
+        "https://www.aph.gov.au/News_and_Events/Watch_Parliament",
+        "https://www.youtube.com/@AUSParliamentLive"
       ],
       "notes": "The catalogue can embed official YouTube surfaces through the provider. The live-page resolver may improve current-event selection when YouTube exposes explicit watch metadata, but it does not extract or relay manifests."
     },
@@ -159,7 +162,8 @@
       "rights_status": "embed_only",
       "evidence_urls": [
         "https://www.youtube.com/@AsambleaCRC/live",
-        "https://www.asamblea.go.cr/p/SitePages/Transmisi%C3%B3n%20en%20vivo.aspx"
+        "https://www.asamblea.go.cr/p/SitePages/Transmisi%C3%B3n%20en%20vivo.aspx",
+        "https://www.youtube.com/@AsambleaCRC"
       ],
       "notes": "The catalogue can embed official YouTube surfaces through the provider. The live-page resolver may improve current-event selection when YouTube exposes explicit watch metadata, but it does not extract or relay manifests."
     },
@@ -225,7 +229,8 @@
       "rights_status": "personal_use_pending_review",
       "evidence_urls": [
         "https://www.camara.cl/prensa/television.aspx",
-        "https://www.youtube.com/channel/UCYd5k2TyOyOmUJNx0SH17KA/streams"
+        "https://www.youtube.com/channel/UCYd5k2TyOyOmUJNx0SH17KA/streams",
+        "https://www.youtube.com/channel/UCYd5k2TyOyOmUJNx0SH17KA"
       ],
       "notes": "Chamber broadcasts on YouTube. Some recordings use generic titles, so check the date and meeting before citing them."
     },
@@ -247,7 +252,8 @@
       "rights_status": "personal_use_pending_review",
       "evidence_urls": [
         "https://www.coe.int/en/web/portal/live",
-        "https://www.youtube.com/channel/UCwDH2OWHMWX1ARsxg-YTGgg/streams"
+        "https://www.youtube.com/channel/UCwDH2OWHMWX1ARsxg-YTGgg/streams",
+        "https://www.youtube.com/channel/UCwDH2OWHMWX1ARsxg-YTGgg"
       ],
       "notes": "Assembly sittings and selected committee meetings. Other Council of Europe events may only appear on the main portal."
     },
@@ -269,7 +275,8 @@
       "rights_status": "personal_use_pending_review",
       "evidence_urls": [
         "https://www.congreso.es/es/actualidad/canal-parlamento",
-        "https://www.youtube.com/channel/UCT3tvU3bVxOa3ZiVD-B7h9g/streams"
+        "https://www.youtube.com/channel/UCT3tvU3bVxOa3ZiVD-B7h9g/streams",
+        "https://www.youtube.com/channel/UCT3tvU3bVxOa3ZiVD-B7h9g"
       ],
       "notes": "Selected sittings include separate original-language and translated versions. Use the official player for the linear channel."
     },
@@ -291,7 +298,8 @@
       "rights_status": "personal_use_pending_review",
       "evidence_urls": [
         "https://www.hellenicparliament.gr/Enimerosi/Vouli-Tileorasi/",
-        "https://www.youtube.com/user/hellenicparliamenttv/streams"
+        "https://www.youtube.com/user/hellenicparliamenttv/streams",
+        "https://www.youtube.com/user/hellenicparliamenttv"
       ],
       "notes": "Selected speeches and programmes. Use the parliamentary television page for WebTV."
     },
@@ -313,7 +321,8 @@
       "rights_status": "no_third_party_reuse",
       "evidence_urls": [
         "https://www.nysenate.gov/events",
-        "https://www.youtube.com/channel/UCVJzgJ1u9YANbvHDHryZO2g/streams"
+        "https://www.youtube.com/channel/UCVJzgJ1u9YANbvHDHryZO2g/streams",
+        "https://www.youtube.com/channel/UCVJzgJ1u9YANbvHDHryZO2g"
       ],
       "notes": "Session and committee recordings. The Senate calendar links meetings to their official records. Senate reuse restrictions still apply."
     },
@@ -335,7 +344,8 @@
       "rights_status": "no_third_party_reuse",
       "evidence_urls": [
         "https://news.osce.org/live",
-        "https://www.youtube.com/channel/UCubFTvPe-ScfgiM6Zmtp5vg/streams"
+        "https://www.youtube.com/channel/UCubFTvPe-ScfgiM6Zmtp5vg/streams",
+        "https://www.youtube.com/channel/UCubFTvPe-ScfgiM6Zmtp5vg"
       ],
       "notes": "Selected conferences and ministerial events. The newsroom lists live coverage. OSCE reuse restrictions still apply."
     },
@@ -380,7 +390,10 @@
       "rights_status": "personal_use_pending_review",
       "evidence_urls": [
         "https://sansadtv.nic.in/",
-        "https://www.youtube.com/channel/UCISgnSNwqQ2i8lhCun3KtQg/streams"
+        "https://www.youtube.com/channel/UCISgnSNwqQ2i8lhCun3KtQg/streams",
+        "https://www.youtube.com/channel/UCISgnSNwqQ2i8lhCun3KtQg",
+        "https://webcast.gov.in/lstvlive/",
+        "https://webcast.gov.in/rstvlive/"
       ],
       "notes": "Both houses share this listing. Choose the house, sitting and language. Listings do not guarantee either linear feed is on air."
     },

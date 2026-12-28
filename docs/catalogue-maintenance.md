@@ -242,6 +242,13 @@ across official pages, permission evidence, identity references, embeds and
 fallbacks. The report lists all related `channel_ids` and `fallback_ids` and
 distinguishes `fallback_page` from `fallback_evidence` in `roles`.
 
+A fallback destination and its supporting evidence can have different results.
+Channel profiles corroborate identity, while institutional references document
+broadcasts and terms. Keep checking those references even when automation is
+blocked. For failures, `failure_reason` records a category such as `timeout`,
+`certificate_verification` or `browser_challenge` without including raw error
+text. A 403 alone does not establish that a page is unavailable to viewers.
+
 The audit excludes dedicated playback and EPG URLs,
 which receive manifest-aware and request-aware checks from `health-check` and
 `epg-audit`. Reachable responses include a bounded byte count and SHA-256

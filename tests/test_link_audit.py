@@ -75,6 +75,27 @@ class LinkAuditTests(unittest.TestCase):
         self.assertEqual(links[evidence]["fallback_ids"], ["a"])
         self.assertEqual(links[evidence]["roles"], ["fallback_evidence"])
 
+    def test_report_explains_failures_without_copying_response_text(self):
+        responses = {
+            "official": (None, b"<urlopen error timed out>", "timeout"),
+            "terms": (403, b"<title>Just a moment...</title>", "browser_challenge"),
+            "identity": (403, b"<title>WAF Block Page</title>", "firewall_block"),
+            "embed": (403, b"Access Denied", "forbidden"),
+            "live": (None, b"[SSL: CERTIFICATE_VERIFY_FAILED]", "certificate_verification"),
+        }
+
+        def fetch(url, timeout, retries):
+            code, body, _ = responses[url.rsplit("/", 1)[-1]]
+            return code, {}, body + b" private text", url, 1
+
+        with patch("parliament_streams.link_audit.fetch_url", side_effect=fetch):
+            report = audit_catalogue_links(sample_catalogue())
+        self.assertNotIn("private text", str(report))
+        for row in report["links"]:
+            code, _, reason = responses[row["url"].rsplit("/", 1)[-1]]
+            self.assertEqual(row["failure_reason"], reason)
+            self.assertEqual(row["status"], "access_blocked" if code else "error")
+
     def test_audit_classifies_every_http_outcome(self):
         statuses = {
             "official": 200,
