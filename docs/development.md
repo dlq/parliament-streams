@@ -48,6 +48,17 @@ The Makefile uses `uv run --locked --extra dev`, so contributors get a Python
 3.11+ environment and pinned development tools from `uv.lock` instead of
 relying on a system Python.
 
+## Local cleanup
+
+Run `make clean` to remove Python bytecode, coverage data, tool caches and
+generated Python packaging files. It leaves installed dependencies, website
+assets, schedules, reports and Wikidata responses in place. Use `make -n clean`
+to preview the commands.
+
+To reclaim additional space, run `uv cache prune --cache-dir .uv-cache`.
+This prunes unused entries in the checkout’s dependency cache and may cause
+future commands to download packages again.
+
 ## Test Commands
 
 | Command | What it runs |
