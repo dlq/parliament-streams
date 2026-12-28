@@ -244,6 +244,7 @@ jobs:
           --timeout 12
           --retries 0
           --workers 8
+          --previous .audit-baseline/links-audit.json
           --output reports/automated/links-audit.json
 
       - name: Write audit summary
@@ -264,6 +265,11 @@ jobs:
             write_counts reports/automated/epg-audit.json "Schedule endpoints"
             write_counts reports/automated/links-audit.json "Supporting links"
             if [[ -f reports/automated/links-audit.json ]]; then
+              jq -r '"Link review: " + (.review_counts | to_entries | map("\(.key)=\(.value)") | join(", ")),
+                "Primary viewing pages: " + ([.links[] | select(.roles | index("official_page"))]
+                | group_by(.review) | map("\(.[0].review)=\(length)") | join(", ")),
+                "Blocked pages with independently confirmed IDs: " +
+                ([.links[] | select(.status == "access_blocked" and .identifier_status == "confirmed")] | length | tostring)' reports/automated/links-audit.json
               jq -r '[.links[] | select(.identifier_status != null)]
                 | group_by(.identifier_status) | map("\(.[0].identifier_status)=\(length)")
                 | "Wikidata and Parline identifiers: " + join(", ")' reports/automated/links-audit.json
@@ -288,7 +294,8 @@ jobs:
       - name: Preserve current audit baselines
         if: >-
           always() &&
-          (hashFiles('reports/automated/stable-health.json') != '' ||
+          (hashFiles('reports/automated/links-audit.json') != '' ||
+          hashFiles('reports/automated/stable-health.json') != '' ||
           hashFiles('reports/automated/schedules.json') != '')
         run: |
           mkdir -p .audit-baseline
@@ -298,12 +305,15 @@ jobs:
             fi
             cp reports/automated/stable-health.json .audit-baseline/stable-health.json
           fi
+          if [[ -f reports/automated/links-audit.json ]]; then
+            cp reports/automated/links-audit.json .audit-baseline/links-audit.json
+          fi
           if [[ -f reports/automated/schedules.json ]]; then
             cp reports/automated/schedules.json .audit-baseline/schedules.json
           fi
 
       - name: Save stable-health baseline
-        if: always() && hashFiles('.audit-baseline/stable-health.json') != ''
+        if: always() && hashFiles('.audit-baseline/*.json') != ''
         uses: actions/cache/save@v6
         with:
           path: .audit-baseline

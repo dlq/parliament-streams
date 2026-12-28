@@ -1080,7 +1080,9 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertEqual(load_json_object(output_path), report)
         audit.assert_called_once()
-        self.assertEqual(audit.call_args.kwargs, {"timeout": 3, "retries": 2, "workers": 4})
+        self.assertEqual(
+            audit.call_args.kwargs, {"timeout": 3, "retries": 2, "workers": 4, "previous": None}
+        )
 
         self.assertIsNone(audit.call_args.args[1])
         report["counts"]["not_found"] = 1
@@ -1088,8 +1090,14 @@ class CliTests(unittest.TestCase):
             "parliament_streams.cli.audit_catalogue_links", return_value=report
         ) as audit:
             result, _, _ = self.run_cli(
-                "links-audit", "--fallbacks", "data/fallbacks.json", "--fail-on-error"
+                "links-audit",
+                "--fallbacks",
+                "data/fallbacks.json",
+                "--previous",
+                str(output_path),
+                "--fail-on-error",
             )
+        self.assertEqual(audit.call_args.kwargs["previous"], load_json_object(output_path))
         self.assertEqual(audit.call_args.args[1], load_json_object(Path("data/fallbacks.json")))
         self.assertEqual(result, 1)
 

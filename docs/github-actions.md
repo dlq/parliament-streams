@@ -85,7 +85,11 @@ rules block force pushes and deletion while allowing normal pushes.
 After catalogue structure passes, primary URLs, stable streams, schedule
 endpoints, parsed schedules and supporting links run independently.
 The supporting link audit includes fallback pages and their evidence. The
-summary breaks out fallback destinations by status. A failed
+summary separates primary viewing pages, fallback destinations, deferred
+requests and blocked pages with confirmed identifiers. The audit cache
+retains the latest link report and each URL’s preceding status for
+[comparisons across runs](catalogue-maintenance.md). The first run after a
+cache miss establishes a baseline. A failed
 probe or issue API call does not skip unrelated probes. Failures remain visible
 in the job, summary and retained reports; missing reports are named explicitly.
 International URLs use shared HTTP encoding, and malformed URLs or connection

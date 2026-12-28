@@ -22,7 +22,7 @@ from .data_contracts import require_json_schema
 from .epg_audit import audit_epg_sources
 from .healthcheck import DEFAULT_RETRIES, DEFAULT_TIMEOUT_SECONDS, run_healthcheck
 from .iptv import write_iptv_exports
-from .link_audit import audit_catalogue_links
+from .link_audit import LinkAuditReport, audit_catalogue_links
 from .management import (
     CatalogueStore,
     audit_identities,
@@ -356,9 +356,13 @@ def _cmd_links_audit(args: argparse.Namespace) -> int:
     fallback_path = args.fallbacks
     if fallback_path is None and args.catalogue.resolve() == DEFAULT_CATALOGUE_PATH:
         fallback_path = DEFAULT_FALLBACKS_PATH
+    previous = None
+    if args.previous and args.previous.exists():
+        previous = cast(LinkAuditReport, load_json_object(args.previous))
     report = audit_catalogue_links(
         load_catalogue(args.catalogue),
         load_fallbacks(fallback_path) if fallback_path else None,
+        previous=previous,
         timeout=args.timeout,
         retries=args.retries,
         workers=args.workers,
@@ -600,6 +604,7 @@ def build_parser() -> argparse.ArgumentParser:
     links_audit.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS)
     links_audit.add_argument("--retries", type=int, default=0)
     links_audit.add_argument("--workers", type=int, default=8)
+    links_audit.add_argument("--previous", type=Path, help="Prior link audit for URL comparisons.")
     links_audit.add_argument("--output", type=Path)
     links_audit.add_argument("--fail-on-error", action="store_true")
     links_audit.set_defaults(handler=_cmd_links_audit)

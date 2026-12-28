@@ -106,6 +106,17 @@ class AuditWorkflowControlFlowTests(unittest.TestCase):
             "--fallbacks data/fallbacks.json", self.steps["Audit catalogue and fallback links"]
         )
 
+    def test_link_review_uses_and_preserves_the_prior_report(self):
+        self.assertIn(
+            "--previous .audit-baseline/links-audit.json",
+            self.steps["Audit catalogue and fallback links"],
+        )
+        self.assertIn(
+            "cp reports/automated/links-audit.json .audit-baseline/links-audit.json",
+            self.steps["Preserve current audit baselines"],
+        )
+        self.assertIn(".review_counts", self.steps["Write audit summary"])
+
     def test_independent_probes_override_the_implicit_success_gate(self):
         self.assertIn(
             "id: validate", self.steps["Validate catalogue structure and identity metadata"]

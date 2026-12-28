@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, TypedDict
 from urllib.parse import urlsplit
@@ -26,6 +26,8 @@ LinkStatus = Literal["reachable", "access_blocked", "not_found", "error", "defer
 class LinkAuditResult(TypedDict):
     url: str
     status: LinkStatus
+    previous_status: LinkStatus | None
+    review: str
     http_status: int | None
     failure_reason: str | None
     identifier_status: IdentifierStatus | None
@@ -42,6 +44,7 @@ class LinkAuditResult(TypedDict):
 class LinkAuditReport(TypedDict):
     generated_at: str
     counts: dict[str, int]
+    review_counts: dict[str, int]
     links: list[LinkAuditResult]
 
 
@@ -121,6 +124,28 @@ def _failure_reason(http_status: int | None, body: bytes) -> str | None:
     return "http_error" if http_status >= 400 else None
 
 
+def _review(status: LinkStatus, prior: LinkAuditResult | None) -> str:
+    """Keep observed HTTP status separate from conclusions across runs."""
+    if status == "deferred":
+        return "deferred"
+    if not prior or prior["status"] == "deferred":
+        return status
+    before = prior["status"]
+    if status == "reachable":
+        return "reachable" if before == "reachable" else "recovered"
+    if before == status:
+        return {
+            "not_found": "confirmed_not_found",
+            "access_blocked": "repeated_access_block",
+            "error": "repeated_error",
+        }[status]
+    if before == "reachable":
+        if prior.get("previous_status") == status:
+            return "intermittent"
+        return "new_failure"
+    return "changed_failure"
+
+
 def audit_catalogue_links(
     catalogue: Catalogue,
     fallbacks: FallbackCatalogue | None = None,
@@ -128,9 +153,11 @@ def audit_catalogue_links(
     timeout: int = 12,
     retries: int = 0,
     workers: int = 8,
+    previous: LinkAuditReport | None = None,
 ) -> LinkAuditReport:
     """Check each supporting URL once across the catalogue and its fallbacks."""
     grouped = catalogue_links(catalogue, fallbacks)
+    prior_by_url = {row["url"]: row for row in previous["links"]} if previous else {}
 
     identifiers, ipu_paused = check_parline(
         (url for url, meta in grouped.items() if "identity_ipu_parline" in meta["roles"]),
@@ -144,6 +171,7 @@ def audit_catalogue_links(
 
     def check(url: str, deferred: bool) -> LinkAuditResult:
         metadata = grouped[url]
+        prior = prior_by_url.get(url)
         headers: dict[str, str]
         if deferred:
             http_status, headers, body, final_url, attempts = None, {}, b"", None, 0
@@ -155,6 +183,8 @@ def audit_catalogue_links(
         return {
             "url": url,
             "status": status,
+            "previous_status": prior["status"] if prior else None,
+            "review": _review(status, prior),
             "http_status": http_status,
             "failure_reason": "host_cooldown" if deferred else _failure_reason(http_status, body),
             "identifier_status": identifiers.get(url),
@@ -198,5 +228,6 @@ def audit_catalogue_links(
     return {
         "generated_at": utc_timestamp(),
         "counts": counts,
+        "review_counts": dict(Counter(row["review"] for row in results)),
         "links": results,
     }

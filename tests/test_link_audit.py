@@ -148,6 +148,32 @@ class LinkAuditTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 2)
         delay.assert_called_once_with(1)
 
+    def test_review_tracks_consecutive_checks_without_reclassifying_http_status(self):
+        def run(code, previous=None):
+            with patch(
+                "parliament_streams.link_audit.fetch_url", return_value=(code, {}, b"", None, 1)
+            ):
+                return audit_catalogue_links(sample_catalogue(), previous=previous)
+
+        initial = run(200)
+        for code, status, review in [
+            (404, "not_found", "confirmed_not_found"),
+            (403, "access_blocked", "repeated_access_block"),
+            (None, "error", "repeated_error"),
+        ]:
+            failed = run(code, initial)
+            self.assertEqual(failed["review_counts"], {"new_failure": 5})
+            repeated = run(code, failed)
+            self.assertEqual(repeated["review_counts"], {review: 5})
+            self.assertEqual(repeated["counts"][status], 5)
+            recovered = run(200, repeated)
+            self.assertEqual(recovered["review_counts"], {"recovered": 5})
+            self.assertEqual(run(code, recovered)["review_counts"], {"intermittent": 5})
+        self.assertEqual(run(403, run(404))["review_counts"], {"changed_failure": 5})
+        limited = run(429)
+        self.assertEqual(limited["review_counts"]["deferred"], 4)
+        self.assertEqual(run(404, limited)["review_counts"]["not_found"], 4)
+
     def test_audit_classifies_every_http_outcome(self):
         statuses = {
             "official": 200,

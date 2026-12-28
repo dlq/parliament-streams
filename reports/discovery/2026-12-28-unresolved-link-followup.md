@@ -135,3 +135,27 @@ monitored after a viewing link changed.
 | [www.senado.cl/comunicaciones/noticias/todo-listo-para-el-mens…](https://www.senado.cl/comunicaciones/noticias/todo-listo-para-el-mensaje-presidencial-2025) | browser challenge | browser challenge | Keep |
 | [www.sg.ch/politik-verwaltung/kantonsrat.html](https://www.sg.ch/politik-verwaltung/kantonsrat.html) | timeout | timeout | Keep |
 | [www.sobranie.mk/](https://www.sobranie.mk/) | forbidden | 200 | Keep |
+
+## Hosted follow-up and viewing-page review
+
+[Run 52354432396](https://github.com/dlq/parliament-streams/actions/runs/52354432396)
+returned HTTP 200 for all nine new URLs. Of the original 83, four recovered
+(Córdoba, both Daegu references and the Riau Islands), one was replaced,
+52 were blocked and 26 returned errors. Two additional Luxembourg requests
+timed out. The direct Chamber TV page opened in local Chromium. The count of
+unreachable primary URLs fell from 21 to 16. All 22 fallback pages responded.
+
+The audit checked 664 of 924 URLs. A Wikidata API cooldown deferred 260 page
+requests before the first page check. The report does not distinguish the
+specific API trigger. All 84 Parline codes were confirmed despite blocked pages.
+
+Muted Chromium checks with media requests blocked produced these results.
+No active broadcast or playback was verified.
+
+| Destination | Observation and decision |
+| --- | --- |
+| [Geneva](https://ge.ch/grandconseil/sessions/videos/) | Both the undated archive and 2026 page timed out after 23 seconds. Indexed content shows session lists. Keep the undated address and check rollover during the first 2027 sitting. |
+| [Navarre](https://parlamentodenavarra.es/es/pruebalive1.htm) | The portal and homepage presented browser challenges. Indexed content lists original and interpreted audio alongside a legacy Flash prompt. Verify the player and both audio options during a sitting. |
+| [Queensland](https://www.parliament.qld.gov.au/Work-of-the-Assembly/Live-and-Archived-Broadcasts/live) | HTTP 200 with chamber and committee sections and no current committee broadcast. Retain the combined page. |
+| [Western Australia](https://www.parliament.wa.gov.au/watch/live/chamber/lh) | HTTP 200 with a Legislative Assembly off-air notice and sitting calendar. Retain the lower-house page. |
+| [New South Wales](https://www.parliament.nsw.gov.au/webcasts) | The hub and lower-house route presented browser challenges. Indexed content showed no active webcasts and included caption instructions. Keep the combined hub pending a sitting-day check. |

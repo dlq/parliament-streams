@@ -261,6 +261,20 @@ It does not establish that the web page loads or that a stream works.
 `unmatched` means an explicit missing item or a code absent from a complete
 export. Inconclusive checks are `unverified`. Other links have a null value.
 
+Pass `--previous PATH` to `links-audit` to compare exact URLs with an earlier
+report. A missing file starts a new baseline. The report keeps the HTTP
+`status` and `identifier_status` separate from the per-URL `review` and
+aggregate `review_counts`.
+
+- Two consecutive 404 or 410 results produce `confirmed_not_found`. Repeated
+  access blocks or other errors have separate categories. These observations
+  describe the audit client and do not automatically change the catalogue.
+- A failure after success is `new_failure`. When the same failure category
+  preceded that success, it is `intermittent`. A successful retry in a later
+  report is `recovered`. A different failure category is `changed_failure`.
+- A deferred request breaks the comparison. A new URL or a URL without a
+  preceding observation retains its current status as its review category.
+
 The audit excludes dedicated playback and EPG URLs,
 which receive manifest-aware and request-aware checks from `health-check` and
 `epg-audit`. Reachable responses include a bounded byte count and SHA-256
