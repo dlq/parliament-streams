@@ -420,6 +420,66 @@
         "https://www.c-span.org/about/copyrightsAndLicensing/"
       ],
       "notes": "The House links to this independent archive. Select House or Senate and a Congress to find committee coverage. Some hearings may be missing."
+    },
+    {
+      "id": "argentina-cordoba-legislature-recordings",
+      "related_channel_ids": ["argentina-cordoba-legislature-live"],
+      "label": "Legislatura de Córdoba",
+      "jurisdiction_level": "subnational",
+      "country_or_region": "Córdoba",
+      "legislature": "Legislatura de la Provincia de Córdoba",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCuBF5oa2wSvwj7EYHK2EOKQ/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://legislaturacba.gob.ar/vivo/",
+        "https://www.youtube.com/channel/UCuBF5oa2wSvwj7EYHK2EOKQ/streams"
+      ],
+      "notes": "Provincial sittings by date and session number. Check the VIVO portal for current proceedings."
+    },
+    {
+      "id": "northwest-territories-assembly-recordings",
+      "related_channel_ids": ["northwest-territories-watch-session"],
+      "label": "Northwest Territories Legislative Assembly",
+      "jurisdiction_level": "subnational",
+      "country_or_region": "Northwest Territories",
+      "legislature": "Legislative Assembly of the Northwest Territories",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCIq8Byxm2nyaAjTZ_-8ovrA/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.ntlegislativeassembly.ca/legislative-business/watch-session",
+        "https://www.youtube.com/channel/UCIq8Byxm2nyaAjTZ_-8ovrA/streams"
+      ],
+      "notes": "Assembly sittings by session and day. The Assembly’s Watch Session page also lists committee playlists and interpretation channels."
+    },
+    {
+      "id": "taiwan-parliamentary-tv-recordings",
+      "related_channel_ids": ["taiwan-parliamentary-tv"],
+      "label": "國會頻道",
+      "jurisdiction_level": "national",
+      "country_or_region": "Taiwan",
+      "legislature": "Legislative Yuan",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCBVkoTHzszNtJsG7fWaHbsg/streams",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.parliamentarytv.org.tw/",
+        "https://www.youtube.com/channel/UCBVkoTHzszNtJsG7fWaHbsg/streams"
+      ],
+      "notes": "Selected Legislative Yuan plenary and committee broadcasts. The listing does not identify a continuous feed or supply programme times."
     }
   ]
 }

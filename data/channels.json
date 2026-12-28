@@ -4809,7 +4809,7 @@
         },
         {
           "scraper": "planned",
-          "url": "https://senedd.wales/calendar",
+          "url": "https://senedd.wales/senedd-business/senedd-timetable/",
           "method": "GET",
           "kind": "parliamentary_meetings_calendar",
           "scraper_status": "planned"
@@ -4822,7 +4822,7 @@
           "https://www.senedd.tv/",
           "https://senedd.wales/commission/access-to-information/copyright/",
           "https://senedd.wales/media/images-and-video/",
-          "https://senedd.wales/calendar"
+          "https://senedd.wales/senedd-business/senedd-timetable/"
         ],
         "recommendation": "Link to the official live page. Use only Senedd-provided clip sharing or embedding routes under the published terms; do not frame the official site or extract dynamic manifests."
       },
@@ -12425,8 +12425,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://council.daegu.go.kr/",
-      "provenance_note": "The council website explicitly designates its YouTube service. Two distinct recorded sittings (329th extraordinary session, first plenary (8 October 2026) and second plenary (19 October 2026)) were visually reviewed beyond opening slates in Chromium and WebKit, with advancing decoded video, a presiding chair or member speaking in the identified chamber and an inset sign-language interpreter. This confirms selected recorded proceedings; current live, every committee/room and all language tracks remain unverified. Open the council website and its designated video service.",
+      "official_url": "https://www.youtube.com/channel/UCb5fdR-nG-jXdSgo5DGBVhA/streams",
+      "provenance_note": "The council website explicitly designates its YouTube service. Two distinct recorded sittings (329th extraordinary session, first plenary (8 October 2026) and second plenary (19 October 2026)) were visually reviewed beyond opening slates in Chromium and WebKit, with advancing decoded video, a presiding chair or member speaking in the identified chamber and an inset sign-language interpreter. This confirms selected recorded proceedings; current live, every committee/room and all language tracks remain unverified. The viewing link opens the council’s designated recording channel.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -12448,7 +12448,7 @@
       ],
       "permission": {
         "status": "personal_use_pending_review",
-        "summary": "Official council website link only. The council copyright policy applies KOGL conditions to individually marked works; it does not establish a blanket licence for session video. Attribution and any work-specific noncommercial/no-derivatives limits must be respected. No prior consent condition for ordinary external links was identified in the reviewed policy. Audiovisual reuse remains pending.",
+        "summary": "Link only to the council’s designated recording channel. The council copyright policy applies KOGL conditions to individually marked works; it does not establish a blanket licence for session video. Attribution and any work-specific noncommercial/no-derivatives limits must be respected. No prior consent condition for ordinary external links was identified in the reviewed policy. Audiovisual reuse remains pending.",
         "evidence": [
           "https://council.daegu.go.kr/",
           "https://council.daegu.go.kr/kr/cms/copyright"
@@ -12557,8 +12557,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.icouncil.go.kr/",
-      "provenance_note": "The council website explicitly designates its YouTube service. Two distinct recorded sittings (313th fourth and fifth plenaries) were visually reviewed beyond opening slates in Chromium and WebKit, with advancing decoded video, a presiding chair or member speaking in the identified chamber and an inset sign-language interpreter. This confirms selected recorded proceedings; current live, every committee/room and all language tracks remain unverified. Open the council website and its designated video service. On 2026-12-26 the official site omitted its intermediate certificate. The project HTTP client could not verify the issuer. The chain verified with the missing intermediate supplied separately. See reports/health/2026-12-26-source-review.md.",
+      "official_url": "https://www.youtube.com/channel/UCxCyE790GB1rpMBWkFGTzlw/streams",
+      "provenance_note": "The council website explicitly designates its YouTube service. Two distinct recorded sittings (313th fourth and fifth plenaries) were visually reviewed beyond opening slates in Chromium and WebKit, with advancing decoded video, a presiding chair or member speaking in the identified chamber and an inset sign-language interpreter. This confirms selected recorded proceedings; current live, every committee/room and all language tracks remain unverified. The viewing link opens the council’s designated recording channel. On 2026-12-26 the official site omitted its intermediate certificate. The project HTTP client could not verify the issuer. The chain verified with the missing intermediate supplied separately. See reports/health/2026-12-26-source-review.md.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -12580,7 +12580,7 @@
       ],
       "permission": {
         "status": "personal_use_pending_review",
-        "summary": "Official council website link only. Its own site designates the video provider. The reviewed CCTV/privacy policy is not a licence for public session recordings; a current, separate audiovisual reuse permission was not established. Retain permission pending and do not embed, rehost or export provider streams.",
+        "summary": "Link only to the council’s designated recording channel. Its own site designates the video provider. The reviewed CCTV/privacy policy is not a licence for public session recordings; a current, separate audiovisual reuse permission was not established. Retain permission pending and do not embed, rehost or export provider streams.",
         "evidence": [
           "https://www.icouncil.go.kr/"
         ],
@@ -13085,7 +13085,7 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://senadodecatamarca.gob.ar/",
+      "official_url": "https://www.youtube.com/channel/UC2HnM2bfuyDnqg1BTeBd8Eg/streams",
       "provenance_note": "Own legislature website explicitly designates the video provider. 23rd and 22nd ordinary Senate sittings in 2026; presiding officials conducting chamber business. Second video’s earlier star-field/presentation material is not the accepted business sample; later sample at 6000 seconds shows the chair reading into a microphone. Selected recorded video was decoded and visually reviewed in Chromium and WebKit at the documented offsets; current live, complete rooms/committees and audible track quality are not certified by these muted samples.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
@@ -13888,7 +13888,7 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://portal.al.go.leg.br/",
+      "official_url": "https://www.youtube.com/channel/UC62tBsh6awMUD5cyBrjvr8Q/streams",
       "provenance_note": "Own assembly website designates its recording provider. Extraordinary plenary and Mixed Committee 22 October 2026: members speaking at desk/table microphones under matching dated captions. Inset interpreters visible in both. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
@@ -14018,7 +14018,7 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.alepe.pe.gov.br/",
+      "official_url": "https://www.youtube.com/channel/UCkyG4rLP-0_83lgIS38LXiQ/streams",
       "provenance_note": "Own assembly website designates its recording provider. Plenary 13 October 2026 with Renato Antunes speaking at the lectern, and committee public hearing 23 September 2026 on regulation of behaviour analysis for people with ASD, João Paulo Costa speaking. Inset interpreters visible; hearing is distinct from plenary. Two selected recordings decode and advance in Chromium and WebKit; captured Chromium frames were visually reviewed, with additional WebKit visual review for the new Ceará and Paraíba samples. Muted samples do not certify audible quality, current live or complete room coverage.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
