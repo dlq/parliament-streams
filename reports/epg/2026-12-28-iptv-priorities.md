@@ -18,6 +18,19 @@ playlist had 19 empty, 15 parser planned, one mapping unverified, one quality
 hold, one collection error and one guide available. Repeat during sittings.
 An empty holiday snapshot cannot establish long-term coverage.
 
+## Verification on 28 December
+
+| Feed | Result | Remaining check |
+| --- | --- | --- |
+| Netherlands | Replayed the [16 December](https://api.debatdirect.tweedekamer.nl/api/agenda/2026-12-16) and [17 December](https://api.debatdirect.tweedekamer.nl/api/agenda/2026-12-17) agendas through the parser and XMLTV exporter with the clock set to each date. All 22 plenary programmes and one Aletta Jacobszaal programme exported. | Check a future hosted refresh when both rooms have listings. Historical data can include actual ends added after a sitting. |
+| Portugal | The parliamentary index still returned 403. ARTV identified channel 18 and its catalogue stream. The agenda contained zero items for eight dates. | Capture a populated agenda and verify the item-to-channel relationship separately from #101. |
+| Italy | [29 December WebTV1](https://webtv.senato.it/webtv/assemblea/seduta-di-assemblea-n-490-0) appeared three times in the daily API. The parser produced one start. Neither the listing nor the detail supplied a stop. | A YouTube button expiry describes a UI control. Do not use it as the broadcast end. |
+| Estonia | The [14–21 December request](https://api.riigikogu.ee/api/agenda/plenary?startDate=2026-12-14&endDate=2026-12-21&lang=ET&querySteno=false) yielded five starts. Enabling transcripts added links without sitting ends. | Require an explicit broadcast interval. The week boundary is unrelated to individual stops. |
+| Québec | Both production-format POSTs returned empty arrays. The [webcast page](https://www.assnat.qc.ca/fr/video-audio/en-direct-webdiffusion.html) and its [renderer](https://www.assnat.qc.ca/scripts/Video.min.js) display upcoming dates, times and titles without establishing a feed or stop. | Compare populated responses during concurrent meetings. The fields displayed by the page alone cannot establish what else the API returns. |
+
+The replay checks historical export eligibility only. No archived listings were
+inserted into the published guide.
+
 ## Work order
 
 1. **Verify the two Dutch rooms on a sitting day.** [Debat Direct](https://api.debatdirect.tweedekamer.nl/api/agenda)

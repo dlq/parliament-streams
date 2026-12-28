@@ -10,7 +10,7 @@ from parliament_streams.catalogue import load_catalogue
 from parliament_streams.iptv import render_xmltv
 from parliament_streams.schedule_collection import ScheduleSnapshot
 from parliament_streams.schedule_quality import assess_schedules
-from parliament_streams.scrapers import cpac, ebs, european_parliament
+from parliament_streams.scrapers import cpac, dutch_debat_direct, ebs, european_parliament
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,6 +32,54 @@ class ScheduleQualityTests(unittest.TestCase):
             {
                 "generated_at": "2026-10-14T11:00:00Z",
                 "channels": {channel: {"scraper": source, "events": events}},
+            },
+        )
+
+    def test_parallel_dutch_rooms_export_independently_at_second_precision(self):
+        # Reduced from the 17 December 2026 Debat Direct agenda.
+        rows = [
+            {
+                "id": "plenary",
+                "name": "Spoedwet",
+                "locationId": "plenaire-zaal",
+                "startsAt": "2026-12-17T10:15:49+0100",
+                "endsAt": "2026-12-17T14:11:13+0100",
+            },
+            {
+                "id": "committee",
+                "name": "Europese Zaken",
+                "locationId": "aletta-jacobszaal",
+                "startsAt": "2026-12-17T12:45:00+0100",
+                "endsAt": "2026-12-17T13:30:00+0100",
+            },
+        ]
+        parsed = dutch_debat_direct.parse(
+            json.dumps({"date": "2026-12-17", "debates": rows}),
+            now=datetime(2026, 12, 17, 8, tzinfo=UTC),
+        )
+        snapshot = cast(
+            ScheduleSnapshot,
+            {
+                "generated_at": "2026-12-17T08:00:00Z",
+                "channels": {
+                    key: {**value, "scraper": dutch_debat_direct.SOURCE["id"]}
+                    for key, value in parsed.items()
+                },
+            },
+        )
+        xml, count, skipped = render_xmltv(self.catalogue, snapshot)
+        self.assertEqual((count, skipped), (2, 0))
+        self.assertEqual(
+            {
+                p.get("channel"): (p.get("start"), p.get("stop"))
+                for p in ET.fromstring(xml).findall("programme")
+            },
+            {
+                "netherlands-tweede-kamer": ("20261217091549 +0000", "20261217131113 +0000"),
+                "netherlands-tweede-kamer-aletta-jacobszaal": (
+                    "20261217114500 +0000",
+                    "20261217123000 +0000",
+                ),
             },
         )
 
