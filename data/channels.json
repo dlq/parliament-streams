@@ -13176,8 +13176,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.legislatura.gob.ar/InfoSesion/",
-      "provenance_note": "Own legislature website explicitly designates the video provider. Budget/Treasury/Financial Administration/Tax Policy committee and joint Economic Development/Constitutional Affairs/Budget committees; members speaking at meeting-table microphones under matching committee captions. These are committee recordings, not two plenary sittings. Selected recorded video was decoded and visually reviewed in Chromium and WebKit at the documented offsets; current live, complete rooms/committees and audible track quality are not certified by these muted samples.",
+      "official_url": "https://www.youtube.com/channel/UC6AHvTa7a-iAeZmcjnagPVQ/streams",
+      "provenance_note": "The legislature’s InfoSesion page links to LegislaturaCABA as its audiovisual channel. The archive listed the special commission on urban rent on 28 December 2026. Budget/Treasury/Financial Administration/Tax Policy committee and joint Economic Development/Constitutional Affairs/Budget committees; members speaking at meeting-table microphones under matching committee captions. These are committee recordings, not two plenary sittings. Selected recorded video was decoded and visually reviewed in Chromium and WebKit at the documented offsets; current live, complete rooms/committees and audible track quality are not certified by these muted samples.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -13202,7 +13202,8 @@
         "summary": "Official institutional viewing link only. A blanket audiovisual reuse licence was not established from the reviewed own site/navigation. Retain personal-use permission pending; no provider embed, extracted media, rehosting or IPTV export is added. The reviewed terms assert ownership of site material and set access/security conditions without supplying an independent session-video reuse grant. No prior consent condition for an ordinary external link was identified in that reviewed page.",
         "evidence": [
           "https://www.legislatura.gob.ar/InfoSesion/",
-          "https://www.legislatura.gob.ar/banners/terminos-y-condiciones313.html"
+          "https://www.legislatura.gob.ar/banners/terminos-y-condiciones313.html",
+          "https://www.youtube.com/channel/UC6AHvTa7a-iAeZmcjnagPVQ/streams"
         ],
         "recommendation": "Use the official institution website and designated recording service; independently confirm reuse, current live and complete chamber/committee coverage."
       },
@@ -15217,8 +15218,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.phcouncil.gov.tw/",
-      "provenance_note": "Official institution currently designates the viewing provider. 6October2026/ROC115, fifth review committee county-government questions, member and official exchanging at microphones, matching western-clock date. 5October2026/ROC115, third/fourth review committees questions, Xu Guozheng and official exchanging at microphones, matching western-clock date. Both selected recordings decoded in Chromium and WebKit and captured content was visually reviewed. This is selected recorded-business evidence, not all-service certification.",
+      "official_url": "https://www.youtube.com/channel/UCRMf06ok5zVx53oBonoqCFw/streams",
+      "provenance_note": "The council links to @penghucc for broadcasts. On 28 December 2026 its archive listed December bill reviews and the election of the speaker and deputy speaker. 6October2026/ROC115, fifth review committee county-government questions, member and official exchanging at microphones, matching western-clock date. 5October2026/ROC115, third/fourth review committees questions, Xu Guozheng and official exchanging at microphones, matching western-clock date. Both selected recordings decoded in Chromium and WebKit and captured content was visually reviewed. This is selected recorded-business evidence, not all-service certification.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -15233,7 +15234,7 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.phcouncil.gov.tw/",
+          "url": "https://www.youtube.com/channel/UCRMf06ok5zVx53oBonoqCFw/streams",
           "method": "GET",
           "kind": "official_recording_or_event_navigation"
         }
@@ -15242,7 +15243,8 @@
         "status": "personal_use_pending_review",
         "summary": "No separate substantive audiovisual reuse notice established from the reviewed institutional navigation; permission scope remains open. Published as an official viewing link with personal-use permission pending; no blanket independent video licence, embedded player, extracted stream or IPTV eligibility is inferred.",
         "evidence": [
-          "https://www.phcouncil.gov.tw/"
+          "https://www.phcouncil.gov.tw/",
+          "https://www.youtube.com/channel/UCRMf06ok5zVx53oBonoqCFw/streams"
         ],
         "recommendation": "Use the official institution and designated service. Independently establish media redistribution rights, current live, all rooms and audible tracks."
       },
@@ -17801,9 +17803,9 @@
       "playback_url": null,
       "playback_policy": "link_out",
       "official_url": "https://ge.ch/grandconseil/sessions/videos/",
-      "provenance_note": "The undated Grand Conseil archive redirects to the current session year. Own Grand Conseil navigation designates the video archive. 1 October and 22 January 2026 clips show Stéphane Florey on PL13730-A and Alia Chaker Mangeat on PL13578-B in Chromium; January also decodes in WebKit. October WebKit samples stall or time out.",
+      "provenance_note": "The undated Grand Conseil archive redirects to the current session year. Own Grand Conseil navigation designates the video archive. 1 October and 22 January 2026 clips show Stéphane Florey on PL13730-A and Alia Chaker Mangeat on PL13578-B in Chromium; January also decodes in WebKit. October WebKit samples stall or time out. On 28 December 2026 the archive timed out in six hosted audits and a local connection attempt lasting 50 seconds. Current access remains unconfirmed.",
       "technical_status": "link_only",
-      "stability_risk": "unknown",
+      "stability_risk": "high",
       "availability": "event_based",
       "accessibility": {
         "captions": "unknown",

@@ -25,3 +25,21 @@ No playback, redistribution or guide coverage was inferred.
 Both new Australian links are supplementary recordings. Keep the live
 destinations and their health checks. Check the new archive in catalogue
 health and both new fallback pages in the next hosted link audit.
+
+## Follow-up after deployment of 0998e43
+
+[Run 52375676200](https://github.com/dlq/parliament-streams/actions/runs/52375676200)
+returned HTTP 200 for Magdalena and both Australian fallbacks. The five
+destinations below were checked again on 28 December. These were metadata and
+reachability checks only.
+
+| Destination | Findings and action |
+| --- | --- |
+| Buenos Aires City | [Session information](https://www.legislatura.gob.ar/InfoSesion/) passed the five preceding runs but took 21.25 seconds locally. Retain it for planned event navigation and evidence. Its Canal audiovisual link (LegislaturaCABA) and the [recording archive](https://www.youtube.com/channel/UC6AHvTa7a-iAeZmcjnagPVQ/streams) resolved to the same city legislature channel and committee listings. Use the archive for viewing. |
+| Penghu | The [council homepage](https://www.phcouncil.gov.tw/) passed the five preceding runs and recovered locally. It designates @penghucc/streams for broadcasts. Use the matching [channel archive](https://www.youtube.com/channel/UCRMf06ok5zVx53oBonoqCFw/streams) for viewing and planned recording navigation. Keep the homepage as evidence. |
+| Geneva | All six hosted primary checks timed out. Local DNS resolved, but the connection did not complete within 50 seconds. Mark stability risk high and keep the existing archive pending a successful connection or verified alternative. The cause is unknown. |
+| C-SPAN Congress and committee fallbacks | Both shared House and Senate destinations returned 403 in this run after five HTTP 200 results each. Local checks returned 200 with the expected [Congressional Chronicle](https://www.c-span.org/congress/) and [committee](https://www.c-span.org/congress/committees/) titles. Retain both and watch for repeated hosted blocks. |
+
+Both new archive URLs returned 200 locally within the hosted 12-second
+budget. Check them as primary destinations in the next hosted audit. The
+institutional references remain in the supporting link audit.
