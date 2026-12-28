@@ -15932,8 +15932,8 @@
       "source_kind": "official_page",
       "playback_url": null,
       "playback_policy": "link_out",
-      "official_url": "https://www.asamblea-magdalena.gov.co/",
-      "provenance_note": "Official institution currently designates the viewing provider. Bolívar Bicentennial commission21October2026, José Madera Lastre speaking at microphone; commission subject, not the separate Department of Bolívar assembly. 20October2026 ordinary sitting, deputy Linda Luz Cabarcas Suárez speaking at microphone with named assembly caption. Both selected recordings decoded in Chromium and WebKit and captured content was visually reviewed. This is selected recorded-business evidence, not all-service certification.",
+      "official_url": "https://www.youtube.com/channel/UCa48uDI-GM9_MIo80-Movcw/streams",
+      "provenance_note": "The assembly links to @AsambleadelMagdalena. On 28 December 2026 the archive listed December sittings and committee meetings. Earlier Chromium and WebKit checks confirmed two recordings from October 2026. The 20 October ordinary sitting showed Linda Luz Cabarcas Suárez. The 21 October Bolívar Bicentennial commission showed José Madera Lastre. Bolívar refers to the commission subject here. These checks cover selected recordings only.",
       "technical_status": "link_only",
       "stability_risk": "unknown",
       "availability": "event_based",
@@ -15948,7 +15948,7 @@
         {
           "scraper": "planned",
           "scraper_status": "planned",
-          "url": "https://www.asamblea-magdalena.gov.co/",
+          "url": "https://www.youtube.com/channel/UCa48uDI-GM9_MIo80-Movcw/streams",
           "method": "GET",
           "kind": "official_recording_or_event_navigation"
         }
@@ -15957,7 +15957,8 @@
         "status": "personal_use_pending_review",
         "summary": "The primary institution designates its public viewing provider. No blanket independent audiovisual reuse grant was established. Platform/operator terms are not a licence for these recordings. Published as an official viewing link with personal-use permission pending; no blanket independent video licence, embedded player, extracted stream or IPTV eligibility is inferred.",
         "evidence": [
-          "https://www.asamblea-magdalena.gov.co/"
+          "https://www.asamblea-magdalena.gov.co/",
+          "https://www.youtube.com/channel/UCa48uDI-GM9_MIo80-Movcw/streams"
         ],
         "recommendation": "Use the official institution and designated service. Independently establish media redistribution rights, current live, all rooms and audible tracks."
       },

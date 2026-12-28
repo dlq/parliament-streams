@@ -480,6 +480,46 @@
         "https://www.youtube.com/channel/UCBVkoTHzszNtJsG7fWaHbsg/streams"
       ],
       "notes": "Selected Legislative Yuan plenary and committee broadcasts. The listing does not identify a continuous feed or supply programme times."
+    },
+    {
+      "id": "new-south-wales-parliament-recordings",
+      "related_channel_ids": ["new-south-wales-parliament-webcasts"],
+      "label": "NSW Parliament – selected hearings and speeches",
+      "jurisdiction_level": "subnational",
+      "country_or_region": "New South Wales",
+      "legislature": "Parliament of New South Wales",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UClgsVwcaQKkD9zikJKVH42g/videos",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.parliament.nsw.gov.au/webcasts",
+        "https://www.youtube.com/channel/UClgsVwcaQKkD9zikJKVH42g/videos"
+      ],
+      "notes": "Selected public hearings and chamber speeches. Use the webcast hub for live proceedings."
+    },
+    {
+      "id": "western-australia-parliament-recordings",
+      "related_channel_ids": ["western-australia-parliament-live"],
+      "label": "Parliament of Western Australia – selected inaugural speeches",
+      "jurisdiction_level": "subnational",
+      "country_or_region": "Western Australia",
+      "legislature": "Parliament of Western Australia",
+      "fallback_type": "official_youtube_uploads",
+      "official_url": "https://www.youtube.com/channel/UCky_PN1fexRYv7pKlMOO5Xg/videos",
+      "integration_mode": "link_out",
+      "playback_claim": "no_direct_stream_claim",
+      "schedule_role": "none",
+      "stability_risk": "medium",
+      "rights_status": "personal_use_pending_review",
+      "evidence_urls": [
+        "https://www.parliament.wa.gov.au/watch/live/chamber/lh",
+        "https://www.youtube.com/channel/UCky_PN1fexRYv7pKlMOO5Xg/videos"
+      ],
+      "notes": "Selected inaugural speeches from both houses alongside educational videos. Use the Assembly broadcast page for live sittings."
     }
   ]
 }
