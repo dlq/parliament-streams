@@ -7,6 +7,15 @@ or code. A plain-language issue is a useful contribution on its own.
 
 ## Find A Way To Help
 
+- Browse [good first issues](https://github.com/dlq/parliament-streams/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+  If you speak a language under review, suggest a clearer phrase and tell us where you saw it.
+- Browse [help wanted issues](https://github.com/dlq/parliament-streams/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+  Share a broadcaster’s reuse terms, point to a captioned sitting or describe
+  how the site worked with your screen reader.
+
+You can comment on an existing issue with just one finding. No installation
+or pull request is needed.
+
 | Contribution | Useful details to share |
 | --- | --- |
 | Find an official source | Legislature name, country/region and its official viewing page. Committee feeds and archives are useful too. |
@@ -23,10 +32,9 @@ or code. A plain-language issue is a useful contribution on its own.
 | Help people discover the project | Suggest a relevant civic, research, accessibility or open-data community, or link to the catalogue from a useful resource. |
 | Offer another idea | Describe what would help and who would benefit. Early questions and observations are welcome. |
 
-Start with the [issue chooser](https://github.com/dlq/parliament-streams/issues/new/choose),
-[translation form](https://github.com/dlq/parliament-streams/issues/new?template=translation_review.yml)
-or [open issues](https://github.com/dlq/parliament-streams/issues). For a small
-first change, one source, one sentence or one translated phrase is enough.
+If your idea isn’t covered by an [open issue](https://github.com/dlq/parliament-streams/issues),
+use the [issue chooser](https://github.com/dlq/parliament-streams/issues/new/choose)
+or the [translation form](https://github.com/dlq/parliament-streams/issues/new?template=translation_review.yml).
 Describe observations as specifically as you can; technical diagnostics are
 optional when reporting a problem. Please keep feedback considerate and focused
 on the work.

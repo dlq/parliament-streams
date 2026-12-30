@@ -36,11 +36,10 @@ buttons and VLC instructions; prefer the `.m3u` channel lists for VLC.
 
 ## Contribute
 
-An official link, local knowledge, a translation correction or a usability
-observation is a useful contribution. You do not need to write code or install
-the project to help. Start with [CONTRIBUTING.md](CONTRIBUTING.md),
-[the issue chooser](https://github.com/dlq/parliament-streams/issues/new/choose)
-or [open issues](https://github.com/dlq/parliament-streams/issues).
+New here? Browse [good first issues](https://github.com/dlq/parliament-streams/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+or see [where help is wanted](https://github.com/dlq/parliament-streams/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+You can suggest a better translation or share an official link in a comment
+without writing code or installing anything.
 
 | You can help with… | Start here |
 | --- | --- |
@@ -51,7 +50,7 @@ or [open issues](https://github.com/dlq/parliament-streams/issues).
 | Schedules, times, rooms or language labels | [Report a schedule issue](https://github.com/dlq/parliament-streams/issues/new?template=schedule_metadata.yml) |
 | Accessibility, research, documentation, code or another idea | [Share an idea or finding](https://github.com/dlq/parliament-streams/issues/new?template=contribution.yml) |
 
-One source, one sentence or one translated phrase is a good first contribution.
+See the [contribution guide](CONTRIBUTING.md) or [start a new issue](https://github.com/dlq/parliament-streams/issues/new/choose).
 Small documentation edits can use GitHub’s web editor. For code changes, fork
 the repository, make a focused change and describe how you checked it. Report
 sensitive issues through [SECURITY.md](SECURITY.md), rather than a public issue.

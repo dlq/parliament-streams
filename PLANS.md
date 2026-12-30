@@ -1,6 +1,6 @@
 # Parliament Streams Plans
 
-This is the active roadmap, reviewed **13 November 2026**. Dated progress reports
+This is the active roadmap. Issue links reviewed **30 December 2026**. Dated progress reports
 and the previous detailed backlog are preserved in [roadmap history](docs/roadmap-history.md).
 Use [research status](docs/research-status.md) for evidence and
 [GitHub Actions](docs/github-actions.md) for implemented automation.
@@ -15,14 +15,21 @@ and actionable research questions. Each task should state the problem, relevant
 source or record IDs, evidence, and what would count as done. Large review queues
 can retain an umbrella issue, with smaller issues for independently useful work.
 
-Current queues: [candidate discovery #12](https://github.com/dlq/parliament-streams/issues/12),
-[rights evidence #13](https://github.com/dlq/parliament-streams/issues/13),
-[media accessibility #14](https://github.com/dlq/parliament-streams/issues/14),
-[monthly inventory source access #51](https://github.com/dlq/parliament-streams/issues/51),
-and [Taiwan schedule regression #53](https://github.com/dlq/parliament-streams/issues/53).
-The automated inventory issue is a review inbox; an inaccessible URL is not a
-reason to remove a legislature. Do not create one issue per raw access failure.
-Split out a finding only when it has a concrete investigation or correction.
+The [candidate discovery queue #12](https://github.com/dlq/parliament-streams/issues/12)
+collects leads for review. Contributors can also browse two lists of open tasks.
+
+- [Good first issues](https://github.com/dlq/parliament-streams/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+  include fluent-speaker reviews of Korean, Japanese and Inuktitut syllabics.
+- [Help wanted](https://github.com/dlq/parliament-streams/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+  covers [reuse terms #13](https://github.com/dlq/parliament-streams/issues/13),
+  [broadcast accessibility #14](https://github.com/dlq/parliament-streams/issues/14)
+  and [manual website accessibility checks #57](https://github.com/dlq/parliament-streams/issues/57).
+
+The December [inventory review #51](https://github.com/dlq/parliament-streams/issues/51)
+closed with no priority findings. The monthly workflow continues to track
+access gaps and reopens the issue when a priority finding appears. An
+inaccessible URL alone does not justify removing a legislature. Open a
+separate issue only for a concrete investigation or correction.
 
 Canonical data records decisions; dated reports and research status retain the
 supporting evidence. Completed work belongs in the changelog and roadmap history,
@@ -107,8 +114,10 @@ for dated coverage counts and source decisions.
 - Monitor weekly recovery probes for [Taiwan #53](https://github.com/dlq/parliament-streams/issues/53),
   [New York #66](https://github.com/dlq/parliament-streams/issues/66) and
   [Portugal #101](https://github.com/dlq/parliament-streams/issues/101).
-  Recheck [New York Senate ICS timing #55](https://github.com/dlq/parliament-streams/issues/55)
-  when the official export contains future sessions.
+  The workflow closes #66 when hosted collection recovers. Keep the
+  [New York Senate ICS timing review #55](https://github.com/dlq/parliament-streams/issues/55)
+  open until a future session’s time has been checked against its official
+  event page and the guide’s handling of that time has been verified.
   Keep access holds separate from parser correctness, use bounded requests and
   honest last-good/error reporting, and require real time precision for programmes.
 - [ ] Start with the [playlist coverage and ranked checks](reports/epg/2026-12-28-iptv-priorities.md).
@@ -233,7 +242,8 @@ supported locale; key completeness does not establish linguistic quality.
 - [ ] In January 2027, approach [IPU Parline](https://data.ipu.org/contact/)
   about working together on official viewing links and broadcast metadata.
   Refresh the [chamber comparison](reports/discovery/2026-12-27-parline-webcasts.md)
-  against #51 and prepare a short introduction for review. Ask how Parline
+  against the latest monthly inventory report and prepare a short introduction
+  for review. Ask how Parline
   handles shared services, archives and corrections from external projects.
 
 - [ ] Prepare a project introduction and a readable audit summary with dates,
