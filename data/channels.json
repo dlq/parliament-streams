@@ -1,7 +1,7 @@
 {
   "schema_version": 9,
   "generated_from": "curated research and live endpoint validation",
-  "generated_on": "2026-12-28",
+  "generated_on": "2026-12-31",
   "description": "Public parliamentary stream and source catalogue maintained through research notes, official pages, and live endpoint validation.",
   "channels": [
     {
@@ -606,9 +606,9 @@
       "accessibility": {
         "captions": "unknown",
         "caption_languages": [],
-        "sign_language": "unknown",
+        "sign_language": "source_dependent",
         "audio_description": "unknown",
-        "notes": null
+        "notes": "In the TV guide, (ISL) marks programmes with Irish Sign Language. Open Oireachtas TV ISL for signed recordings. The guide covers the TV channel only."
       },
       "epg_sources": [
         {
@@ -4118,11 +4118,13 @@
       "stability_risk": "medium",
       "availability": "event_based",
       "accessibility": {
-        "captions": "unknown",
-        "caption_languages": [],
-        "sign_language": "unknown",
+        "captions": "available",
+        "caption_languages": [
+          "de"
+        ],
+        "sign_language": "source_dependent",
         "audio_description": "unknown",
-        "notes": null
+        "notes": "On bundestag.de, select UT for German live captions. Under Gebärdensprache, find German Sign Language (DGS) for Thursday and Friday mornings in sitting weeks and selected events. Look under Plenarsitzungen or Veranstaltungen for signed replays."
       },
       "epg_sources": [
         {
@@ -6006,11 +6008,11 @@
       "stability_risk": "unknown",
       "availability": "event_based",
       "accessibility": {
-        "captions": "unknown",
+        "captions": "source_dependent",
         "caption_languages": [],
-        "sign_language": "unknown",
+        "sign_language": "source_dependent",
         "audio_description": "unknown",
-        "notes": null
+        "notes": "Under Livestreams, choose Gebärdensprachvideostream for sign language and live text during plenary sittings. For past sittings, check Sitzungsübersicht for a Plenarprotokoll. Signing and captions on recordings are unconfirmed."
       },
       "epg_sources": [
         {
@@ -8207,9 +8209,9 @@
       "accessibility": {
         "captions": "unknown",
         "caption_languages": [],
-        "sign_language": "unknown",
+        "sign_language": "source_dependent",
         "audio_description": "unknown",
-        "notes": "Live caption, sign-language and audio-description availability has not been established for individual events; no absence is inferred from the player page."
+        "notes": "National Council (Nationalrat) sittings normally have Austrian Sign Language (ÖGS) until 19:00 Vienna time. For signed recordings, open Sitzungen in the Mediathek."
       },
       "epg_sources": [
         {
